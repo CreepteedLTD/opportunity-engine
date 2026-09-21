@@ -1,0 +1,218 @@
+# Opportunity Discovery System — handoff
+
+Saved 2026-09-18. Read PLAN.md, this file, README.md, and VERIFICATION.md before continuing.
+
+## Goal and authorization
+Build the evidence-backed opportunity discovery system from the referenced ChatGPT
+conversation “Breaking out of poverty” (6aa2c2cf-3fe8-83ed-804d-8b111ce60ccc).
+Initial request was Phase 1 only. The user subsequently authorized incremental
+continuation, collectors, and a UI (explicitly chose UI over MCP). Most recent
+request: replace the original discovery source strategy and save the updated plan.
+PLAN.md is now authoritative. Focus on attention, money, behavior, distribution,
+and market changes through the twelve revised source families and five hunters.
+Catalog alignment is implemented. Runtime defaults select twelve discovery families (Google Trends and Apple charts
+implemented, ten planned); eight legacy adapters require a nonempty research_context. Public Google Trends RSS and Apple top-free JSON feeds verified.
+Do not restart or recreate the existing project/data. Do not add scheduled or paid
+LLM runs without making their configuration and costs concrete. No API keys used yet.
+
+## Project
+Absolute path:
+~/Documents/Codex/2026-09-17/referenced-chatgpt-conversation-this-is-an/outputs/opportunity-engine
+
+Local Git repository on main, all implementation files currently untracked; no commits
+or remote configured by this task. The code is saved on disk. No MCP server built.
+
+## Implemented
+- Python 3.12, FastAPI, SQLAlchemy 2, PostgreSQL 16, Alembic, Pydantic settings,
+  JSON logs, health/readiness, Docker Compose, uv.lock, pytest and Ruff.
+- Tables: sources, source_queries, raw_items, observations. Initial reversible
+  migration 7a43ea533227; no later migrations needed yet.
+- Async collector protocol, validated time windows, HTML-to-text and URL
+  normalization, SHA-256 hashes, PostgreSQL ON CONFLICT deduplication.
+- HN official API: top/new/show defaults, optional ask, bounded candidate requests.
+- RSS/Atom: TechCrunch, The Verge, Ars Technica, OpenAI News, Google DeepMind, Google AI.
+- GitHub release API: watchlist ollama/ollama, huggingface/transformers,
+  browser-use/browser-use. One page of 30 releases per repository, round-robin
+  result selection, partial failure handling. This is NOT GitHub Trending.
+- Manual CLI: python -m app.jobs.collect seed-sources / collect.
+- Browser inbox at http://localhost:8000: source filters/counts, search,
+  pagination, details and original-source links. Plain HTML/CSS/JS served by FastAPI.
+- APIs: GET /api/sources, /api/items, /api/items/{uuid}; PATCH /api/sources/{uuid}.
+- Manage sources dialog: persisted enable/pause controls, item counts, last checked time.
+  PATCH accepts a strict enabled boolean only and requires X-Requested-With: OpportunityEngine.
+- Registry in app/collectors/registry.py; catalog in app/sources/catalog.py.
+
+## Running state and data
+Compose project MUST be opportunity-phase1 to access existing collected data.
+API and PostgreSQL were left running at the end of the latest implementation turn.
+Database is in named Docker volume opportunity-phase1_postgres_data, not a repo file.
+Never delete that volume to reset tests. Tests use temporary isolated schemas.
+
+Last verified evidence: 23 raw items across 8 legacy sources; catalog now has
+20 entries (12 planned discovery + 8 implemented research-only):
+HN 4; TechCrunch 2; Verge 2; Ars 2; OpenAI 5; DeepMind 1; Google AI 5; GitHub Releases 2.
+GitHub items are recent Ollama releases. Other watchlist repositories had no release
+in the seven-day window. There are no extracted observations/opportunities yet.
+
+## Useful commands (from project root)
+```sh
+docker compose -p opportunity-phase1 up --build -d api
+docker compose -p opportunity-phase1 --profile test run --build --rm test
+docker compose -p opportunity-phase1 exec -T api python -m app.jobs.collect seed-sources
+docker compose -p opportunity-phase1 exec -T api python -m app.jobs.collect collect --sources openai deepmind google-ai github-releases --research-context "Selected capability research" --hours 168 --limit 5
+.venv/bin/ruff check .
+.venv/bin/ruff format --check .
+```
+Normal compose commands without -p select a different stack and may show an empty DB
+or conflict on ports. Stop with down WITHOUT -v only if necessary; user uses live UI.
+Host .venv uses Python installed in /tmp/opportunity-python; Docker is the more durable
+runtime if that temporary interpreter disappears. uv cache override used:
+UV_CACHE_DIR=/tmp/opportunity-uv-cache UV_PYTHON_INSTALL_DIR=/tmp/opportunity-python.
+Docker/network access has needed tool escalation in this environment.
+
+## Validation and caveats
+56 tests passed in Docker with PostgreSQL, lint/format passed. Two upstream
+Starlette/httpx/AnyIO deprecation warnings remain. UI browser-verified including source pause/re-enable in this increment; original
+flags restored and all 23 items retained.
+Live Ollama's 100-release payload exceeded the 2 MB response cap; fixed by requesting
+30. Keep request and download bounds. Existing global URL/content hash uniqueness
+retains first evidence and doesn't merge cross-source attribution or refresh scores.
+GitHub release Markdown stays inert plain text in UI; no unsafe HTML rendering.
+Source seeding preserves existing flags. SourceQuery rows are not yet populated.
+No authentication; Compose binds to localhost. Collect now & run history is implemented; Refresh
+inbox still only reloads saved rows. No scheduler, LLM provider, prompts, budgets, or MCP.
+
+## Remaining roadmap — revised source strategy
+- Catalog/default selection alignment is done; planned sources are disabled and
+  cannot be enabled through the API. Manage sources displays purpose/availability.
+  Validate access and implement the first bounded attention/chart adapter next.
+- Revised families: Google Trends; TikTok trends/Creative Center; YouTube; Apple
+  App Store charts; Google Play charts; Product Hunt; Indie Hackers/founder revenue
+  stories; Acquire/business-sale marketplaces; Meta Ads Library/advertising signals;
+  Upwork/freelance marketplaces; selective Reddit; selected market/platform change
+  news and search. Access methods and availability still need validation.
+- Hunter purposes: Attention, Money, New Business, Change, Weirdness.
+- Monitor bounded high-signal surfaces first, select entities second, investigate
+  individual products/reviews/communities/pricing only afterward. No broad crawling.
+- Add comparable historical snapshots and explicit source coverage states.
+- Collection run history and bounded manual collection UI remain planned.
+- Then evidence-backed observation extraction, prompt versions, LLM usage/budgets,
+  semantic evidence links, opportunity generation, research, feedback, scoring,
+  strategy history, scheduling, and weekly shortlists. Empty findings are valid.
+
+Current eight collectors and 23 raw items are legacy implementation, not coverage
+of the revised v1 source set. Runtime defaults are aligned; existing flags and evidence are preserved.
+Default runs collect enabled Google Trends/Apple sources and explicitly skip ten planned adapters.
+Snapshot table/history UI and two attention adapters implemented; see README.
+Next: improve collection run visibility/manual controls or validate another source.
+
+The original plan was recovered from the linked conversation and saved as PLAN.md
+with its source section and conflicting schedules/examples replaced. The retrieved
+original ends after Phase 1; PLAN.md labels its new continuation as proposed.
+The user prefers short updates and action.
+
+
+## Attention collector increment
+- Migration 94bf12a7c001 adds source_snapshots (country/surface/capture time/JSON evidence).
+- Google Trends RSS and Apple overall top-free feed: one request each, cap50, country
+  default US via --country. Current snapshots, not historical --hours backfill.
+- Snapshots persist despite raw-item deduplication; /api/snapshots and Trend & chart
+  history show matching-scope Apple rank differences and honest missing baselines.
+- No Google search-growth calculation, no review crawling, no LLM analysis.
+- Reseeding updates catalog-owned collection_method without changing enabled flags.
+
+Latest live state: 43 raw items (23 legacy + 10 Google Trends + 10 Apple apps), two
+US limit10 snapshots. Both new collectors explicitly enabled. Runtime app rebuilt
+and additive migration applied. Browser history dialog verified with no earlier
+baseline; 56 tests pass. Other ten discovery sources remain planned/disabled.
+
+
+## Manual run controls (latest increment)
+- Migration b807caa01002 adds collection_runs. UI + CLI share tracked execution.
+- POST/GET /api/collection-runs; POST is blocking in a worker thread, discovery-only,
+  1–2 sources, country, limit1–50. Per-source timeout45s; generic failure reasons.
+- Global PostgreSQL session advisory lock on a dedicated retained connection rejects
+  overlap. Next accepted run reconciles stale running rows to interrupted.
+- CLI JSON is now a run object with results. Existing callers expecting a list must adapt.
+- Evidence commits precede per-source result commits; interrupted summary may be incomplete.
+- No schedule, queue, automatic whole-run retry, or paid calls.
+
+Latest verification: 60 tests passed. Live UI collection completed with one new Google
+trend, nine Google duplicates and ten Apple duplicates, no errors. Current totals:
+44 raw items, four snapshots, one tracked run. Browser assets now use version query
+collection-runs-1; bump it after future static changes to avoid cached old handlers.
+Collection controls and persisted history are complete; next work can expand reliable
+source coverage or build observation extraction with explicit budgets/provider setup.
+
+## Automatic collection — latest direction
+User clarified the UI is for monitoring; manual controls were not a requirement,
+but explicitly asked to keep them since built. Routine collection now uses a
+separate Compose collector service. Config: COLLECTION_INTERVAL_HOURS=6,
+COLLECTION_COUNTRY=US, COLLECTION_LIMIT=10. Tick every60s, due check under shared
+DB lock, persisted scheduled start time; no restart duplicate or missed-run replay.
+Only implemented discovery sources; respects pause flags. Run trigger scheduled.
+Start api AND collector (or full stack) in future deployments. No new migration.
+Local Docker/machine must be running. Manual runs don't postpone the schedule.
+
+Automatic worker verified live: first scheduled run completed 2026-09-18 16:38 UTC.
+61 tests passed. api and collector services left running. Next due about22:38 UTC
+if Docker/machine stay active. History API includes scheduled trigger and outcomes.
+
+## Product Hunt increment
+- Public Atom /feed verified and enabled in catalog; RSSCollector recent_updates
+  option selects updated timestamps, preserving feed_published/feed_updated metadata.
+- New Business product listings only; no product link follow-up or popularity/revenue inference.
+- Shared implemented_discovery_keys drives worker and UI POST defaults (three sources).
+- API accepts max12 implemented keys; collector stop grace180s accommodates three sources.
+- Product Hunt global, charts/trends country-specific; nine discovery adapters still planned.
+- UI assets bumped to product-hunt-1; details display feed dates/evidence limitations.
+
+Product Hunt live verification: enabled,10 listings inserted,0 errors;54 raw items
+now saved.63 tests pass. api + collector running, next scheduled cycle includes
+Google Trends, Apple charts and Product Hunt. No migration or paid/API-key setup.
+
+## Founder-story increment
+- Indie Hackers feed.xml returned HTML; actual collector uses homepage only.
+- First .featured section, .story__text-link titles/summaries, money-text filter.
+  No article/comment/profile/paid-content crawling. One capped request; max50 candidates.
+- Reported claims only; date is collection time (publication unknown) explained in detail.
+- Layout missing/empty => FetchError. Existing URL/content dedupe preserves first evidence.
+- founder-stories catalog HTML adapter joins shared scheduled/manual discovery defaults.
+- Four implemented discovery families, eight planned. UI asset version founder-stories-1.
+- stop grace240s for four bounded source checks. No schema change.
+
+Founder-story live check complete:6 inserted,0 errors;60 raw items saved total.
+66 tests passed. Source enabled for automatic six-hour cycles; eight discovery
+families remain planned. No generated observations/opportunities yet.
+
+## Initial Change Hunter coverage
+- market-changes now maps to Shopify's advertised official changelog RSS /feed.
+- rules in app/collectors/changes.py require topic+change within title/sentence,
+  exclude cosmetic/outage posts. Matching evidence/version/scope saved as metadata.
+- Raw candidates only, not observations. Partial Shopify-only family coverage;
+  broad market/news/regulatory search remains planned.
+- One request, max100 recent candidates, max50 final items,48h scheduled window.
+- Five implemented discovery families,seven planned; asset version commerce-changes-1.
+- Worker grace300s handles five bounded source checks; no schema changes.
+
+Change collector live check complete:0 qualifying last48h entries,0 errors;60 raw
+items retained.76 tests pass. Source enabled for automatic cycles. Seven families
+remain planned; broad regulatory/market search remains unimplemented too.
+
+
+## Source access visibility (2026-09-18)
+
+Source coverage now exposes access notes in the API and Manage sources view, with
+a dynamic implemented/enabled discovery count. Five families have limited collectors;
+seven remain planned. A bounded Google Play US Productivity HTML check returned
+empty ranked placeholders, not ranked app identities. One Bing RSS targeted Reddit
+query returned unrelated results; neither probe was ingested. Bing RSS also carries
+restrictive reuse terms, so it is not adopted as a discovery provider. These checks
+do not establish that other access methods are unavailable. Next source work needs
+a validated ranked Google Play surface or suitable targeted-search provider.
+No new collector, schema migration, paid calls, or generated observations in this increment.
+
+Coverage visibility verified:77 tests pass; Ruff and JavaScript syntax checks pass.
+Fixed a flaky redaction test that matched HTTP status digits inside random run IDs;
+assertion now checks result details. Live API confirms12 discovery families,5
+implemented and enabled,all with access notes. API and collector restarted successfully.

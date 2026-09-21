@@ -1,0 +1,9 @@
+[
+  {"id":101,"tag_name":"v2.0","name":"New capability","html_url":"https://github.com/example/tool/releases/tag/v2.0","body":"## Changes\nNew capability with <code>markup</code>.","published_at":"2026-09-17T12:00:00Z","draft":false,"prerelease":false,"author":{"login":"maintainer"}},
+  {"id":102,"tag_name":"v2.1-rc1","name":null,"html_url":"https://github.com/example/tool/releases/tag/v2.1-rc1","body":null,"published_at":"2026-09-17T13:00:00Z","draft":false,"prerelease":true,"author":null},
+  {"id":103,"tag_name":"draft","draft":true,"published_at":null},
+  {"id":104,"tag_name":"old","published_at":"2024-01-01T00:00:00Z"},
+  {"id":105,"tag_name":"future","published_at":"2027-01-01T00:00:00Z"},
+  {"id":106,"published_at":"2026-09-17T14:00:00Z"},
+  {"id":107,"tag_name":"invalid-timezone","published_at":"2026-09-17T14:00:00"}
+]
