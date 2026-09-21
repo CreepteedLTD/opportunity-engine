@@ -133,16 +133,23 @@ let runsRequest = 0;
 async function loadRuns() {
   const current = ++runsRequest;
   try {
-    const runs = await api('/api/collection-runs');
+    const runs = await api('/api/runs');
     if (current !== runsRequest) return;
     $('run-history').replaceChildren();
-    if (!runs.length) $('run-history').textContent = 'No recorded collection runs yet.';
+    if (!runs.length) $('run-history').textContent = 'No runs yet. The worker starts one every few hours.';
     for (const run of runs) {
+      const counts = Object.entries(run.tasks).map(([state, n]) => `${n} ${state}`).join(' · ') || 'no tasks';
       const card = node('section', 'card');
-      card.append(node('h3', '', `${run.status} · ${new Date(run.started_at).toLocaleString()}`),
-        node('p','byline',`${run.trigger} · ${run.parameters.country} · limit ${run.parameters.limit} · ${run.parameters.sources.join(', ')}`));
-      if (run.status === 'running') card.append(node('p','byline','In progress. Refresh for results. If the app stopped, the next run will mark this interrupted.'));
-      for (const r of run.results) card.append(node('p','byline',`${r.source}: ${r.inserted} new · ${r.duplicates} duplicates · ${r.skipped} skipped · ${r.errors} errors${r.disabled ? ' · paused' : ''}${r.reason ? ' · '+r.reason : ''}`));
+      card.append(node('h3', '', `${run.status} · ${new Date(run.created_at).toLocaleString()}`),
+        node('p','byline',`${run.workflow} · ${run.stage ? 'stage ' + run.stage : 'finished'} · ${counts}`));
+      const detail = node('p','byline','');
+      card.append(detail);
+      api(`/api/runs/${run.id}`).then(full => {
+        for (const task of full.tasks) {
+          const result = task.output ? `${task.output.inserted ?? 0} new · ${task.output.duplicates ?? 0} duplicates` : task.last_error || 'waiting';
+          detail.append(node('span','',`${task.key.split(':').pop()}: ${task.status} · ${result}`), node('br'));
+        }
+      }).catch(() => {});
       $('run-history').append(card);
     }
   } catch (error) { if(current === runsRequest) $('run-history').textContent = error.message; }
@@ -152,16 +159,15 @@ $('close-collection').onclick = () => $('collection-dialog').close();
 $('refresh-runs').onclick = loadRuns;
 $('collect-form').onsubmit = async event => {
   event.preventDefault(); $('collect-submit').disabled = true;
-  $('collect-status').textContent = 'Collecting… Each source may take up to 45 seconds. You can close this dialog and check run history.';
+  $('collect-status').textContent = 'Queued. The worker picks the run up within a few seconds.';
   try {
-    const response = await fetch('/api/collection-runs', {method:'POST',
+    const response = await fetch('/api/runs', {method:'POST',
       headers:{'Content-Type':'application/json','X-Requested-With':'OpportunityEngine'},
       body:JSON.stringify({country:$('collect-country').value.toUpperCase(), limit:Number($('collect-limit').value)})});
     const result = await response.json();
     if (!response.ok) throw new Error(typeof result.detail === 'string' ? result.detail : 'Invalid collection settings.');
-    const added = result.results.reduce((n,r)=>n+r.inserted,0);
-    $('collect-status').textContent = `Run ${result.status}. ${added} new items saved.`;
-    load();
+    $('collect-status').textContent = 'Run queued. Progress appears below; refresh the inbox once tasks succeed.';
+    setTimeout(loadRuns, 3000); setTimeout(() => { loadRuns(); load(); }, 12000);
   } catch(error) { $('collect-status').textContent = `${error.message} Check run history before retrying.`; }
   finally { $('collect-submit').disabled=false; loadRuns(); }
 };

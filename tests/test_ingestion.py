@@ -8,9 +8,8 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.collectors.base import CollectedItem, CollectionContext, CollectionResult
-from app.jobs.collect import collect_source
 from app.models import RawItem, Source
-from app.services.ingestion import get_source, persist_result, seed_sources
+from app.services.ingestion import collect_source, get_source, persist_result, seed_sources
 from app.sources.catalog import CATALOG
 
 pytestmark = pytest.mark.integration

@@ -5,7 +5,6 @@ import httpx
 import pytest
 from sqlalchemy.orm import Session
 
-from app.api.collection import CollectRequest
 from app.collectors.base import CollectionContext
 from app.collectors.registry import build_collector
 from app.services.ingestion import get_source, persist_result, seed_sources
@@ -53,7 +52,6 @@ def test_recent_listing_preserves_original_date_and_does_not_follow_links():
     assert item.metadata["feed_updated"].startswith("2026-09-18")
     assert item.metadata["signal"] == "product_listing"
     assert "product-hunt" in implemented_discovery_keys()
-    assert CollectRequest().sources == implemented_discovery_keys()
 
 
 @pytest.mark.integration

@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 
 from app.collectors.base import CollectionResult
 from app.collectors.normalize import canonical_url, content_hash
+from app.collectors.registry import build_collector
 from app.models import RawItem, Source, SourceSnapshot
 from app.sources.catalog import CATALOG
 
@@ -91,3 +92,17 @@ def persist_result(session: Session, source: Source, result: CollectionResult) -
     # The caller commits: a task's evidence and its result must land together.
     session.flush()
     return summary
+
+
+async def collect_source(session, client, key, context, *, research_context=None):
+    definition = CATALOG[key]
+    if definition.purpose == "research" and not (research_context or "").strip():
+        return IngestionSummary(source=definition.name, skipped=1, reason="research_only")
+    if definition.availability != "implemented":
+        return IngestionSummary(source=definition.name, skipped=1, reason="adapter_not_implemented")
+    source = get_source(session, key)
+    if not source.enabled:
+        return IngestionSummary(source=source.name, disabled=True)
+    collector = build_collector(key, client)
+    result = await collector.collect(context)
+    return persist_result(session, source, result)

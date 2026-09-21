@@ -216,3 +216,28 @@ Coverage visibility verified:77 tests pass; Ruff and JavaScript syntax checks pa
 Fixed a flaky redaction test that matched HTTP status digits inside random run IDs;
 assertion now checks result details. Live API confirms12 discovery families,5
 implemented and enabled,all with access notes. API and collector restarted successfully.
+
+
+## Durable workflow engine (2026-09-21)
+
+Project copied to /Users/pashaverdi/work/opportunity-engine and put under git:
+baseline, design, engine. The copy runs on its own Compose project (`opportunity-engine`,
+API 8001, PostgreSQL 5433) so the original `opportunity-phase1` stack and its data are
+untouched. The copy started with an empty database and has collected its own items.
+
+Replaced the single global advisory lock with a Postgres task queue: `runs` and `tasks`
+(migration c1d2e3f40001), leases with heartbeats and fencing, retry backoff, per-task
+timeouts, stage advance and slot scheduling. `app/orchestration/` holds queue, workflow,
+worker, daily workflow and the worker service; `app/api/runs.py` replaces the old
+collection endpoints. Removed: app/services/collection_runs.py, app/api/collection.py,
+app/jobs/schedule.py and the `collector` service. `persist_result` no longer commits;
+callers commit so evidence and task result land together.
+
+Verified: 107 tests pass; Ruff clean. Live run through the worker collected 36 items
+across five sources with no errors. `scripts/crash_test.sh` kills the worker while a task
+is running: the task is re-claimed after its lease expires, finishes on attempt 2, the run
+succeeds and no evidence is duplicated.
+
+Next, per the design: LLM layer (OpenRouter plus local Ollama, structured output, cached
+calls keyed by step, cost recorded per call, per-run budget), then the extraction stage
+with a grounding check, then a labeled eval set. No LLM code, keys or paid calls yet.

@@ -5,11 +5,10 @@ from datetime import UTC, datetime, timedelta
 from sqlalchemy.orm import Session
 
 from app.collectors.base import CollectionContext
-from app.jobs.collect import collect_source
 from app.models import Run
 from app.orchestration.queue import enqueue
 from app.orchestration.workflow import Stage
-from app.services.ingestion import get_source
+from app.services.ingestion import collect_source, get_source
 from app.sources.catalog import implemented_discovery_keys
 
 COLLECT = "collect_source"
