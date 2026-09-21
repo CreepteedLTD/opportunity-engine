@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>Fixture</title><link>https://example.com</link><description>Offline fixture</description>
+<item><guid>story-1</guid><title>A new tool</title><link>https://example.com/tool?utm_source=rss</link><description><![CDATA[<p>Useful tool</p>]]></description><pubDate>Thu, 17 Sep 2026 12:00:00 GMT</pubDate></item>
+<item><title>Old</title><link>https://example.com/old</link><pubDate>Mon, 01 Jan 2024 00:00:00 GMT</pubDate></item>
+<item><title>Unknown date</title><link>https://example.com/unknown</link></item>
+<item><title>Bad URL</title><link>javascript:alert(1)</link><pubDate>Thu, 17 Sep 2026 12:00:00 GMT</pubDate></item>
+</channel></rss>

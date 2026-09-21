@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>Atom fixture</title><id>urn:fixture</id><updated>2026-09-17T12:00:00Z</updated>
+<entry><id>urn:story:2</id><title>Atom tool</title><link href="https://example.com/atom"/><updated>2026-09-17T12:00:00Z</updated><content type="html">&lt;p&gt;Atom body&lt;/p&gt;</content></entry></feed>

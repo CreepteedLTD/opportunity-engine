@@ -1,0 +1,27 @@
+import httpx
+
+from app.collectors.attention import AttentionCollector
+from app.collectors.base import Collector
+from app.collectors.changes import MarketChangesCollector
+from app.collectors.founders import FounderStoriesCollector
+from app.collectors.github import GitHubReleasesCollector
+from app.collectors.hacker_news import HackerNewsCollector
+from app.collectors.rss import RSSCollector
+from app.sources.catalog import CATALOG
+
+
+def build_collector(key: str, client: httpx.AsyncClient) -> Collector:
+    definition = CATALOG[key]
+    if key in {"google-trends", "app-store"}:
+        return AttentionCollector(client, key)
+    if key == "market-changes":
+        return MarketChangesCollector(client)
+    if key == "founder-stories":
+        return FounderStoriesCollector(client)
+    if key == "hn":
+        return HackerNewsCollector(client)
+    if definition.repositories:
+        return GitHubReleasesCollector(client, definition.repositories)
+    if definition.method == "rss":
+        return RSSCollector(client, definition.url, recent_updates=key == "product-hunt")
+    raise ValueError(f"No collector registered for {key}")
