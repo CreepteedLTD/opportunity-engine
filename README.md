@@ -397,60 +397,41 @@ Snapshots and raw items are evidence, not extracted observations or opportunitie
 References: [Google Trending Now and RSS export](https://support.google.com/trends/answer/3076011?hl=en),
 [Apple RSS Builder](https://rss.marketingtools.apple.com/).
 
-## Collect now and run history
+## Runs, tasks and the worker
 
-Open **Collect now & run history**. Choose a two-letter country and 1–50 items per
-source, then start a check of Google Trends and Apple top-free charts. Paused sources
-are skipped. Results show new items, duplicates, skips and errors. Refresh history
-while a run is active or after a connection error. Inbox refresh still only reloads
-saved evidence. There is no schedule.
+Collection runs on a durable task queue in PostgreSQL. A **run** is one pass of the
+`daily` workflow; its stages create **tasks**, one per enabled discovery source. The
+`worker` service claims tasks, keeps them leased while it works, and records the result.
+Design notes: `docs/plans/2026-09-21-durable-workflow-design.md`.
 
-`POST /api/collection-runs` accepts `country`, `limit`, and an optional `sources`
-list (1–2 distinct implemented discovery keys). It requires the same
-`X-Requested-With: OpportunityEngine` header as source settings. The request waits
-for completion; each source has a 45-second collection timeout, plus bounded DB
-operations. This is an in-process manual runner, not a durable background queue.
-`GET /api/collection-runs` returns the latest 30 runs and saved per-source results.
+Start everything with `docker compose -p <project> up --build -d`. The worker schedules
+one run per six-hour slot (`COLLECTION_INTERVAL_HOURS`, `COLLECTION_COUNTRY`,
+`COLLECTION_LIMIT`), skips paused, research-only and planned sources, and polls every
+five seconds for work. Missed slots are not replayed. Several workers can run at once:
+a task is claimed with `FOR UPDATE SKIP LOCKED`, and one run per slot is guaranteed by a
+unique run key.
+
+**Failure handling.** Each attempt holds a 60-second lease, renewed while the handler
+works. If a worker dies, the lease expires and another worker re-claims the task, which
+counts as a new attempt. Collection has a 45-second timeout per task. Retryable failures
+come back after roughly 30s, 2m, then 8m; after three attempts a task is `dead` and its
+run finishes as `partial`. A task's evidence and its result are written in one
+transaction that re-checks the lease, so a task that ran twice still stores its evidence
+once. `scripts/crash_test.sh` kills the worker mid-run and asserts exactly that.
+
+**API.** `POST /api/runs` queues a manual run (`country`, `limit`) and returns
+immediately with 201; the worker picks it up within seconds. It needs the same
+`X-Requested-With: OpportunityEngine` header as source settings. `GET /api/runs` lists
+the latest 30 runs with task counts, `GET /api/runs/{id}` shows each task with attempts,
+errors and results, and `POST /api/tasks/{id}/retry` returns a dead task to the queue.
 There is no authentication; keep the app bound to localhost.
 
-UI and CLI use the same tracked runner and database advisory lock. A second run is
-rejected while one is active (HTTP409 / CLI exit1). Runs can be `running`, `completed`,
-`partial`, `failed`, `skipped`, or `interrupted`. CLI output is now a run object with
-parameters and a `results` list, rather than a bare list. Historical runs before this
-migration are not reconstructed.
+**CLI.** `python -m app.jobs.collect collect --country US --limit 10` queues a run for
+the worker and prints its key. `seed-sources` is unchanged.
 
-A killed process leaves its run marked running until the next run acquires the lock
-and marks it interrupted. Saved evidence survives. A crash between evidence commit
-and result recording can leave an incomplete run summary; check the inbox before
-retrying. No automatic retries of whole runs are performed. Migration
-`b807caa01002` adds collection_runs; downgrading it deletes run history only.
-
-## Automatic collection (default operating workflow)
-
-Start the full stack with `docker compose -p opportunity-phase1 up --build -d`.
-The `collector` service checks every minute whether collection is due. By default
-it collects implemented discovery sources every six hours, US, 10 items per source.
-It respects source pause flags and excludes research-only and planned adapters.
-The UI is primarily for monitoring; manual controls remain available as an option.
-
-Settings: `COLLECTION_INTERVAL_HOURS` (1–168, default6), `COLLECTION_COUNTRY`
-(two letters, default US), and `COLLECTION_LIMIT` (1–50, default10). Change these
-in `.env` and recreate the collector service. A first scheduled run starts on launch;
-subsequent due times use the most recent scheduled start time saved in PostgreSQL.
-Manual runs do not reset the scheduled cadence. Failed/skipped runs also wait for
-the next interval, avoiding rapid retries of unavailable sources.
-
-After downtime, at most one due run is performed, not a replay of missed intervals.
-The due check and run share the same database lock, so multiple workers cannot
-start the same due cycle concurrently. If another run is active, the worker tries
-again on its next one-minute check. Graceful shutdown finishes the current run.
-Unexpected storage errors are logged by type and checked again on the next tick.
-
-This uses a small polling worker rather than an additional scheduling dependency.
-It runs only while Docker and the machine are running/awake; it is not cloud hosting.
-Run history labels these runs `scheduled`. Stop automatic collection with
-`docker compose -p opportunity-phase1 stop collector`; stopping the whole stack also
-stops collection. No LLM calls or paid APIs are used.
+Migration `c1d2e3f40001` adds `runs` and `tasks`. The older `collection_runs` table is
+left in place for history but is no longer written; the advisory-lock runner, the
+`collector` service and `POST /api/collection-runs` are gone.
 
 ## Product Hunt — New Business discovery
 

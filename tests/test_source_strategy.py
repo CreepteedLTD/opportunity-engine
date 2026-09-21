@@ -10,9 +10,8 @@ from sqlalchemy.orm import Session
 from app.collectors.base import CollectionContext
 from app.config import Settings
 from app.database import get_session
-from app.jobs.collect import collect_source
 from app.main import create_app
-from app.services.ingestion import get_source, seed_sources
+from app.services.ingestion import collect_source, get_source, seed_sources
 from app.sources.catalog import CATALOG, DISCOVERY_KEYS, coverage, implemented_discovery_keys
 
 

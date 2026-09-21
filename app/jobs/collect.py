@@ -1,73 +1,47 @@
 import argparse
-import asyncio
 import json
 import logging
-from datetime import UTC, datetime, timedelta
+import uuid
 
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.collectors.base import CollectionContext
-from app.collectors.registry import build_collector
 from app.config import Settings
 from app.database import build_engine
 from app.logging import configure_logging
-from app.services.ingestion import IngestionSummary, get_source, persist_result, seed_sources
+from app.models import Task
+from app.orchestration.daily import DAILY
+from app.orchestration.queue import start_run
+from app.services.ingestion import seed_sources
 from app.sources.catalog import CATALOG, DISCOVERY_KEYS
 
 
-async def collect_source(session, client, key, context, *, research_context=None):
-    definition = CATALOG[key]
-    if definition.purpose == "research" and not (research_context or "").strip():
-        return IngestionSummary(source=definition.name, skipped=1, reason="research_only")
-    if definition.availability != "implemented":
-        return IngestionSummary(source=definition.name, skipped=1, reason="adapter_not_implemented")
-    source = get_source(session, key)
-    if not source.enabled:
-        return IngestionSummary(source=source.name, disabled=True)
-    collector = build_collector(key, client)
-    result = await collector.collect(context)
-    return persist_result(session, source, result)
-
-
-async def run(args, settings):
+def run(args, settings):
     engine = build_engine(settings)
     try:
-        if args.command == "seed-sources":
-            with Session(engine) as session:
+        with Session(engine) as session:
+            if args.command == "seed-sources":
                 seed_sources(session)
-            print(json.dumps({"seeded": list(CATALOG)}))
-            return 0
-        now = datetime.now(UTC)
-        context = CollectionContext(
-            since=now - timedelta(hours=args.hours),
-            until=now,
-            max_results=args.limit,
-            queries=args.hn_modes,
-            country=args.country,
-        )
-        from app.services.collection_runs import CollectionBusy, execute_run
-
-        try:
-            with engine.connect() as connection:
-                result = await execute_run(
-                    connection,
-                    args.sources,
-                    context,
-                    trigger="cli",
-                    research_context=args.research_context,
-                )
-        except CollectionBusy:
-            print(json.dumps({"error": "collection_already_running"}))
-            return 1
-        print(json.dumps(result))
-        return int(result["status"] in {"failed", "partial", "interrupted"})
-
+                print(json.dumps({"seeded": list(CATALOG)}))
+                return 0
+            run = start_run(
+                session,
+                workflow="manual",
+                key=f"manual:{uuid.uuid4()}",
+                stage=DAILY[0].name,
+            )
+            run.params = {"country": args.country.upper(), "limit": args.limit}
+            DAILY[0].plan(session, run)
+            session.commit()
+            queued = session.scalars(select(Task.key).where(Task.run_id == run.id)).all()
+        print(json.dumps({"run": run.key, "tasks": list(queued)}))
+        return 0
     finally:
         engine.dispose()
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Manual source collection; no LLM calls")
+    parser = argparse.ArgumentParser(description="Queue a collection run for the worker")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("seed-sources")
     collect = sub.add_parser("collect")
@@ -93,7 +67,7 @@ def main():
     configure_logging(settings.log_level)
     # HTTP client logging can expose remote query strings; use collection summaries instead.
     logging.getLogger("httpx").setLevel(logging.WARNING)
-    raise SystemExit(asyncio.run(run(args, settings)))
+    raise SystemExit(run(args, settings))
 
 
 if __name__ == "__main__":
