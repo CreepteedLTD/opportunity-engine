@@ -88,5 +88,6 @@ def persist_result(session: Session, source: Source, result: CollectionResult) -
             )
         )
     source.last_checked_at = datetime.now(UTC)
-    session.commit()
+    # The caller commits: a task's evidence and its result must land together.
+    session.flush()
     return summary

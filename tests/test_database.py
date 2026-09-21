@@ -48,6 +48,8 @@ def test_migration_roundtrip_and_drift(migrated_database):
         "observations",
         "source_snapshots",
         "collection_runs",
+        "runs",
+        "tasks",
     }
     command.check(config)
     connection.commit()
