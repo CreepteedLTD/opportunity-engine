@@ -433,6 +433,32 @@ Migration `c1d2e3f40001` adds `runs` and `tasks`. The older `collection_runs` ta
 left in place for history but is no longer written; the advisory-lock runner, the
 `collector` service and `POST /api/collection-runs` are gone.
 
+## Investigating entities
+
+A chart entry is a name and a rank, which is not evidence, so nothing can honestly be
+extracted from it. Between collection and extraction the `investigating` stage takes a
+few apps the charts surfaced and fetches their public App Store record: description,
+price, rating count, genres, release and update dates. That record is saved as its own
+raw item (`external_id` `app-details:<country>:<id>`, the lookup URL as its source), so
+extraction has text worth quoting.
+
+Bounded on purpose: `INVESTIGATE_LIMIT_PER_RUN` apps per run (default 5), one request
+each, no link following, and each app is investigated once — the task key is the app, so
+a later run skips it. An app with no public record returns `{"details": 0}` rather than
+inventing one.
+
+The record is what the publisher wrote, so its description is marketing copy. Ratings are
+cumulative totals, not growth. Both limitations are stored with the item.
+
+## Web search
+
+`SEARCH_PROVIDER` is `none` until a key exists. With `brave` and `BRAVE_API_KEY`, searches
+run through a gateway that works like the model gateway: the run's budget is reserved
+first, the query, its results, cost and latency are stored in `web_searches`, and a
+repeated query returns the stored results instead of paying again. `SEARCH_PRICE_PER_1000`
+sets the price used for accounting. Nothing calls search yet; it is the dependency for
+targeted-search sources and for research.
+
 ## Observations and model calls
 
 After collection, the `extracting` stage queues one task per raw item that has no

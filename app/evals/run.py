@@ -130,6 +130,9 @@ def main() -> None:
                         session, run, dataset, gateway, model=model, prompt_version=args.prompt
                     )
                 finally:
+                    run.status = "succeeded"
+                    run.finished_at = datetime.now(UTC)
+                    session.commit()
                     engine.dispose()
 
     report = asyncio.run(go())

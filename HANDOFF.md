@@ -291,3 +291,29 @@ Next: compare a cheap OpenRouter model against this baseline (needs a key), and 
 input quality as the real limit — chart ranks and keywords carry no evidence, so the
 planned follow-up step should investigate selected entities rather than extracting from
 one-liners.
+
+
+## Search layer and the investigate stage (2026-09-24)
+
+`app/search/` adds a provider interface with Brave as the first implementation and a
+gateway that budgets, records and caches every query in `web_searches` (migration
+f6a7b8c90004). It stays switched off (`SEARCH_PROVIDER=none`) until a key is configured;
+nothing calls it yet.
+
+`app/orchestration/investigate.py` adds the middle stage of the plan's staged collection:
+selected App Store chart entries are looked up through the public iTunes record, which is
+saved as its own raw item so extraction has real text. Bounded to five apps per run, one
+request each, once per app. The daily workflow is now collecting → investigating →
+extracting.
+
+Live: a manual run completed 5 collect, 5 investigate and 8 extract tasks. Detail records
+for Shots, Google, Claude and WhatsApp were saved, and observations now quote real
+sentences instead of chart lines.
+
+Bug found and fixed live: the worker crashed every cycle with a KeyError because eval runs
+are stored as runs with workflow "eval", which the stage advance did not know. Advance now
+only drives workflows it owns, and eval runs close themselves when finished.
+
+Known quality issue for the next eval round: App Store descriptions are marketing copy, so
+llama3.2 now quotes promotional claims ("Download the Google app...") as evidence. The
+dataset needs app-detail items labelled before comparing models.

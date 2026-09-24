@@ -73,6 +73,7 @@ def start(body: RunRequest, session: DB) -> RunView:
             "country": body.country.upper(),
             "limit": body.limit,
             "extract_limit": settings.extract_limit_per_run,
+            "investigate_limit": settings.investigate_limit_per_run,
         }
         run.budget_usd = Decimal(str(settings.run_budget_usd()))
         DAILY[0].plan(session, run)
