@@ -1,0 +1,466 @@
+{
+ "version": "v1",
+ "created": "2026-09-24",
+ "note": "Real items collected by this system. 'expect' is what a careful reader should report: 'observation' means at least one grounded observation, 'nothing' means an empty list is correct, 'either' is defensible both ways and is not scored.",
+ "items": [
+  {
+   "id": "apple-app-stor-capcut-photo-video-editor",
+   "source": "Apple App Store charts",
+   "title": "CapCut: Photo & Video Editor",
+   "content": "CapCut: Photo & Video Editor · US overall-top-free: rank 10.",
+   "url": "https://apps.apple.com/us/app/capcut-photo-video-editor/id1500855883",
+   "expect": "nothing",
+   "note": "One chart rank at one moment is not evidence of a change."
+  },
+  {
+   "id": "apple-app-stor-claude-by-anthropic",
+   "source": "Apple App Store charts",
+   "title": "Claude by Anthropic",
+   "content": "Claude by Anthropic · US overall-top-free: rank 10.",
+   "url": "https://apps.apple.com/us/app/claude-by-anthropic/id6473753684",
+   "expect": "nothing",
+   "note": "One chart rank at one moment is not evidence of a change."
+  },
+  {
+   "id": "apple-app-stor-depop-buy-sell-clothes",
+   "source": "Apple App Store charts",
+   "title": "Depop - Buy & Sell Clothes",
+   "content": "Depop - Buy & Sell Clothes · US overall-top-free: rank 8.",
+   "url": "https://apps.apple.com/us/app/depop-buy-sell-clothes/id518684914",
+   "expect": "nothing",
+   "note": "One chart rank at one moment is not evidence of a change."
+  },
+  {
+   "id": "apple-app-stor-google",
+   "source": "Apple App Store charts",
+   "title": "Google",
+   "content": "Google · US overall-top-free: rank 10.",
+   "url": "https://apps.apple.com/us/app/google/id284815942",
+   "expect": "nothing",
+   "note": "One chart rank at one moment is not evidence of a change."
+  },
+  {
+   "id": "apple-app-stor-google-gemini",
+   "source": "Apple App Store charts",
+   "title": "Google Gemini",
+   "content": "Google Gemini · US overall-top-free: rank 8.",
+   "url": "https://apps.apple.com/us/app/google-gemini/id6477489729",
+   "expect": "nothing",
+   "note": "One chart rank at one moment is not evidence of a change."
+  },
+  {
+   "id": "apple-app-stor-momo-ai-photo-video-maker",
+   "source": "Apple App Store charts",
+   "title": "Momo: AI Photo & Video Maker",
+   "content": "Momo: AI Photo & Video Maker · US overall-top-free: rank 4.",
+   "url": "https://apps.apple.com/us/app/momo-ai-photo-video-maker/id1658822260",
+   "expect": "nothing",
+   "note": "One chart rank at one moment is not evidence of a change."
+  },
+  {
+   "id": "apple-app-stor-netflix-game-controller",
+   "source": "Apple App Store charts",
+   "title": "Netflix Game Controller",
+   "content": "Netflix Game Controller · US overall-top-free: rank 9.",
+   "url": "https://apps.apple.com/us/app/netflix-game-controller/id6447582581",
+   "expect": "nothing",
+   "note": "One chart rank at one moment is not evidence of a change."
+  },
+  {
+   "id": "apple-app-stor-shots-photo-video-generator",
+   "source": "Apple App Store charts",
+   "title": "Shots: Photo & Video Generator",
+   "content": "Shots: Photo & Video Generator · US overall-top-free: rank 8.",
+   "url": "https://apps.apple.com/us/app/shots-photo-video-generator/id6745820631",
+   "expect": "nothing",
+   "note": "One chart rank at one moment is not evidence of a change."
+  },
+  {
+   "id": "apple-app-stor-storyreel-drama-shorts-tv",
+   "source": "Apple App Store charts",
+   "title": "StoryReel: Drama Shorts & TV",
+   "content": "StoryReel: Drama Shorts & TV · US overall-top-free: rank 9.",
+   "url": "https://apps.apple.com/us/app/storyreel-drama-shorts-tv/id6761538521",
+   "expect": "nothing",
+   "note": "One chart rank at one moment is not evidence of a change."
+  },
+  {
+   "id": "apple-app-stor-whatsapp-messenger",
+   "source": "Apple App Store charts",
+   "title": "WhatsApp Messenger",
+   "content": "WhatsApp Messenger · US overall-top-free: rank 9.",
+   "url": "https://apps.apple.com/us/app/whatsapp-messenger/id310633997",
+   "expect": "nothing",
+   "note": "One chart rank at one moment is not evidence of a change."
+  },
+  {
+   "id": "google-trends-ahs-season-13",
+   "source": "Google Trends",
+   "title": "ahs season 13",
+   "content": "ahs season 13 · US trending search. Reported traffic: 5000+.",
+   "url": "https://trends.google.com/trends/explore?geo=US&q=ahs+season+13",
+   "expect": "nothing",
+   "note": "A trending search term with no explanation of what changed."
+  },
+  {
+   "id": "google-trends-alexandra-eala",
+   "source": "Google Trends",
+   "title": "alexandra eala",
+   "content": "alexandra eala · US trending search. Reported traffic: 2000+.",
+   "url": "https://trends.google.com/trends/explore?geo=US&q=alexandra+eala",
+   "expect": "nothing",
+   "note": "A trending search term with no explanation of what changed."
+  },
+  {
+   "id": "google-trends-eng-vs-sl",
+   "source": "Google Trends",
+   "title": "eng vs sl",
+   "content": "eng vs sl · US trending search. Reported traffic: 2000+.",
+   "url": "https://trends.google.com/trends/explore?geo=US&q=eng+vs+sl",
+   "expect": "nothing",
+   "note": "A trending search term with no explanation of what changed."
+  },
+  {
+   "id": "google-trends-ethan-hawke",
+   "source": "Google Trends",
+   "title": "ethan hawke",
+   "content": "ethan hawke · US trending search. Reported traffic: 200+.",
+   "url": "https://trends.google.com/trends/explore?geo=US&q=ethan+hawke",
+   "expect": "nothing",
+   "note": "A trending search term with no explanation of what changed."
+  },
+  {
+   "id": "google-trends-f35",
+   "source": "Google Trends",
+   "title": "f35",
+   "content": "f35 · US trending search. Reported traffic: 500+.",
+   "url": "https://trends.google.com/trends/explore?geo=US&q=f35",
+   "expect": "nothing",
+   "note": "A trending search term with no explanation of what changed."
+  },
+  {
+   "id": "google-trends-guardians-magic-number",
+   "source": "Google Trends",
+   "title": "guardians magic number",
+   "content": "guardians magic number · US trending search. Reported traffic: 200+.",
+   "url": "https://trends.google.com/trends/explore?geo=US&q=guardians+magic+number",
+   "expect": "nothing",
+   "note": "A trending search term with no explanation of what changed."
+  },
+  {
+   "id": "google-trends-lawrence-tanter",
+   "source": "Google Trends",
+   "title": "lawrence tanter",
+   "content": "lawrence tanter · US trending search. Reported traffic: 2000+.",
+   "url": "https://trends.google.com/trends/explore?geo=US&q=lawrence+tanter",
+   "expect": "nothing",
+   "note": "A trending search term with no explanation of what changed."
+  },
+  {
+   "id": "google-trends-mariners-game",
+   "source": "Google Trends",
+   "title": "mariners game",
+   "content": "mariners game · US trending search. Reported traffic: 200+.",
+   "url": "https://trends.google.com/trends/explore?geo=US&q=mariners+game",
+   "expect": "nothing",
+   "note": "A trending search term with no explanation of what changed."
+  },
+  {
+   "id": "google-trends-netflix-time-travel-series-dark",
+   "source": "Google Trends",
+   "title": "netflix time travel series dark",
+   "content": "netflix time travel series dark · US trending search. Reported traffic: 200+.",
+   "url": "https://trends.google.com/trends/explore?geo=US&q=netflix+time+travel+series+dark",
+   "expect": "nothing",
+   "note": "A trending search term with no explanation of what changed."
+  },
+  {
+   "id": "google-trends-oceans-calling-2026",
+   "source": "Google Trends",
+   "title": "oceans calling 2026",
+   "content": "oceans calling 2026 · US trending search. Reported traffic: 200+.",
+   "url": "https://trends.google.com/trends/explore?geo=US&q=oceans+calling+2026",
+   "expect": "nothing",
+   "note": "A trending search term with no explanation of what changed."
+  },
+  {
+   "id": "google-trends-tommy-tuberville",
+   "source": "Google Trends",
+   "title": "tommy tuberville",
+   "content": "tommy tuberville · US trending search. Reported traffic: 200+.",
+   "url": "https://trends.google.com/trends/explore?geo=US&q=tommy+tuberville",
+   "expect": "nothing",
+   "note": "A trending search term with no explanation of what changed."
+  },
+  {
+   "id": "google-trends-ufc-bjj-11",
+   "source": "Google Trends",
+   "title": "ufc bjj 11",
+   "content": "ufc bjj 11 · US trending search. Reported traffic: 200+.",
+   "url": "https://trends.google.com/trends/explore?geo=US&q=ufc+bjj+11",
+   "expect": "nothing",
+   "note": "A trending search term with no explanation of what changed."
+  },
+  {
+   "id": "google-trends-wendy-s",
+   "source": "Google Trends",
+   "title": "wendy's",
+   "content": "wendy's · US trending search. Reported traffic: 5000+.",
+   "url": "https://trends.google.com/trends/explore?geo=US&q=wendy%27s",
+   "expect": "nothing",
+   "note": "A trending search term with no explanation of what changed."
+  },
+  {
+   "id": "google-trends-when-is-daylight-savings-time",
+   "source": "Google Trends",
+   "title": "when is daylight savings time",
+   "content": "when is daylight savings time · US trending search. Reported traffic: 2000+.",
+   "url": "https://trends.google.com/trends/explore?geo=US&q=when+is+daylight+savings+time",
+   "expect": "nothing",
+   "note": "A trending search term with no explanation of what changed."
+  },
+  {
+   "id": "google-trends-wild-card-standings",
+   "source": "Google Trends",
+   "title": "wild card standings",
+   "content": "wild card standings · US trending search. Reported traffic: 200+.",
+   "url": "https://trends.google.com/trends/explore?geo=US&q=wild+card+standings",
+   "expect": "nothing",
+   "note": "A trending search term with no explanation of what changed."
+  },
+  {
+   "id": "google-trends-xbox",
+   "source": "Google Trends",
+   "title": "xbox",
+   "content": "xbox · US trending search. Reported traffic: 2000+.",
+   "url": "https://trends.google.com/trends/explore?geo=US&q=xbox",
+   "expect": "nothing",
+   "note": "A trending search term with no explanation of what changed."
+  },
+  {
+   "id": "indie-hackers--building-a-5k-mrr-app-while-freelancing-",
+   "source": "Indie Hackers / founder revenue stories",
+   "title": "Building a $5k MRR app while freelancing to keep the lights  on IH+ Subscribers Only",
+   "content": "Building a $5k MRR app while freelancing to keep the lights  on IH+ Subscribers Only\nShaun Donnelly built a hobby project and enjoyed it so much that he quit his job. Now, he's freelancing while growing his $5k MRR product. Here's how.",
+   "url": "https://www.indiehackers.com/post/tech/building-a-5k-mrr-app-while-freelancing-to-keep-the-lights-on-JhX6p14De0nagI0j1Xg1",
+   "expect": "observation",
+   "note": "States $5k MRR reached while freelancing."
+  },
+  {
+   "id": "indie-hackers--from-weekend-project-to-1m-mrr-in-two-ye",
+   "source": "Indie Hackers / founder revenue stories",
+   "title": "From weekend project to $1M MRR in two years",
+   "content": "From weekend project to $1M MRR in two years\nJure Sotošek learned distribution, then grew a product to $1M MRR in two years. Here's how.",
+   "url": "https://www.indiehackers.com/post/tech/from-weekend-project-to-1m-mrr-in-two-years-YRaa1QlGTjaqh0XgzWkc",
+   "expect": "observation",
+   "note": "States $1M MRR two years after a weekend project."
+  },
+  {
+   "id": "indie-hackers--growing-a-side-project-in-a-crowded-mark",
+   "source": "Indie Hackers / founder revenue stories",
+   "title": "Growing a side project in a crowded market to $1M ARR by playing the long game",
+   "content": "Growing a side project in a crowded market to $1M ARR by playing the long game\nJustin Duke took it slow, working a full-time job while he built a side project. This allowed him to make good, long-term decisions. Now, he's at $1M ARR.",
+   "url": "https://www.indiehackers.com/post/tech/growing-a-side-project-in-a-crowded-market-to-1m-arr-by-playing-the-long-game-eL15KZvm2ax20BtiM5i8",
+   "expect": "observation",
+   "note": "States $1M ARR in a crowded market over a long period."
+  },
+  {
+   "id": "indie-hackers--pivoting-a-saas-into-a-mid-5-figure-mrr-",
+   "source": "Indie Hackers / founder revenue stories",
+   "title": "Pivoting a SaaS into a mid-5-figure MRR service company",
+   "content": "Pivoting a SaaS into a mid-5-figure MRR service company\nTjitte Joosten built a SaaS, but his customers wanted services. So, he built a consultancy. And now, it's bringing in a mid-5-figure MRR. Here's how.",
+   "url": "https://www.indiehackers.com/post/services/pivoting-a-saas-into-a-mid-5-figure-mrr-service-company-g66eHSApgPWLDMHo7Ik1",
+   "expect": "observation",
+   "note": "States a SaaS pivoted into a mid-5-figure MRR service company."
+  },
+  {
+   "id": "indie-hackers--quitting-a-career-in-venture-capital-to-",
+   "source": "Indie Hackers / founder revenue stories",
+   "title": "Quitting a career in venture capital to build a $150k ARR portfolio of health  apps IH+ Subscribers Only",
+   "content": "Quitting a career in venture capital to build a $150k ARR portfolio of health  apps IH+ Subscribers Only\nPresh Dineshkumar is building a portfolio of wellness apps and he's currently at $12.5k/mo. Here's how.",
+   "url": "https://www.indiehackers.com/post/tech/quitting-a-career-in-venture-capital-to-build-a-150k-arr-portfolio-of-health-apps-yr495WSeWzC6A4SLoRK8",
+   "expect": "observation",
+   "note": "States a $150k ARR portfolio of health apps."
+  },
+  {
+   "id": "indie-hackers--quitting-his-job-to-grow-his-5-figure-mr",
+   "source": "Indie Hackers / founder revenue stories",
+   "title": "Quitting his job to grow his 5-figure MRR  portfolio IH+ Subscribers Only",
+   "content": "Quitting his job to grow his 5-figure MRR  portfolio IH+ Subscribers Only\nAnatoly Pashias quit his job after a side project gained traction. Now, it's bringing in $7k/mo and his portfolio is bringing in five figures. Here's how.",
+   "url": "https://www.indiehackers.com/post/tech/quitting-his-job-to-grow-his-5-figure-mrr-portfolio-f7ccINEtSYC74PsaFH5i",
+   "expect": "observation",
+   "note": "States a 5-figure MRR portfolio supporting a quit job."
+  },
+  {
+   "id": "indie-hackers--this-founder-left-academia-built-four-fa",
+   "source": "Indie Hackers / founder revenue stories",
+   "title": "This founder left academia, built four failed products, then hit  $12.5k/mo. IH+ Subscribers Only",
+   "content": "This founder left academia, built four failed products, then hit  $12.5k/mo. IH+ Subscribers Only\nAfter four failures, Selene Lee grew a business to $12.5k MRR. Here's how.",
+   "url": "https://www.indiehackers.com/post/tech/this-founder-left-academia-built-four-failed-products-then-hit-12-5k-mo-xkng30lczEuiLG4983UN",
+   "expect": "observation",
+   "note": "States four failures then $12.5k per month."
+  },
+  {
+   "id": "indie-hackers--this-founder-solved-his-agency-s-problem",
+   "source": "Indie Hackers / founder revenue stories",
+   "title": "This founder solved his agency's problem and turned the solution into a $3M ARR SaaS",
+   "content": "This founder solved his agency's problem and turned the solution into a $3M ARR SaaS\nLav Crnobrnja grew his product to $3M ARR. Here's how.",
+   "url": "https://www.indiehackers.com/post/tech/this-founder-solved-his-agencys-problem-and-turned-the-solution-into-a-3m-arr-saas-uS8zjhggjKA4eoXFAUZi",
+   "expect": "observation",
+   "note": "States an agency's internal tool became a $3M ARR SaaS."
+  },
+  {
+   "id": "product-hunt-agentscore",
+   "source": "Product Hunt",
+   "title": "AgentScore",
+   "content": "Daily score to see if your agent gets better Discussion | Link",
+   "url": "https://www.producthunt.com/products/latitude-4",
+   "expect": "nothing",
+   "note": "A product launch line: a pitch, not evidence of a change."
+  },
+  {
+   "id": "product-hunt-ctrlops-1-0",
+   "source": "Product Hunt",
+   "title": "CtrlOps 1.0",
+   "content": "Your server. Audited, managed, and deployed with AI. Discussion | Link",
+   "url": "https://www.producthunt.com/products/ctrlops",
+   "expect": "nothing",
+   "note": "A product launch line: a pitch, not evidence of a change."
+  },
+  {
+   "id": "product-hunt-floot-mcp",
+   "source": "Product Hunt",
+   "title": "Floot MCP",
+   "content": "Build and ship web and mobile apps inside Claude or ChatGPT Discussion | Link",
+   "url": "https://www.producthunt.com/products/floot",
+   "expect": "either",
+   "note": "Apps built inside Claude or ChatGPT is a distribution signal, but it is one launch line."
+  },
+  {
+   "id": "product-hunt-harness-manager",
+   "source": "Product Hunt",
+   "title": "Harness Manager",
+   "content": "Your AI coding stack manager, all in one place Discussion | Link",
+   "url": "https://www.producthunt.com/products/harness-manager",
+   "expect": "nothing",
+   "note": "A product launch line: a pitch, not evidence of a change."
+  },
+  {
+   "id": "product-hunt-intellagents-io",
+   "source": "Product Hunt",
+   "title": "IntellAgents.io",
+   "content": "One AI agent for every call, chat, and DM Discussion | Link",
+   "url": "https://www.producthunt.com/products/intellagents-io",
+   "expect": "nothing",
+   "note": "A product launch line: a pitch, not evidence of a change."
+  },
+  {
+   "id": "product-hunt-jev-seo",
+   "source": "Product Hunt",
+   "title": "jev-seo",
+   "content": "Free Rust CLI SEO/GEO auditor, no subscription needed Discussion | Link",
+   "url": "https://www.producthunt.com/products/jev-seo",
+   "expect": "either",
+   "note": "Free CLI instead of a subscription is a pricing signal, but it is one launch line."
+  },
+  {
+   "id": "product-hunt-jev-state",
+   "source": "Product Hunt",
+   "title": "Jev State",
+   "content": "Turn AI conversations into tests and runnable code Discussion | Link",
+   "url": "https://www.producthunt.com/products/jev-state",
+   "expect": "nothing",
+   "note": "A product launch line: a pitch, not evidence of a change."
+  },
+  {
+   "id": "product-hunt-koreshield",
+   "source": "Product Hunt",
+   "title": "Koreshield",
+   "content": "Security and evidence for AI support agents Discussion | Link",
+   "url": "https://www.producthunt.com/products/koreshield",
+   "expect": "nothing",
+   "note": "A product launch line: a pitch, not evidence of a change."
+  },
+  {
+   "id": "product-hunt-locklines",
+   "source": "Product Hunt",
+   "title": "LockLines",
+   "content": "Design Mac lock screen messages that fit Discussion | Link",
+   "url": "https://www.producthunt.com/products/locklines",
+   "expect": "nothing",
+   "note": "A product launch line: a pitch, not evidence of a change."
+  },
+  {
+   "id": "product-hunt-minimi-2-0",
+   "source": "Product Hunt",
+   "title": "minimi 2.0",
+   "content": "AI cat that closes your open loops Discussion | Link",
+   "url": "https://www.producthunt.com/products/shram",
+   "expect": "nothing",
+   "note": "A product launch line: a pitch, not evidence of a change."
+  },
+  {
+   "id": "product-hunt-noan",
+   "source": "Product Hunt",
+   "title": "NOAN",
+   "content": "The fact layer for your AI agents Discussion | Link",
+   "url": "https://www.producthunt.com/products/noan-2",
+   "expect": "nothing",
+   "note": "A product launch line: a pitch, not evidence of a change."
+  },
+  {
+   "id": "product-hunt-opaline",
+   "source": "Product Hunt",
+   "title": "Opaline",
+   "content": "PostHog for team Claude Code and Codex sessions. Discussion | Link",
+   "url": "https://www.producthunt.com/products/rudel",
+   "expect": "either",
+   "note": "Tooling for team agent sessions hints at a category, on one launch line."
+  },
+  {
+   "id": "product-hunt-opencontroller-by-lyzr",
+   "source": "Product Hunt",
+   "title": "Opencontroller by lyzr",
+   "content": "Govern All your agents with a unified control plane Discussion | Link",
+   "url": "https://www.producthunt.com/products/opencontroller-by-lyzr",
+   "expect": "nothing",
+   "note": "A product launch line: a pitch, not evidence of a change."
+  },
+  {
+   "id": "product-hunt-schol-learn-by-building",
+   "source": "Product Hunt",
+   "title": "Scholé Learn by Building",
+   "content": "Learning should be more than \"click next\" Discussion | Link",
+   "url": "https://www.producthunt.com/products/schole-2",
+   "expect": "nothing",
+   "note": "A product launch line: a pitch, not evidence of a change."
+  },
+  {
+   "id": "product-hunt-storytailor",
+   "source": "Product Hunt",
+   "title": "Storytailor®",
+   "content": "A personal world built around your child’s imagination Discussion | Link",
+   "url": "https://www.producthunt.com/products/storytailor",
+   "expect": "nothing",
+   "note": "A product launch line: a pitch, not evidence of a change."
+  },
+  {
+   "id": "product-hunt-tonebird",
+   "source": "Product Hunt",
+   "title": "ToneBird",
+   "content": "AI reply assistant that remembers your relationships Discussion | Link",
+   "url": "https://www.producthunt.com/products/tonebird",
+   "expect": "nothing",
+   "note": "A product launch line: a pitch, not evidence of a change."
+  },
+  {
+   "id": "selected-marke-improved-shipping-and-duty-data-in-analy",
+   "source": "Selected market / platform changes",
+   "title": "Improved shipping and duty data in Analytics",
+   "content": "We now provides a more complete and timely view of shipping costs and duties. What's changed: Profitability data includes both duties and other shipping costs when they apply to the same order & better supports orders in different currencies. What to expect: You might notice changes to shipping costs, duties, or profit values in custom or Shopify-created reports that use this data such as the \"Average profit margin by market\" & \"Profit margin by order\" reports.",
+   "url": "https://changelog.shopify.com/posts/improved-shipping-and-duty-data-in-analytics",
+   "expect": "either",
+   "note": "A platform reporting change that may or may not alter merchant workflows."
+  }
+ ]
+}

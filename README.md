@@ -440,8 +440,10 @@ successful extraction for the current prompt version (newest first, `EXTRACT_LIM
 per run, default 25). Bumping the prompt version re-extracts everything; items left over
 by a failed or budget-limited run are picked up by the next run.
 
-**Prompts are files.** `prompts/observation_extractor_v1.md` is the current one and its
-filename is the version stored on every call and every observation.
+**Prompts are files.** `prompts/observation_extractor_v3.md` is the current one and its
+filename is the version stored on every call and every observation. A run can override it
+with `prompt_version` in its params, which changes the task keys, so switching versions
+re-extracts rather than silently mixing results.
 
 **Grounding.** Each observation must carry an `evidence_quote` that really appears in the
 item's title or content, compared after normalizing whitespace and case. Anything else is
@@ -469,6 +471,43 @@ than burning the budget on retries.
 
 Migrations: `d4e5f6a70002` adds `llm_calls`; `e5f6a7b80003` adds `prompt_version`,
 `llm_call_id` and `ordinal` to observations.
+
+## Evals
+
+`evals/dataset.json` holds 51 real collected items labelled by hand: `observation` when a
+careful reader should report something, `nothing` when an empty result is correct, and
+`either` for the defensible middle, which is not scored. Most items are labelled
+`nothing`, because most of what this system collects is a chart rank or a search keyword.
+
+```sh
+python -m app.evals.run --route ollama:llama3.2 --prompt observation_extractor_v3
+```
+
+Reports land in `evals/reports/`. Calls are cached by dataset, item, model and prompt
+version, so re-scoring the same combination is free and instant; changing the prompt or
+the model pays once.
+
+What the numbers mean:
+
+- **invented_rate** — items labelled `nothing` where the model reported something anyway.
+  This is the number that matters: a model that finds signal everywhere is not a filter.
+- **recall** — items labelled `observation` where the model reported something grounded.
+- **ungrounded_rate** — observations dropped because the quote is not in the source.
+- **restated** — "evidence" that is only the item's title quoted back.
+
+Measured on llama3.2 (local, free), same dataset:
+
+| prompt | invented | recall | ungrounded | restated |
+| --- | --- | --- | --- | --- |
+| v1 | 35/39 (90%) | 8/8 | 24% | 2 |
+| v2 | 14/39 (36%) | 5/8 | 34% | 0 |
+| v3 | 1/39 (3%) | 5/8 | 31% | 1 |
+
+v1 called almost everything interesting. v2 added the rule that a launch blurb is not a
+change, and v3 added that a search-traffic figure and a chart rank are not evidence. The
+three recall losses are the same stories detected but quoted inaccurately by a 3B model
+(a mangled `$`, an escaped apostrophe, an invented `$12.5000`), so the grounding check
+drops them. Grounding ignores punctuation style but never digits.
 
 ## Product Hunt — New Business discovery
 

@@ -267,3 +267,27 @@ then `uv sync` if it happens again.
 Next: label ~50 collected items as an eval set (including "nothing here" cases), measure
 signals found, signals invented and grounding failures, then decide which model each
 purpose routes to.
+
+
+## Eval set and prompt iteration (2026-09-24)
+
+`evals/dataset.json`: 51 collected items labelled by hand — 8 `observation`
+(Indie Hackers revenue stories), 39 `nothing` (Apple chart ranks, Google Trends keywords,
+Product Hunt launch lines), 4 `either` (unscored). `app/evals/` runs the dataset through
+the extractor and scores invented, recall, ungrounded, restated, cost and latency;
+reports are kept in `evals/reports/`. Gateway caching keys on dataset, item, model and
+prompt version, so repeating a scored combination is free.
+
+Baseline llama3.2 with v1: invented on 35 of 39 quiet items. v2 (a launch blurb is not a
+change) cut it to 14; v3 (a traffic figure or chart rank is not evidence) cut it to 1.
+Recall is 5 of 8 for v2 and v3 — the three losses are stories the model did detect but
+quoted inaccurately, which the grounding check rejects. Default prompt is now v3, and
+runs can override it through `prompt_version` in run params.
+
+Grounding now folds typographic punctuation (curly quotes, dashes, trailing stops) but
+never digits, so a changed number still fails.
+
+Next: compare a cheap OpenRouter model against this baseline (needs a key), and treat
+input quality as the real limit — chart ranks and keywords carry no evidence, so the
+planned follow-up step should investigate selected entities rather than extracting from
+one-liners.
