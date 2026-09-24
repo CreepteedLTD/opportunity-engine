@@ -19,6 +19,33 @@ class Settings(BaseSettings):
     collection_limit: int = Field(default=10, ge=1, le=50)
     db_connect_timeout: int = Field(default=3, ge=1, le=30)
 
+    # Model routing: "<provider>:<model>", provider being openrouter or ollama.
+    llm_route_extract: str = "ollama:qwen2.5:7b"
+    openrouter_base_url: str = "https://openrouter.ai/api/v1"
+    openrouter_api_key: SecretStr | None = None
+    ollama_base_url: str = "http://host.docker.internal:11434/v1"
+    # Dollars per million tokens: {"model": [prompt, completion]}.
+    llm_prices: dict[str, tuple[float, float]] = {}
+    llm_estimate_usd: float = Field(default=0.01, gt=0, le=1)
+    daily_llm_budget_usd: float = Field(default=1.0, ge=0, le=100)
+    extract_limit_per_run: int = Field(default=25, ge=0, le=200)
+
+    @field_validator("llm_route_extract")
+    @classmethod
+    def validate_route(cls, value: str) -> str:
+        provider, _, model = value.partition(":")
+        if provider not in {"openrouter", "ollama"} or not model:
+            raise ValueError("Route must be openrouter:<model> or ollama:<model>")
+        return value
+
+    def route(self, purpose: str) -> tuple[str, str]:
+        provider, _, model = getattr(self, f"llm_route_{purpose}").partition(":")
+        return provider, model
+
+    def run_budget_usd(self) -> float:
+        """Split the daily allowance over the scheduled runs of a day."""
+        return self.daily_llm_budget_usd / max(1, 24 // self.collection_interval_hours)
+
     @field_validator("database_url")
     @classmethod
     def validate_database_url(cls, value: SecretStr) -> SecretStr:

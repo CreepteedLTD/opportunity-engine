@@ -50,6 +50,7 @@ def test_migration_roundtrip_and_drift(migrated_database):
         "collection_runs",
         "runs",
         "tasks",
+        "llm_calls",
     }
     command.check(config)
     connection.commit()
