@@ -8,8 +8,9 @@ from sqlalchemy import create_engine, select
 from sqlalchemy.orm import Session
 
 from app.llm.gateway import Gateway
-from app.models import Observation, RawItem, Run, Source, Task
+from app.models import RawItem, Run, Source, Task
 from app.orchestration.daily import build_handlers
+from app.orchestration.queue import start_run
 from app.orchestration.service import cycle
 from app.services.ingestion import seed_sources
 from app.sources.catalog import CATALOG
@@ -17,7 +18,7 @@ from tests.test_daily import apple_chart
 from tests.test_extraction import FOUND, NOTHING
 from tests.test_llm import FakeProvider, reply
 
-PARAMS = {"country": "US", "limit": 10, "extract_limit": 25}
+PARAMS = {"country": "US", "limit": 10, "extract_limit": 25, "investigate_limit": 5}
 
 
 def handlers_for(client, *replies):
@@ -54,7 +55,7 @@ def test_one_cycle_schedules_collects_and_finishes_the_run(migrated_database, sc
         async with httpx.AsyncClient(transport=httpx.MockTransport(apple_chart)) as client:
             await cycle(
                 schema_engine,
-                handlers=handlers_for(client, reply(FOUND)),
+                handlers=handlers_for(client, reply(FOUND), reply(NOTHING)),
                 owner="worker-a",
                 interval_hours=6,
                 params=PARAMS,
@@ -68,10 +69,14 @@ def test_one_cycle_schedules_collects_and_finishes_the_run(migrated_database, sc
         assert run.workflow == "daily"
         assert run.status == "succeeded"
         assert run.stage is None
-        assert sorted(session.scalars(select(Task.kind))) == ["collect_source", "extract_item"]
-        assert session.scalar(select(RawItem.title)) == "Example"
-        # The chart entry carries no quotable evidence, so nothing is invented from it.
-        assert session.scalar(select(Observation)) is None
+        assert sorted(set(session.scalars(select(Task.kind)))) == [
+            "collect_source",
+            "extract_item",
+            "investigate_entity",
+        ]
+        titles = sorted(session.scalars(select(RawItem.title)))
+        # The chart entry, plus the richer detail record the investigate stage fetched.
+        assert titles == ["Example", "Example — App Store details"]
 
 
 @pytest.mark.integration
@@ -84,7 +89,7 @@ def test_a_second_cycle_in_the_same_slot_adds_no_work(migrated_database, schema_
             for _ in range(2):
                 await cycle(
                     schema_engine,
-                    handlers=handlers_for(client, reply(NOTHING)),
+                    handlers=handlers_for(client, reply(NOTHING), reply(NOTHING)),
                     owner="worker-a",
                     interval_hours=6,
                     params=PARAMS,
@@ -95,7 +100,7 @@ def test_a_second_cycle_in_the_same_slot_adds_no_work(migrated_database, schema_
 
     with Session(connection) as session:
         assert len(list(session.scalars(select(Run)))) == 1
-        assert len(list(session.scalars(select(Task)))) == 2
+        assert len(list(session.scalars(select(Task)))) == 4  # collect, investigate, 2 extracts
 
 
 @pytest.mark.integration
@@ -107,7 +112,7 @@ def test_cycle_resumes_a_run_left_behind_by_a_dead_worker(migrated_database, sch
         async with httpx.AsyncClient(transport=httpx.MockTransport(apple_chart)) as client:
             await cycle(
                 schema_engine,
-                handlers=handlers_for(client, reply(NOTHING), reply(NOTHING)),
+                handlers=handlers_for(client, *[reply(NOTHING)] * 4),
                 owner="worker-a",
                 interval_hours=6,
                 params=PARAMS,
@@ -132,4 +137,32 @@ def test_cycle_resumes_a_run_left_behind_by_a_dead_worker(migrated_database, sch
         assert task.status == "succeeded"
         assert task.attempts == 2
         assert session.scalar(select(Run)).status == "succeeded"
-        assert len(list(session.scalars(select(RawItem)))) == 1
+        assert len(list(session.scalars(select(RawItem)))) == 2
+
+
+@pytest.mark.integration
+def test_runs_of_unknown_workflows_do_not_stall_the_worker(migrated_database, schema_engine):
+    connection, _ = migrated_database
+    only_app_store(connection)
+    with Session(connection) as session:
+        # An eval run is stored like any other run, but the worker does not drive it.
+        start_run(session, workflow="eval", key="eval:v1:some-model")
+        session.commit()
+    connection.commit()
+
+    async def go():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(apple_chart)) as client:
+            await cycle(
+                schema_engine,
+                handlers=handlers_for(client, *[reply(NOTHING)] * 4),
+                owner="worker-a",
+                interval_hours=6,
+                params=PARAMS,
+                budget_usd=0.25,
+            )
+
+    asyncio.run(go())
+
+    with Session(connection) as session:
+        daily = session.scalar(select(Run).where(Run.workflow == "daily"))
+        assert daily.status == "succeeded"

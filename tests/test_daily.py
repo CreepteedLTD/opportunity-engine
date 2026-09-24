@@ -26,6 +26,29 @@ def schema_engine(migrated_database):
 
 
 def apple_chart(request):
+    """The Apple chart feed, plus the lookup the investigate stage makes for each app."""
+    if request.url.host == "itunes.apple.com":
+        return httpx.Response(
+            200,
+            json={
+                "resultCount": 1,
+                "results": [
+                    {
+                        "trackName": "Example",
+                        "description": "An example app with a weekly subscription.",
+                        "trackViewUrl": "https://apps.apple.com/us/app/id123",
+                        "formattedPrice": "Free",
+                        "averageUserRating": 4.2,
+                        "userRatingCount": 900,
+                        "genres": ["Utilities"],
+                        "releaseDate": "2025-01-01T00:00:00Z",
+                        "currentVersionReleaseDate": "2026-09-10T00:00:00Z",
+                        "sellerName": "Example Ltd",
+                        "version": "1.2",
+                    }
+                ],
+            },
+        )
     if request.url.host != "rss.marketingtools.apple.com":
         return httpx.Response(404)
     return httpx.Response(

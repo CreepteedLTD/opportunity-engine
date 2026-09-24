@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 from app.collectors.base import CollectionContext
 from app.models import Run
 from app.orchestration.extract import EXTRACT, extract_handler, plan_extracting
+from app.orchestration.investigate import INVESTIGATE, investigate_handler, plan_investigating
 from app.orchestration.queue import enqueue
 from app.orchestration.workflow import Stage
 from app.services.ingestion import collect_source, get_source
@@ -35,7 +36,11 @@ def plan_collecting(session: Session, run: Run) -> None:
         )
 
 
-DAILY = [Stage("collecting", plan_collecting), Stage("extracting", plan_extracting)]
+DAILY = [
+    Stage("collecting", plan_collecting),
+    Stage("investigating", plan_investigating),
+    Stage("extracting", plan_extracting),
+]
 
 
 def collect_handler(client):
@@ -57,4 +62,8 @@ def collect_handler(client):
 
 def build_handlers(client, gateway, model: str) -> dict:
     """What the worker knows how to do."""
-    return {COLLECT: collect_handler(client), EXTRACT: extract_handler(gateway, model=model)}
+    return {
+        COLLECT: collect_handler(client),
+        INVESTIGATE: investigate_handler(client),
+        EXTRACT: extract_handler(gateway, model=model),
+    }

@@ -36,6 +36,7 @@ def run_params(settings: Settings) -> dict:
         "country": settings.collection_country,
         "limit": settings.collection_limit,
         "extract_limit": settings.extract_limit_per_run,
+        "investigate_limit": settings.investigate_limit_per_run,
     }
 
 
@@ -60,9 +61,14 @@ def gateway_for(settings: Settings, client) -> tuple[Gateway, str]:
 
 
 def advance_active(engine: Engine) -> None:
-    """Give every unfinished run a chance to move on, including ones we did not touch."""
+    """Give every unfinished run a chance to move on, including ones we did not touch.
+
+    Runs of other workflows, such as eval runs, are none of this worker's business.
+    """
     with Session(engine) as session:
-        runs = list(session.scalars(select(Run).where(Run.status == "running")))
+        runs = list(
+            session.scalars(select(Run).where(Run.status == "running", Run.workflow.in_(WORKFLOWS)))
+        )
         for run in runs:
             advance(session, run, WORKFLOWS[run.workflow])
 
