@@ -1,6 +1,7 @@
 import asyncio
 import uuid
 from decimal import Decimal
+from types import SimpleNamespace
 
 import pytest
 from sqlalchemy import select
@@ -8,7 +9,16 @@ from sqlalchemy.orm import Session
 
 from app.llm.gateway import Gateway
 from app.models import Observation, RawItem, Source, Task
-from app.orchestration.extract import EXTRACT, PROMPT_VERSION, extract_handler, plan_extracting
+from app.orchestration.extract import (
+    EXTRACT,
+    PROMPT_VERSION,
+    ObservationDraft,
+    extract_handler,
+    is_grounded,
+    load_prompt,
+    messages_for,
+    plan_extracting,
+)
 from app.orchestration.queue import claim, complete, start_run
 from tests.test_llm import FakeProvider, reply
 
@@ -45,6 +55,22 @@ def an_item(session, *, title="Voice API price cut", content="The API now costs 
     session.add(item)
     session.flush()
     return item
+
+
+def draft_quoting(quote):
+    return ObservationDraft(
+        title="T",
+        summary="S",
+        observation_type="other",
+        topics=[],
+        why_interesting="W",
+        novelty_score=1,
+        commercial_signal_score=1,
+        change_score=1,
+        weirdness_score=1,
+        confidence_score=1,
+        evidence_quote=quote,
+    )
 
 
 def a_run(session, key="daily:extract", budget="1.00"):
@@ -199,3 +225,46 @@ def test_only_the_extract_kind_is_planned(migrated_database):
         session.commit()
 
         assert session.scalar(select(Task.kind)) == EXTRACT
+
+
+@pytest.mark.integration
+def test_the_prompt_version_of_the_run_decides_the_task_keys(migrated_database):
+    connection, _ = migrated_database
+    with Session(connection) as session:
+        run = a_run(session)
+        run.params = {"prompt_version": "observation_extractor_v2"}
+        item = an_item(session)
+        session.commit()
+
+        plan_extracting(session, run)
+        session.commit()
+
+        assert session.scalar(select(Task.key)) == f"extract:{item.id}:observation_extractor_v2"
+
+
+def test_each_prompt_version_is_its_own_file():
+    assert "evidence_quote" in load_prompt("observation_extractor_v1")
+    with pytest.raises(FileNotFoundError):
+        load_prompt("no_such_prompt")
+
+
+def test_messages_carry_the_chosen_prompt():
+    item = SimpleNamespace(title="T", content="C", url="https://example.com")
+
+    messages = messages_for(item, prompt_version="observation_extractor_v1")
+
+    assert messages[0]["content"] == load_prompt("observation_extractor_v1")
+    assert "https://example.com" in messages[1]["content"]
+
+
+def test_typographic_punctuation_does_not_fail_grounding():
+    item = SimpleNamespace(title="Agency tool", content="He solved his agency's problem.")
+
+    assert is_grounded(item, draft_quoting("his agency’s problem"))
+    assert is_grounded(item, draft_quoting("his agency's problem."))
+
+
+def test_a_changed_number_still_fails_grounding():
+    item = SimpleNamespace(title="Founder story", content="then hit $12.5k/mo after four tries.")
+
+    assert not is_grounded(item, draft_quoting("then hit $12.5000/mo"))

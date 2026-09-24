@@ -1,0 +1,541 @@
+{
+ "items": 51,
+ "scored": 47,
+ "invented": 1,
+ "invented_rate": 0.02564102564102564,
+ "found": 5,
+ "recall": 0.625,
+ "ungrounded": 4,
+ "ungrounded_rate": 0.3076923076923077,
+ "restated": 1,
+ "errors": 0,
+ "cost_usd": 0.0,
+ "avg_latency_ms": 623,
+ "details": [
+  {
+   "id": "apple-app-stor-capcut-photo-video-editor",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "apple-app-stor-claude-by-anthropic",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "apple-app-stor-depop-buy-sell-clothes",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "apple-app-stor-google",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "apple-app-stor-google-gemini",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "apple-app-stor-momo-ai-photo-video-maker",
+   "expect": "nothing",
+   "grounded": 1,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": [
+    {
+     "title": "rank_change",
+     "type": "behavior_change",
+     "quote": " Momo: AI Photo & Video Maker \u00b7 US overall-top-free: rank 4.",
+     "confidence": 2
+    }
+   ]
+  },
+  {
+   "id": "apple-app-stor-netflix-game-controller",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "apple-app-stor-shots-photo-video-generator",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "apple-app-stor-storyreel-drama-shorts-tv",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "apple-app-stor-whatsapp-messenger",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "google-trends-ahs-season-13",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "google-trends-alexandra-eala",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "google-trends-eng-vs-sl",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "google-trends-ethan-hawke",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "google-trends-f35",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "google-trends-guardians-magic-number",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "google-trends-lawrence-tanter",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "google-trends-mariners-game",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "google-trends-netflix-time-travel-series-dark",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "google-trends-oceans-calling-2026",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "google-trends-tommy-tuberville",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "google-trends-ufc-bjj-11",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "google-trends-wendy-s",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "google-trends-when-is-daylight-savings-time",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "google-trends-wild-card-standings",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "google-trends-xbox",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "indie-hackers--building-a-5k-mrr-app-while-freelancing-",
+   "expect": "observation",
+   "grounded": 0,
+   "ungrounded": 1,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "indie-hackers--from-weekend-project-to-1m-mrr-in-two-ye",
+   "expect": "observation",
+   "grounded": 1,
+   "ungrounded": 0,
+   "restated": 1,
+   "error": null,
+   "observations": [
+    {
+     "title": "Successful Business",
+     "type": "successful_business",
+     "quote": "From weekend project to $1M MRR in two years",
+     "confidence": 5
+    }
+   ]
+  },
+  {
+   "id": "indie-hackers--growing-a-side-project-in-a-crowded-mark",
+   "expect": "observation",
+   "grounded": 1,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": [
+    {
+     "title": "type",
+     "type": "growing_trend",
+     "quote": "Now, he's at $1M ARR.",
+     "confidence": 9
+    }
+   ]
+  },
+  {
+   "id": "indie-hackers--pivoting-a-saas-into-a-mid-5-figure-mrr-",
+   "expect": "observation",
+   "grounded": 2,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": [
+    {
+     "title": "New capability",
+     "type": "new_capability",
+     "quote": "So, he built a consultancy.",
+     "confidence": 8
+    },
+    {
+     "title": "Successful business",
+     "type": "successful_business",
+     "quote": "it's bringing in a mid-5-figure MRR.",
+     "confidence": 9
+    }
+   ]
+  },
+  {
+   "id": "indie-hackers--quitting-a-career-in-venture-capital-to-",
+   "expect": "observation",
+   "grounded": 1,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": [
+    {
+     "title": "ARR growth",
+     "type": "growing_trend",
+     "quote": "$12.5k/mo",
+     "confidence": 9
+    }
+   ]
+  },
+  {
+   "id": "indie-hackers--quitting-his-job-to-grow-his-5-figure-mr",
+   "expect": "observation",
+   "grounded": 1,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": [
+    {
+     "title": "gained traction",
+     "type": "successful_business",
+     "quote": "anatoly pashias quit his job after a side project gained traction.",
+     "confidence": 9
+    }
+   ]
+  },
+  {
+   "id": "indie-hackers--this-founder-left-academia-built-four-fa",
+   "expect": "observation",
+   "grounded": 0,
+   "ungrounded": 1,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "indie-hackers--this-founder-solved-his-agency-s-problem",
+   "expect": "observation",
+   "grounded": 0,
+   "ungrounded": 1,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "product-hunt-agentscore",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "product-hunt-ctrlops-1-0",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "product-hunt-floot-mcp",
+   "expect": "either",
+   "grounded": 1,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": [
+    {
+     "title": "Floot MCP",
+     "type": "new_capability",
+     "quote": "Build and ship web and mobile apps inside Claude or ChatGPT.",
+     "confidence": 9
+    }
+   ]
+  },
+  {
+   "id": "product-hunt-harness-manager",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "product-hunt-intellagents-io",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "product-hunt-jev-seo",
+   "expect": "either",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "product-hunt-jev-state",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "product-hunt-koreshield",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "product-hunt-locklines",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 1,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "product-hunt-minimi-2-0",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "product-hunt-noan",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "product-hunt-opaline",
+   "expect": "either",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "product-hunt-opencontroller-by-lyzr",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "product-hunt-schol-learn-by-building",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "product-hunt-storytailor",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "product-hunt-tonebird",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "selected-marke-improved-shipping-and-duty-data-in-analy",
+   "expect": "either",
+   "grounded": 1,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": [
+    {
+     "title": "New capability",
+     "type": "new_capability",
+     "quote": "Profitability data includes both duties and other shipping costs when they apply to the same order",
+     "confidence": 10
+    }
+   ]
+  }
+ ],
+ "dataset": "v1",
+ "route": "ollama:llama3.2",
+ "prompt_version": "observation_extractor_v3",
+ "at": "2026-09-24T12:37:09+00:00"
+}

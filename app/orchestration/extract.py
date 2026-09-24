@@ -4,6 +4,7 @@ import logging
 import re
 import uuid
 from datetime import UTC, datetime
+from functools import cache
 from pathlib import Path
 from typing import Literal
 
@@ -19,8 +20,8 @@ logger = logging.getLogger(__name__)
 
 EXTRACT = "extract_item"
 EXTRACT_TIMEOUT_S = 120
-PROMPT_VERSION = "observation_extractor_v1"
-PROMPT = (Path(__file__).resolve().parents[2] / "prompts" / f"{PROMPT_VERSION}.md").read_text()
+PROMPT_VERSION = "observation_extractor_v3"
+PROMPTS = Path(__file__).resolve().parents[2] / "prompts"
 DEFAULT_LIMIT = 25
 MAX_CONTENT_CHARS = 6000
 
@@ -62,10 +63,18 @@ class Extraction(BaseModel):
     observations: list[ObservationDraft] = Field(default_factory=list, max_length=3)
 
 
+@cache
+def load_prompt(version: str) -> str:
+    """Prompts live in files; the filename is the version recorded on every call."""
+    return (PROMPTS / f"{version}.md").read_text()
+
+
 def plan_extracting(session: Session, run: Run) -> None:
     """Queue the backlog: items with no successful extraction for this prompt version."""
-    limit = (run.params or {}).get("extract_limit", DEFAULT_LIMIT)
-    already = exists().where(Task.key == func.concat("extract:", RawItem.id, f":{PROMPT_VERSION}"))
+    params = run.params or {}
+    limit = params.get("extract_limit", DEFAULT_LIMIT)
+    version = params.get("prompt_version", PROMPT_VERSION)
+    already = exists().where(Task.key == func.concat("extract:", RawItem.id, f":{version}"))
     items = session.scalars(
         select(RawItem.id).where(~already).order_by(RawItem.fetched_at.desc()).limit(limit)
     )
@@ -74,14 +83,30 @@ def plan_extracting(session: Session, run: Run) -> None:
             session,
             run,
             kind=EXTRACT,
-            key=f"extract:{item_id}:{PROMPT_VERSION}",
+            key=f"extract:{item_id}:{version}",
             input={"raw_item_id": str(item_id)},
             timeout_s=EXTRACT_TIMEOUT_S,
         )
 
 
+# Typographic variants a model may "helpfully" substitute for the characters in the text.
+PUNCTUATION = str.maketrans(
+    {
+        "\u2019": "'",
+        "\u2018": "'",
+        "\u201c": '"',
+        "\u201d": '"',
+        "\u2013": "-",
+        "\u2014": "-",
+        "\u00a0": " ",
+    }
+)
+
+
 def normalize(text: str) -> str:
-    return re.sub(r"\s+", " ", text or "").strip().casefold()
+    """Compare on words and numbers; punctuation style is not evidence, digits are."""
+    folded = (text or "").translate(PUNCTUATION)
+    return re.sub(r"\s+", " ", folded).strip(" .,;:!?").casefold()
 
 
 def is_grounded(item: RawItem, draft: ObservationDraft) -> bool:
@@ -90,10 +115,10 @@ def is_grounded(item: RawItem, draft: ObservationDraft) -> bool:
     return bool(quote) and quote in normalize(f"{item.title} {item.content}")
 
 
-def messages_for(item: RawItem) -> list[dict]:
+def messages_for(item: RawItem, *, prompt_version: str = PROMPT_VERSION) -> list[dict]:
     body = (item.content or "")[:MAX_CONTENT_CHARS]
     return [
-        {"role": "system", "content": PROMPT},
+        {"role": "system", "content": load_prompt(prompt_version)},
         {
             "role": "user",
             "content": f"Source: {item.url}\nTitle: {item.title}\n\n{body}",
@@ -107,14 +132,15 @@ def extract_handler(gateway, *, model: str):
     async def handle(session: Session, task: Task) -> dict:
         item = session.get(RawItem, uuid.UUID(task.input["raw_item_id"]))
         run = session.get(Run, task.run_id)
+        version = (run.params or {}).get("prompt_version", PROMPT_VERSION)
         try:
             extraction = await gateway.complete(
                 session,
                 run=run,
                 step_key=f"{task.key}:call",
                 purpose="extract",
-                prompt_version=PROMPT_VERSION,
-                messages=messages_for(item),
+                prompt_version=version,
+                messages=messages_for(item, prompt_version=version),
                 schema=Extraction,
                 model=model,
                 task_id=task.id,
@@ -140,7 +166,7 @@ def extract_handler(gateway, *, model: str):
                     source_id=item.source_id,
                     source_url=item.url,
                     observed_at=item.published_at or datetime.now(UTC),
-                    prompt_version=PROMPT_VERSION,
+                    prompt_version=version,
                     llm_call_id=call_id,
                     ordinal=kept,
                     **draft.model_dump(),
