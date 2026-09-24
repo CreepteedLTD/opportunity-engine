@@ -1,5 +1,6 @@
 import uuid
 from datetime import datetime
+from decimal import Decimal
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Header, HTTPException
@@ -8,6 +9,7 @@ from sqlalchemy import func, select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
+from app.config import Settings
 from app.database import get_session
 from app.models import Run, Task
 from app.orchestration.daily import DAILY
@@ -66,7 +68,13 @@ def start(body: RunRequest, session: DB) -> RunView:
             key=f"manual:{uuid.uuid4()}",
             stage=DAILY[0].name,
         )
-        run.params = {"country": body.country.upper(), "limit": body.limit}
+        settings = Settings()
+        run.params = {
+            "country": body.country.upper(),
+            "limit": body.limit,
+            "extract_limit": settings.extract_limit_per_run,
+        }
+        run.budget_usd = Decimal(str(settings.run_budget_usd()))
         DAILY[0].plan(session, run)
         session.commit()
     except SQLAlchemyError:

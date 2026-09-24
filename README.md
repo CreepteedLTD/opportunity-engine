@@ -433,6 +433,43 @@ Migration `c1d2e3f40001` adds `runs` and `tasks`. The older `collection_runs` ta
 left in place for history but is no longer written; the advisory-lock runner, the
 `collector` service and `POST /api/collection-runs` are gone.
 
+## Observations and model calls
+
+After collection, the `extracting` stage queues one task per raw item that has no
+successful extraction for the current prompt version (newest first, `EXTRACT_LIMIT_PER_RUN`
+per run, default 25). Bumping the prompt version re-extracts everything; items left over
+by a failed or budget-limited run are picked up by the next run.
+
+**Prompts are files.** `prompts/observation_extractor_v1.md` is the current one and its
+filename is the version stored on every call and every observation.
+
+**Grounding.** Each observation must carry an `evidence_quote` that really appears in the
+item's title or content, compared after normalizing whitespace and case. Anything else is
+dropped and counted as `ungrounded` in the task result. Finding nothing is a valid result
+and the normal one for a chart entry or a bare keyword.
+
+**Routing.** `LLM_ROUTE_EXTRACT` is `<provider>:<model>`, with provider `ollama` or
+`openrouter`; no model name appears in the code. Both speak the same OpenAI-compatible
+API, so switching is configuration. Local runs need Ollama reachable at
+`OLLAMA_BASE_URL` (`host.docker.internal` from Compose); OpenRouter needs
+`OPENROUTER_API_KEY`.
+
+**Cost and budget.** Every call is stored in `llm_calls` with purpose, model, prompt
+version, tokens, cost, latency, status and the validated output. A repeated step key
+returns the stored reply instead of paying again, which is what makes a retried task
+cheap. Cost comes from the provider when it reports one, otherwise from `LLM_PRICES`
+(dollars per million tokens); local models are free. Each run holds
+`DAILY_LLM_BUDGET_USD` divided by the runs per day, reserved before each call and
+corrected afterwards. When a run is out of budget the remaining extract tasks are
+cancelled and their items wait for the next run.
+
+**Bad output.** A reply that does not match the schema gets one repair attempt that
+includes the validation error; a second failure is permanent, so the task dies rather
+than burning the budget on retries.
+
+Migrations: `d4e5f6a70002` adds `llm_calls`; `e5f6a7b80003` adds `prompt_version`,
+`llm_call_id` and `ordinal` to observations.
+
 ## Product Hunt — New Business discovery
 
 Product Hunt now uses its public Atom feed at https://www.producthunt.com/feed.

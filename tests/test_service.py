@@ -7,11 +7,22 @@ import pytest
 from sqlalchemy import create_engine, select
 from sqlalchemy.orm import Session
 
-from app.models import RawItem, Run, Source, Task
+from app.llm.gateway import Gateway
+from app.models import Observation, RawItem, Run, Source, Task
+from app.orchestration.daily import build_handlers
 from app.orchestration.service import cycle
 from app.services.ingestion import seed_sources
 from app.sources.catalog import CATALOG
 from tests.test_daily import apple_chart
+from tests.test_extraction import FOUND, NOTHING
+from tests.test_llm import FakeProvider, reply
+
+PARAMS = {"country": "US", "limit": 10, "extract_limit": 25}
+
+
+def handlers_for(client, *replies):
+    gateway = Gateway(FakeProvider(*replies))
+    return build_handlers(client, gateway, "fake/model")
 
 
 @pytest.fixture
@@ -41,7 +52,14 @@ def test_one_cycle_schedules_collects_and_finishes_the_run(migrated_database, sc
 
     async def go():
         async with httpx.AsyncClient(transport=httpx.MockTransport(apple_chart)) as client:
-            await cycle(schema_engine, client=client, owner="worker-a", interval_hours=6)
+            await cycle(
+                schema_engine,
+                handlers=handlers_for(client, reply(FOUND)),
+                owner="worker-a",
+                interval_hours=6,
+                params=PARAMS,
+                budget_usd=0.25,
+            )
 
     asyncio.run(go())
 
@@ -50,8 +68,10 @@ def test_one_cycle_schedules_collects_and_finishes_the_run(migrated_database, sc
         assert run.workflow == "daily"
         assert run.status == "succeeded"
         assert run.stage is None
-        assert session.scalar(select(Task.status)) == "succeeded"
+        assert sorted(session.scalars(select(Task.kind))) == ["collect_source", "extract_item"]
         assert session.scalar(select(RawItem.title)) == "Example"
+        # The chart entry carries no quotable evidence, so nothing is invented from it.
+        assert session.scalar(select(Observation)) is None
 
 
 @pytest.mark.integration
@@ -62,13 +82,20 @@ def test_a_second_cycle_in_the_same_slot_adds_no_work(migrated_database, schema_
     async def go():
         async with httpx.AsyncClient(transport=httpx.MockTransport(apple_chart)) as client:
             for _ in range(2):
-                await cycle(schema_engine, client=client, owner="worker-a", interval_hours=6)
+                await cycle(
+                    schema_engine,
+                    handlers=handlers_for(client, reply(NOTHING)),
+                    owner="worker-a",
+                    interval_hours=6,
+                    params=PARAMS,
+                    budget_usd=0.25,
+                )
 
     asyncio.run(go())
 
     with Session(connection) as session:
         assert len(list(session.scalars(select(Run)))) == 1
-        assert len(list(session.scalars(select(Task)))) == 1
+        assert len(list(session.scalars(select(Task)))) == 2
 
 
 @pytest.mark.integration
@@ -78,14 +105,21 @@ def test_cycle_resumes_a_run_left_behind_by_a_dead_worker(migrated_database, sch
 
     async def go():
         async with httpx.AsyncClient(transport=httpx.MockTransport(apple_chart)) as client:
-            await cycle(schema_engine, client=client, owner="worker-a", interval_hours=6)
+            await cycle(
+                schema_engine,
+                handlers=handlers_for(client, reply(NOTHING), reply(NOTHING)),
+                owner="worker-a",
+                interval_hours=6,
+                params=PARAMS,
+                budget_usd=0.25,
+            )
 
     asyncio.run(go())
     # Simulate the crash: the task never finished and its lease has run out.
     with Session(connection) as session:
         run = session.scalar(select(Run))
         run.status, run.stage, run.finished_at = "running", "collecting", None
-        task = session.scalar(select(Task))
+        task = session.scalar(select(Task).where(Task.kind == "collect_source"))
         task.status, task.lease_owner = "running", "worker-gone"
         task.lease_expires_at = datetime(2020, 1, 1, tzinfo=UTC)
         session.commit()
@@ -94,7 +128,7 @@ def test_cycle_resumes_a_run_left_behind_by_a_dead_worker(migrated_database, sch
     asyncio.run(go())
 
     with Session(connection) as session:
-        task = session.scalar(select(Task))
+        task = session.scalar(select(Task).where(Task.kind == "collect_source"))
         assert task.status == "succeeded"
         assert task.attempts == 2
         assert session.scalar(select(Run)).status == "succeeded"

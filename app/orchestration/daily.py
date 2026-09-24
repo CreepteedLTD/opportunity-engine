@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session
 
 from app.collectors.base import CollectionContext
 from app.models import Run
+from app.orchestration.extract import EXTRACT, extract_handler, plan_extracting
 from app.orchestration.queue import enqueue
 from app.orchestration.workflow import Stage
 from app.services.ingestion import collect_source, get_source
@@ -25,12 +26,16 @@ def plan_collecting(session: Session, run: Run) -> None:
             run,
             kind=COLLECT,
             key=f"collect:{run.key}:{key}",
-            input={"source": key, **run.params},
+            input={
+                "source": key,
+                "country": run.params.get("country", "US"),
+                "limit": run.params.get("limit", 10),
+            },
             timeout_s=COLLECT_TIMEOUT_S,
         )
 
 
-DAILY = [Stage("collecting", plan_collecting)]
+DAILY = [Stage("collecting", plan_collecting), Stage("extracting", plan_extracting)]
 
 
 def collect_handler(client):
@@ -48,3 +53,8 @@ def collect_handler(client):
         return summary.model_dump()
 
     return handle
+
+
+def build_handlers(client, gateway, model: str) -> dict:
+    """What the worker knows how to do."""
+    return {COLLECT: collect_handler(client), EXTRACT: extract_handler(gateway, model=model)}
