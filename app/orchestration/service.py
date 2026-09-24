@@ -5,6 +5,7 @@ import logging
 import os
 import signal
 import socket
+from decimal import Decimal
 
 import httpx
 from sqlalchemy import select
@@ -13,9 +14,11 @@ from sqlalchemy.orm import Session
 
 from app.config import Settings
 from app.database import build_engine
+from app.llm.gateway import Gateway
+from app.llm.provider import OpenAICompatible
 from app.logging import configure_logging
 from app.models import Run
-from app.orchestration.daily import COLLECT, DAILY, collect_handler
+from app.orchestration.daily import DAILY, build_handlers
 from app.orchestration.worker import execute_one
 from app.orchestration.workflow import advance, schedule_run
 
@@ -28,6 +31,34 @@ def owner_name() -> str:
     return f"{socket.gethostname()}:{os.getpid()}"
 
 
+def run_params(settings: Settings) -> dict:
+    return {
+        "country": settings.collection_country,
+        "limit": settings.collection_limit,
+        "extract_limit": settings.extract_limit_per_run,
+    }
+
+
+def gateway_for(settings: Settings, client) -> tuple[Gateway, str]:
+    """Route a purpose to a provider; the model name never appears in the code."""
+    provider_name, model = settings.route("extract")
+    if provider_name == "openrouter":
+        key = settings.openrouter_api_key
+        provider = OpenAICompatible(
+            client,
+            base_url=settings.openrouter_base_url,
+            api_key=key.get_secret_value() if key else None,
+        )
+    else:
+        provider = OpenAICompatible(client, base_url=settings.ollama_base_url)
+    gateway = Gateway(
+        provider,
+        prices=settings.llm_prices,
+        estimate_usd=Decimal(str(settings.llm_estimate_usd)),
+    )
+    return gateway, model
+
+
 def advance_active(engine: Engine) -> None:
     """Give every unfinished run a chance to move on, including ones we did not touch."""
     with Session(engine) as session:
@@ -36,11 +67,25 @@ def advance_active(engine: Engine) -> None:
             advance(session, run, WORKFLOWS[run.workflow])
 
 
-async def cycle(engine: Engine, *, client, owner: str, interval_hours: int) -> bool:
+async def cycle(
+    engine: Engine,
+    *,
+    handlers: dict,
+    owner: str,
+    interval_hours: int,
+    params: dict | None = None,
+    budget_usd: float = 0,
+) -> bool:
     """One pass: start the due run, work the queue empty, advance runs. True if it worked."""
     with Session(engine) as session:
-        schedule_run(session, workflow="daily", stages=DAILY, interval_hours=interval_hours)
-    handlers = {COLLECT: collect_handler(client)}
+        schedule_run(
+            session,
+            workflow="daily",
+            stages=DAILY,
+            interval_hours=interval_hours,
+            params=params,
+            budget_usd=budget_usd,
+        )
     worked = False
     while await execute_one(engine, owner=owner, handlers=handlers) is not None:
         worked = True
@@ -61,13 +106,16 @@ async def serve(settings: Settings) -> None:
         async with httpx.AsyncClient(
             timeout=10, max_redirects=5, headers={"User-Agent": "OpportunityEngine/0.1"}
         ) as client:
+            handlers = build_handlers(client, *gateway_for(settings, client))
             while not stop.is_set():
                 try:
                     await cycle(
                         engine,
-                        client=client,
+                        handlers=handlers,
                         owner=owner,
                         interval_hours=settings.collection_interval_hours,
+                        params=run_params(settings),
+                        budget_usd=settings.run_budget_usd(),
                     )
                 except Exception as exc:
                     logger.error("Cycle failed error_type=%s", type(exc).__name__)

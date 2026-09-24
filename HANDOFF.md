@@ -241,3 +241,29 @@ succeeds and no evidence is duplicated.
 Next, per the design: LLM layer (OpenRouter plus local Ollama, structured output, cached
 calls keyed by step, cost recorded per call, per-run budget), then the extraction stage
 with a grounding check, then a labeled eval set. No LLM code, keys or paid calls yet.
+
+
+## LLM layer and observation extraction (2026-09-24)
+
+`app/llm/` holds one OpenAI-compatible provider (OpenRouter and Ollama) and a gateway
+that caches by step key, validates structured output with one repair attempt, reserves
+and settles the run budget, and records every call in `llm_calls`. `app/orchestration/
+extract.py` adds the `extracting` stage: backlog selection per prompt version, the
+versioned prompt file, the substring grounding check, and observations written with
+their prompt version and originating call.
+
+Live check with Ollama `llama3.2` through the worker: 5 items extracted, 4 observations
+kept, 1 dropped as ungrounded, about 350 prompt tokens and 1.5s per call, $0 spent.
+Quality is weak at this model size — several observations only restate a Product Hunt
+title, and one quoted the word "Discussion" — which is the argument for the eval set
+before routing to a paid model. 124 tests pass; Ruff clean. No OpenRouter key is
+configured yet, so nothing has cost money.
+
+The host venv now uses the uv-managed Python under ~/.local/share/uv/python; the old one
+pointed into /tmp and broke when macOS cleaned it. Rebuild with
+`uv venv --python ~/.local/share/uv/python/cpython-3.12.13-macos-x86_64-none/bin/python3.12`
+then `uv sync` if it happens again.
+
+Next: label ~50 collected items as an eval set (including "nothing here" cases), measure
+signals found, signals invented and grounding failures, then decide which model each
+purpose routes to.

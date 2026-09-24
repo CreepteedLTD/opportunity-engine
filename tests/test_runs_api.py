@@ -47,6 +47,7 @@ def test_manual_run_is_queued_for_the_worker(client):
     assert body["stage"] == "collecting"
     task = session.scalar(select(Task))
     assert task.input == {"source": "app-store", "country": "US", "limit": 5}
+    assert float(session.scalar(select(Run.budget_usd))) > 0
     assert task.status == "pending"
 
 

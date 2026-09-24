@@ -3,6 +3,7 @@
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, datetime
+from decimal import Decimal
 
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
@@ -74,12 +75,17 @@ def schedule_run(
     stages: list[Stage],
     interval_hours: int,
     now: datetime | None = None,
+    params: dict | None = None,
+    budget_usd: float = 0,
 ) -> Run | None:
     """Start this window's run. None means another worker already started it."""
     key = slot_key(workflow, now or datetime.now(UTC), interval_hours)
     if session.scalar(select(Run.id).where(Run.key == key)):
         return None
     run = start_run(session, workflow=workflow, key=key, stage=stages[0].name)
+    run.params = params or {}
+    run.budget_usd = Decimal(str(budget_usd))
+    session.flush()
     stages[0].plan(session, run)
     session.commit()
     return run

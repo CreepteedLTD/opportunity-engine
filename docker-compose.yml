@@ -23,6 +23,12 @@ services:
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-opportunity}:${POSTGRES_PASSWORD:-opportunity}@db:5432/${POSTGRES_DB:-opportunity}
       ENVIRONMENT: ${ENVIRONMENT:-development}
       LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      LLM_ROUTE_EXTRACT: ${LLM_ROUTE_EXTRACT:-ollama:llama3.2}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434/v1}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      DAILY_LLM_BUDGET_USD: ${DAILY_LLM_BUDGET_USD:-1.0}
+      LLM_ESTIMATE_USD: ${LLM_ESTIMATE_USD:-0.01}
+      EXTRACT_LIMIT_PER_RUN: ${EXTRACT_LIMIT_PER_RUN:-25}
     command: ["alembic", "upgrade", "head"]
     depends_on:
       db:
