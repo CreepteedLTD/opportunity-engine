@@ -30,6 +30,12 @@ class Settings(BaseSettings):
     daily_llm_budget_usd: float = Field(default=1.0, ge=0, le=100)
     extract_limit_per_run: int = Field(default=25, ge=0, le=200)
 
+    # Web search: "none" until a key is configured; searches count against the run budget.
+    search_provider: Literal["none", "brave"] = "none"
+    brave_api_key: SecretStr | None = None
+    search_price_per_1000: float = Field(default=0.0, ge=0, le=100)
+    investigate_limit_per_run: int = Field(default=5, ge=0, le=50)
+
     @field_validator("llm_route_extract")
     @classmethod
     def validate_route(cls, value: str) -> str:
