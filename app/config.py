@@ -23,6 +23,7 @@ class Settings(BaseSettings):
     llm_route_extract: str = "ollama:qwen2.5:7b"
     # Empty means: same as extract.
     llm_route_generate: str = ""
+    llm_route_research: str = ""
     openrouter_base_url: str = "https://openrouter.ai/api/v1"
     openrouter_api_key: SecretStr | None = None
     anthropic_api_key: SecretStr | None = None
@@ -33,6 +34,7 @@ class Settings(BaseSettings):
     daily_llm_budget_usd: float = Field(default=1.0, ge=0, le=100)
     extract_limit_per_run: int = Field(default=25, ge=0, le=200)
     generate_limit_per_run: int = Field(default=30, ge=0, le=100)
+    research_limit_per_run: int = Field(default=2, ge=0, le=10)
 
     # Web search: "none" until a key is configured; searches count against the run budget.
     search_provider: Literal["none", "brave"] = "none"
@@ -40,7 +42,7 @@ class Settings(BaseSettings):
     search_price_per_1000: float = Field(default=5.0, ge=0, le=100)
     investigate_limit_per_run: int = Field(default=5, ge=0, le=50)
 
-    @field_validator("llm_route_extract", "llm_route_generate")
+    @field_validator("llm_route_extract", "llm_route_generate", "llm_route_research")
     @classmethod
     def validate_route(cls, value: str, info) -> str:
         if not value and info.field_name != "llm_route_extract":

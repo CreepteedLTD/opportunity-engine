@@ -11,6 +11,13 @@ from app.orchestration.extract import EXTRACT, extract_handler, plan_extracting
 from app.orchestration.generate import GENERATE, generate_handler, plan_generating
 from app.orchestration.investigate import INVESTIGATE, investigate_handler, plan_investigating
 from app.orchestration.queue import enqueue
+from app.orchestration.research import (
+    ANSWER,
+    PLAN,
+    answer_handler,
+    plan_handler,
+    plan_researching,
+)
 from app.orchestration.workflow import Stage
 from app.services.ingestion import collect_source, get_source
 from app.sources.catalog import implemented_discovery_keys
@@ -43,7 +50,9 @@ DAILY = [
     Stage("investigating", plan_investigating),
     Stage("extracting", plan_extracting),
     Stage("generating", plan_generating),
+    Stage("researching", plan_researching),
 ]
+RESEARCH = [Stage("researching", plan_researching)]
 
 
 def bound_search(search_gateway, session: Session, task):
@@ -92,12 +101,22 @@ def collect_handler(client, search_gateway=None):
     return handle
 
 
-def build_handlers(client, gateway, model: str, generate: tuple | None = None, search=None) -> dict:
-    """What the worker knows how to do. Generation uses the extract route unless given one."""
+def build_handlers(
+    client,
+    gateway,
+    model: str,
+    generate: tuple | None = None,
+    search=None,
+    research: tuple | None = None,
+) -> dict:
+    """What the worker knows how to do. Each purpose uses the extract route unless given one."""
     generate_gateway, generate_model = generate or (gateway, model)
+    research_gateway, research_model = research or (gateway, model)
     return {
         COLLECT: collect_handler(client, search),
         INVESTIGATE: investigate_handler(client),
         EXTRACT: extract_handler(gateway, model=model),
         GENERATE: generate_handler(generate_gateway, model=generate_model),
+        PLAN: plan_handler(research_gateway, model=research_model),
+        ANSWER: answer_handler(research_gateway, model=research_model, search_gateway=search),
     }

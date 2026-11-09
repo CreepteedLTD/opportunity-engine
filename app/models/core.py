@@ -212,3 +212,31 @@ class OpportunityFeedback(IdentityMixin, Base):
     verdict: Mapped[str] = mapped_column(String(20))
     reason: Mapped[str] = mapped_column(Text, server_default="")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class ResearchQuestion(IdentityMixin, Base):
+    __tablename__ = "research_questions"
+    __table_args__ = (
+        CheckConstraint(
+            "status IN ('pending', 'answered', 'inconclusive', 'failed')", name="status_values"
+        ),
+        CheckConstraint(
+            "confidence IS NULL OR confidence IN ('low', 'medium', 'high')",
+            name="confidence_values",
+        ),
+    )
+    opportunity_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("opportunities.id", ondelete="CASCADE"), index=True
+    )
+    run_id: Mapped[uuid.UUID | None] = mapped_column()
+    question_type: Mapped[str] = mapped_column(String(30))
+    question: Mapped[str] = mapped_column(Text)
+    queries: Mapped[list[str]] = mapped_column(JSONB, server_default="[]")
+    status: Mapped[str] = mapped_column(String(20), server_default="pending")
+    finding: Mapped[str] = mapped_column(Text, server_default="")
+    confidence: Mapped[str | None] = mapped_column(String(10))
+    sources: Mapped[list[dict[str, Any]]] = mapped_column(JSONB, server_default="[]")
+    prompt_version: Mapped[str] = mapped_column(String(80))
+    llm_call_id: Mapped[uuid.UUID | None] = mapped_column()
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

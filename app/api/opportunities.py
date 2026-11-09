@@ -1,5 +1,6 @@
 import uuid
 from datetime import datetime
+from decimal import Decimal
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Query
@@ -8,14 +9,20 @@ from sqlalchemy import func, select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
+from app.config import Settings
 from app.database import get_session
 from app.models import (
     Observation,
     Opportunity,
     OpportunityFeedback,
     OpportunityObservation,
+    ResearchQuestion,
+    Run,
     Source,
+    Task,
 )
+from app.orchestration.queue import start_run
+from app.orchestration.research import PLAN, plan_researching
 
 router = APIRouter(prefix="/api/opportunities", tags=["opportunities"])
 DB = Annotated[Session, Depends(get_session)]
@@ -56,6 +63,22 @@ class FeedbackEntry(BaseModel):
     created_at: datetime
 
 
+class ResearchSource(BaseModel):
+    url: str
+    title: str
+    quote: str
+
+
+class ResearchView(BaseModel):
+    question_type: str
+    question: str
+    status: str
+    finding: str
+    confidence: str | None
+    sources: list[ResearchSource]
+    created_at: datetime
+
+
 class OpportunityDetail(OpportunitySummary):
     target_user: str
     problem_or_behavior: str
@@ -66,6 +89,8 @@ class OpportunityDetail(OpportunitySummary):
     time_to_test: str
     evidence: list[Evidence]
     feedback: list[FeedbackEntry]
+    research: list[ResearchView]
+    researching: bool
 
 
 class FeedbackIn(BaseModel):
@@ -145,8 +170,33 @@ def detail(session: Session, opportunity_id: uuid.UUID) -> OpportunityDetail:
         .where(OpportunityFeedback.opportunity_id == opp.id)
         .order_by(OpportunityFeedback.created_at.desc())
     )
+    research = session.scalars(
+        select(ResearchQuestion)
+        .where(ResearchQuestion.opportunity_id == opp.id)
+        .order_by(ResearchQuestion.created_at.desc(), ResearchQuestion.question)
+    )
+    planning = (
+        select(Task.id)
+        .where(
+            Task.kind == PLAN,
+            Task.status.in_(("pending", "running")),
+            Task.input["opportunity"].astext == str(opp.id),
+        )
+        .exists()
+    )
+    answering = (
+        select(ResearchQuestion.id)
+        .join(Run, Run.id == ResearchQuestion.run_id)
+        .where(
+            ResearchQuestion.opportunity_id == opp.id,
+            ResearchQuestion.status == "pending",
+            Run.status == "running",
+        )
+        .exists()
+    )
     return OpportunityDetail(
         **summary_of(*row),
+        researching=session.scalar(select(planning | answering)),
         target_user=opp.target_user,
         problem_or_behavior=opp.problem_or_behavior,
         proposed_mechanism=opp.proposed_mechanism,
@@ -169,7 +219,29 @@ def detail(session: Session, opportunity_id: uuid.UUID) -> OpportunityDetail:
             FeedbackEntry(verdict=f.verdict, reason=f.reason, created_at=f.created_at)
             for f in feedback
         ],
+        research=[
+            ResearchView(
+                question_type=q.question_type,
+                question=q.question,
+                status=q.status,
+                finding=q.finding,
+                confidence=q.confidence,
+                sources=q.sources,
+                created_at=q.created_at,
+            )
+            for q in research
+        ],
     )
+
+
+def start_research(session: Session, opportunity_id: uuid.UUID) -> None:
+    """A run of its own, so research does not wait for the next daily collection."""
+    run = start_run(
+        session, workflow="research", key=f"research:{uuid.uuid4()}", stage="researching"
+    )
+    run.params = {"research_opportunities": [str(opportunity_id)]}
+    run.budget_usd = Decimal(str(Settings().run_budget_usd()))
+    plan_researching(session, run)
 
 
 @router.get("/{opportunity_id}", response_model=OpportunityDetail)
@@ -200,8 +272,32 @@ def give_feedback(
             )
         )
         opp.status = STATUS_FOR[feedback.verdict]
+        researched = session.scalar(
+            select(ResearchQuestion.id).where(ResearchQuestion.opportunity_id == opp.id).limit(1)
+        )
+        if feedback.verdict == "interesting" and researched is None:
+            start_research(session, opp.id)
         session.commit()
         return detail(session, opp.id)
     except SQLAlchemyError:
         session.rollback()
         raise HTTPException(503, "Feedback could not be saved. Please try again.") from None
+
+
+@router.post("/{opportunity_id}/research", response_model=OpportunityDetail)
+def research_again(
+    opportunity_id: uuid.UUID,
+    session: DB,
+    x_requested_with: Annotated[str | None, Header()] = None,
+):
+    if x_requested_with != "OpportunityEngine":
+        raise HTTPException(403, "A same-origin application request is required.")
+    try:
+        if session.get(Opportunity, opportunity_id) is None:
+            raise HTTPException(404, "Opportunity not found")
+        start_research(session, opportunity_id)
+        session.commit()
+        return detail(session, opportunity_id)
+    except SQLAlchemyError:
+        session.rollback()
+        raise HTTPException(503, "Research could not be started. Please try again.") from None

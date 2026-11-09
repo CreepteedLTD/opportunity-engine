@@ -4,6 +4,7 @@ const VERDICTS = [['interesting', 'Interesting'], ['not_interesting', 'Not inter
 const VERDICT_LABEL = Object.fromEntries(VERDICTS);
 let view = new URLSearchParams(location.search).get('view') || 'new';
 let requestNumber = 0;
+let poll = null;
 const date = value => new Date(value).toLocaleDateString(undefined, {year: 'numeric', month: 'short', day: 'numeric'});
 const words = value => value.replaceAll('_', ' ');
 function node(tag, cls, text) { const el = document.createElement(tag); if (cls) el.className = cls; if (text !== undefined) el.textContent = text; return el; }
@@ -68,6 +69,7 @@ function renderDetail(opp) {
     item.append(src); evidence.append(item);
   }
   body.append(evidence);
+  body.append(researchSection(opp));
 
   const form = node('form', 'feedback'); form.append(node('p', 'eyebrow', 'YOUR DECISION'));
   const label = node('label', 'sr-only', 'Reason'); label.htmlFor = 'reason';
@@ -98,11 +100,43 @@ function renderDetail(opp) {
   }
 }
 
+function researchSection(opp) {
+  const section = node('section', 'research'); section.append(node('p', 'eyebrow', 'RESEARCH'));
+  clearTimeout(poll);
+  if (opp.researching) {
+    section.append(node('p', 'byline', 'Researching… questions and findings appear here as they finish.'));
+    poll = setTimeout(async () => { if ($('detail').open) { try { renderDetail(await api(`/api/opportunities/${opp.id}`)); } catch {} } }, 5000);
+  } else if (!opp.research.length) {
+    section.append(node('p', 'byline', 'Not researched yet. Marking it interesting starts research.'));
+  }
+  for (const q of opp.research) {
+    const item = node('div', 'research-item');
+    const head = node('p', 'byline', `${words(q.question_type)}${q.confidence ? ` · ${q.confidence} confidence` : ''}${q.status === 'pending' ? ' · waiting' : ''}`);
+    item.append(head, node('strong', '', q.question));
+    if (q.finding) item.append(node('p', '', q.finding));
+    for (const s of q.sources) {
+      const src = node('p', 'byline'); src.append(`“${s.quote}” — `, link(s.url, s.title || 'source'));
+      item.append(src);
+    }
+    section.append(item);
+  }
+  if (!opp.researching) {
+    const again = node('button', 'verdict', opp.research.length ? 'Research again' : 'Research now'); again.type = 'button';
+    again.onclick = async () => {
+      again.disabled = true;
+      try { renderDetail(await api(`/api/opportunities/${opp.id}/research`, {method: 'POST', headers: {'X-Requested-With': 'OpportunityEngine'}})); }
+      catch (e) { again.disabled = false; section.append(node('p', 'byline', e.message)); }
+    };
+    section.append(again);
+  }
+  return section;
+}
+
 async function showDetail(id) {
   $('detail-body').replaceChildren(node('p', 'byline', 'Loading…')); $('detail').showModal();
   try { renderDetail(await api(`/api/opportunities/${id}`)); }
   catch (e) { $('detail-body').replaceChildren(node('p', 'byline', e.message)); }
 }
 
-$('close').onclick = () => $('detail').close();
+$('close').onclick = () => { clearTimeout(poll); $('detail').close(); };
 load();

@@ -19,13 +19,13 @@ from app.llm.gateway import Gateway
 from app.llm.provider import AnthropicProvider, OpenAICompatible
 from app.logging import configure_logging
 from app.models import Run
-from app.orchestration.daily import DAILY, build_handlers
+from app.orchestration.daily import DAILY, RESEARCH, build_handlers
 from app.orchestration.worker import execute_one
 from app.orchestration.workflow import advance, schedule_run
 from app.search.gateway import search_gateway_for
 
 logger = logging.getLogger(__name__)
-WORKFLOWS = {"daily": DAILY, "manual": DAILY}
+WORKFLOWS = {"daily": DAILY, "manual": DAILY, "research": RESEARCH}
 IDLE_SECONDS = 5
 
 
@@ -40,6 +40,7 @@ def run_params(settings: Settings) -> dict:
         "extract_limit": settings.extract_limit_per_run,
         "investigate_limit": settings.investigate_limit_per_run,
         "generate_limit": settings.generate_limit_per_run,
+        "research_limit": settings.research_limit_per_run,
     }
 
 
@@ -125,6 +126,7 @@ async def serve(settings: Settings) -> None:
                 *gateway_for(settings, client),
                 generate=gateway_for(settings, client, "generate"),
                 search=search_gateway_for(settings, client),
+                research=gateway_for(settings, client, "research"),
             )
             while not stop.is_set():
                 try:
