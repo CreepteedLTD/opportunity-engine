@@ -1486,3 +1486,26 @@ restrictive reuse terms, so it is not adopted as a discovery provider. These che
 do not establish that other access methods are unavailable. Next source work needs
 a validated ranked Google Play surface or suitable targeted-search provider.
 No new collector, schema migration, paid calls, or generated observations in this increment.
+
+## Revised continuation — 2026-11-09
+
+Supersedes the remaining order above and in docs/STATUS-2026-10-27.md. Goal: get real
+opportunities in front of the user as early as possible, then improve from feedback.
+
+1. Opportunity generator (Part 7, modes A and B; C later). Input: recent observations.
+   The generator also sees recent opportunities and links a repeated observation to an
+   existing one instead of creating a duplicate. Embedding-based dedup (Part 6) is
+   deferred until volume needs it.
+2. Opportunities list/detail UI with feedback: interesting / not interesting / park,
+   plus a free-text reason (Part 17 subset). Rejected ideas and reasons are kept.
+3. Model: route extraction and generation to a cheap OpenRouter model, checked against
+   the llama3.2 baseline on the eval set first. Per-run budget stays enforced.
+4. Brave Search key: one provider for Reddit, broader Change Hunter and research.
+   Input depth beats source breadth; TikTok and Meta Ads Library stay deferred.
+5. Research (Part 9) as stages on the existing task engine, not LangGraph: planner is
+   one LLM call producing queries, executor runs them through the search gateway.
+6. Weekly shortlist page from feedback + evidence count.
+
+Scoring (Part 15): the seven numeric scores are dropped for now. Ranking is user
+feedback plus the number of independent sources backing an opportunity. Revisit once
+there is enough feedback to calibrate against.

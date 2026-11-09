@@ -1,5 +1,15 @@
 from app.models.base import Base
-from app.models.core import CollectionRun, Observation, RawItem, Source, SourceQuery, SourceSnapshot
+from app.models.core import (
+    CollectionRun,
+    Observation,
+    Opportunity,
+    OpportunityFeedback,
+    OpportunityObservation,
+    RawItem,
+    Source,
+    SourceQuery,
+    SourceSnapshot,
+)
 from app.models.workflow import LlmCall, Run, Task, WebSearch
 
 __all__ = [
@@ -7,6 +17,9 @@ __all__ = [
     "Base",
     "LlmCall",
     "Observation",
+    "Opportunity",
+    "OpportunityFeedback",
+    "OpportunityObservation",
     "RawItem",
     "Run",
     "Source",

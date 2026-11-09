@@ -9,6 +9,7 @@ from sqlalchemy.orm import sessionmaker
 
 from app.api.health import router
 from app.api.inbox import router as inbox_router
+from app.api.opportunities import router as opportunities_router
 from app.api.runs import router as runs_router
 from app.config import Settings
 from app.database import build_engine
@@ -35,12 +36,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     application.include_router(router)
     application.include_router(runs_router)
     application.include_router(inbox_router)
+    application.include_router(opportunities_router)
     static = Path(__file__).parent / "static"
     application.mount("/static", StaticFiles(directory=static), name="static")
 
     @application.get("/", include_in_schema=False)
     def inbox():
         return FileResponse(static / "index.html")
+
+    @application.get("/opportunities", include_in_schema=False)
+    def opportunities():
+        return FileResponse(static / "opportunities.html")
 
     return application
 

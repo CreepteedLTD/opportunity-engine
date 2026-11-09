@@ -22,7 +22,7 @@ from app.config import Settings
 from app.database import build_engine
 from app.evals.score import ItemResult, score
 from app.llm.gateway import BudgetExceeded, Gateway, UnusableReply
-from app.llm.provider import OpenAICompatible, ProviderError
+from app.llm.provider import ProviderError
 from app.logging import configure_logging
 from app.models import LlmCall
 from app.orchestration.extract import (
@@ -33,6 +33,7 @@ from app.orchestration.extract import (
     normalize,
 )
 from app.orchestration.queue import start_run
+from app.orchestration.service import gateway_for
 
 logger = logging.getLogger(__name__)
 DATASET = Path("evals/dataset.json")
@@ -103,20 +104,7 @@ def main() -> None:
     async def go() -> dict:
         engine = build_engine(settings)
         async with httpx.AsyncClient(timeout=180) as client:
-            if provider_name == "openrouter":
-                key = settings.openrouter_api_key
-                provider = OpenAICompatible(
-                    client,
-                    base_url=settings.openrouter_base_url,
-                    api_key=key.get_secret_value() if key else None,
-                )
-            else:
-                provider = OpenAICompatible(client, base_url=settings.ollama_base_url)
-            gateway = Gateway(
-                provider,
-                prices=settings.llm_prices,
-                estimate_usd=Decimal(str(settings.llm_estimate_usd)),
-            )
+            gateway, _ = gateway_for(settings, client)
             with Session(engine) as session:
                 run = start_run(
                     session,

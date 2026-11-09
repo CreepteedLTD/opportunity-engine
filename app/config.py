@@ -21,14 +21,18 @@ class Settings(BaseSettings):
 
     # Model routing: "<provider>:<model>", provider being openrouter or ollama.
     llm_route_extract: str = "ollama:qwen2.5:7b"
+    # Empty means: same as extract.
+    llm_route_generate: str = ""
     openrouter_base_url: str = "https://openrouter.ai/api/v1"
     openrouter_api_key: SecretStr | None = None
+    anthropic_api_key: SecretStr | None = None
     ollama_base_url: str = "http://host.docker.internal:11434/v1"
     # Dollars per million tokens: {"model": [prompt, completion]}.
-    llm_prices: dict[str, tuple[float, float]] = {}
+    llm_prices: dict[str, tuple[float, float]] = {"anthropic/claude-haiku-5-5": (0.10, 0.50)}
     llm_estimate_usd: float = Field(default=0.01, gt=0, le=1)
     daily_llm_budget_usd: float = Field(default=1.0, ge=0, le=100)
     extract_limit_per_run: int = Field(default=25, ge=0, le=200)
+    generate_limit_per_run: int = Field(default=30, ge=0, le=100)
 
     # Web search: "none" until a key is configured; searches count against the run budget.
     search_provider: Literal["none", "brave"] = "none"
@@ -36,16 +40,21 @@ class Settings(BaseSettings):
     search_price_per_1000: float = Field(default=0.0, ge=0, le=100)
     investigate_limit_per_run: int = Field(default=5, ge=0, le=50)
 
-    @field_validator("llm_route_extract")
+    @field_validator("llm_route_extract", "llm_route_generate")
     @classmethod
-    def validate_route(cls, value: str) -> str:
+    def validate_route(cls, value: str, info) -> str:
+        if not value and info.field_name != "llm_route_extract":
+            return value
         provider, _, model = value.partition(":")
-        if provider not in {"openrouter", "ollama"} or not model:
-            raise ValueError("Route must be openrouter:<model> or ollama:<model>")
+        if provider not in {"openrouter", "ollama", "anthropic"} or not model:
+            raise ValueError(
+                "Route must be openrouter:<model>, ollama:<model> or anthropic:<model>"
+            )
         return value
 
     def route(self, purpose: str) -> tuple[str, str]:
-        provider, _, model = getattr(self, f"llm_route_{purpose}").partition(":")
+        route = getattr(self, f"llm_route_{purpose}") or self.llm_route_extract
+        provider, _, model = route.partition(":")
         return provider, model
 
     def run_budget_usd(self) -> float:
