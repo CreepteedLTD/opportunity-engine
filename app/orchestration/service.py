@@ -22,6 +22,7 @@ from app.models import Run
 from app.orchestration.daily import DAILY, build_handlers
 from app.orchestration.worker import execute_one
 from app.orchestration.workflow import advance, schedule_run
+from app.search.gateway import search_gateway_for
 
 logger = logging.getLogger(__name__)
 WORKFLOWS = {"daily": DAILY, "manual": DAILY}
@@ -123,6 +124,7 @@ async def serve(settings: Settings) -> None:
                 client,
                 *gateway_for(settings, client),
                 generate=gateway_for(settings, client, "generate"),
+                search=search_gateway_for(settings, client),
             )
             while not stop.is_set():
                 try:

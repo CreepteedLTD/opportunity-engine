@@ -220,7 +220,13 @@ CATALOG["market-changes"] = replace(
     url="https://changelog.shopify.com/feed",
     method="rss",
     availability="implemented",
-    surface=("Shopify commerce changes only; broader market/regulatory search still planned"),
+    surface="Shopify commerce changes, plus pricing/platform/regulatory searches when enabled",
+)
+CATALOG["reddit"] = replace(
+    CATALOG["reddit"],
+    method="search",
+    availability="implemented",
+    surface="Small-business, SaaS and freelancer threads via Brave Search; no crawl",
 )
 
 
@@ -237,14 +243,14 @@ _ACCESS_NOTES = {
     "advertising": "Selected-advertiser access still needs validation; ad presence is not spend.",
     "freelance": "A bounded targeted-job search access method still needs validation.",
     "reddit": (
-        "Checked 2026-09-18: one targeted Bing RSS search returned unrelated non-Reddit "
-        "results. It was not ingested. A suitable targeted-search provider is still needed."
+        "Brave Search excerpts only; Reddit blocks direct thread fetches. "
+        "Needs SEARCH_PROVIDER=brave."
     ),
     "google-trends": "Trending RSS only; feed presence does not establish growth or demand.",
     "app-store": "Country top-free chart samples only; selected-app research comes later.",
     "product-hunt": "Recently updated feed listings; launch date and traction are not verified.",
     "founder-stories": "Featured excerpts only; revenue claims are unverified.",
-    "market-changes": "Shopify changelog only; wider market and regulatory coverage is pending.",
+    "market-changes": "Shopify changelog; wider change searches need SEARCH_PROVIDER=brave.",
 }
 for key, note in _ACCESS_NOTES.items():
     CATALOG[key] = replace(CATALOG[key], access_note=note)

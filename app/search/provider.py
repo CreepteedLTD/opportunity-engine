@@ -11,6 +11,7 @@ class SearchResult:
     url: str
     snippet: str
     published: str | None = None
+    extra_snippets: tuple[str, ...] = ()
 
 
 class SearchError(Exception):
@@ -32,7 +33,7 @@ class BraveSearch:
         self.base_url = base_url.rstrip("/")
 
     async def search(self, query: str, *, count: int = 5, freshness: str | None = None):
-        params = {"q": query, "count": min(count, 20)}
+        params = {"q": query, "count": min(count, 20), "extra_snippets": "true"}
         if freshness:
             params["freshness"] = freshness  # pd, pw, pm, py
         try:
@@ -52,6 +53,7 @@ class BraveSearch:
                 url=entry["url"],
                 snippet=entry.get("description", ""),
                 published=entry.get("page_age"),
+                extra_snippets=tuple(entry.get("extra_snippets") or ()),
             )
             for entry in (payload.get("web") or {}).get("results", [])
         ]

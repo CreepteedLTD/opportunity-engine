@@ -7,15 +7,18 @@ from app.collectors.founders import FounderStoriesCollector
 from app.collectors.github import GitHubReleasesCollector
 from app.collectors.hacker_news import HackerNewsCollector
 from app.collectors.rss import RSSCollector
+from app.collectors.search import reddit
 from app.sources.catalog import CATALOG
 
 
-def build_collector(key: str, client: httpx.AsyncClient) -> Collector:
+def build_collector(key: str, client: httpx.AsyncClient, search=None) -> Collector:
     definition = CATALOG[key]
     if key in {"google-trends", "app-store"}:
         return AttentionCollector(client, key)
     if key == "market-changes":
-        return MarketChangesCollector(client)
+        return MarketChangesCollector(client, search)
+    if key == "reddit":
+        return reddit(search)
     if key == "founder-stories":
         return FounderStoriesCollector(client)
     if key == "hn":

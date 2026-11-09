@@ -94,7 +94,7 @@ def persist_result(session: Session, source: Source, result: CollectionResult) -
     return summary
 
 
-async def collect_source(session, client, key, context, *, research_context=None):
+async def collect_source(session, client, key, context, *, research_context=None, search=None):
     definition = CATALOG[key]
     if definition.purpose == "research" and not (research_context or "").strip():
         return IngestionSummary(source=definition.name, skipped=1, reason="research_only")
@@ -103,6 +103,6 @@ async def collect_source(session, client, key, context, *, research_context=None
     source = get_source(session, key)
     if not source.enabled:
         return IngestionSummary(source=source.name, disabled=True)
-    collector = build_collector(key, client)
+    collector = build_collector(key, client, search)
     result = await collector.collect(context)
     return persist_result(session, source, result)

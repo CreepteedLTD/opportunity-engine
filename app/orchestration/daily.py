@@ -1,5 +1,6 @@
 """The daily workflow: for now one stage that collects each enabled discovery source."""
 
+import hashlib
 from datetime import UTC, datetime, timedelta
 
 from sqlalchemy.orm import Session
@@ -45,7 +46,30 @@ DAILY = [
 ]
 
 
-def collect_handler(client):
+def bound_search(search_gateway, session: Session, task):
+    """Searches made while collecting count against the run budget and are cached per run."""
+    if search_gateway is None:
+        return None
+    run = session.get(Run, task.run_id)
+    source = task.input["source"]
+
+    async def search(query: str, freshness: str):
+        digest = hashlib.sha256(query.encode()).hexdigest()[:16]
+        return await search_gateway.search(
+            session,
+            run=run,
+            step_key=f"search:{run.key}:{source}:{digest}",
+            query=query,
+            purpose=f"collect:{source}"[:50],
+            count=10,
+            freshness=freshness,
+            task_id=task.id,
+        )
+
+    return search
+
+
+def collect_handler(client, search_gateway=None):
     """Bind the HTTP client the worker shares between tasks."""
 
     async def handle(session: Session, task) -> dict:
@@ -56,17 +80,23 @@ def collect_handler(client):
             country=task.input.get("country", "US"),
             max_results=task.input.get("limit", 10),
         )
-        summary = await collect_source(session, client, task.input["source"], context)
+        summary = await collect_source(
+            session,
+            client,
+            task.input["source"],
+            context,
+            search=bound_search(search_gateway, session, task),
+        )
         return summary.model_dump()
 
     return handle
 
 
-def build_handlers(client, gateway, model: str, generate: tuple | None = None) -> dict:
+def build_handlers(client, gateway, model: str, generate: tuple | None = None, search=None) -> dict:
     """What the worker knows how to do. Generation uses the extract route unless given one."""
     generate_gateway, generate_model = generate or (gateway, model)
     return {
-        COLLECT: collect_handler(client),
+        COLLECT: collect_handler(client, search),
         INVESTIGATE: investigate_handler(client),
         EXTRACT: extract_handler(gateway, model=model),
         GENERATE: generate_handler(generate_gateway, model=generate_model),

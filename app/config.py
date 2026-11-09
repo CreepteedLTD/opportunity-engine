@@ -37,7 +37,7 @@ class Settings(BaseSettings):
     # Web search: "none" until a key is configured; searches count against the run budget.
     search_provider: Literal["none", "brave"] = "none"
     brave_api_key: SecretStr | None = None
-    search_price_per_1000: float = Field(default=0.0, ge=0, le=100)
+    search_price_per_1000: float = Field(default=5.0, ge=0, le=100)
     investigate_limit_per_run: int = Field(default=5, ge=0, le=50)
 
     @field_validator("llm_route_extract", "llm_route_generate")
