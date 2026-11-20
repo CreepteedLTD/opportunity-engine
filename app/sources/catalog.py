@@ -188,10 +188,10 @@ for key in ("google-trends", "app-store"):
 
 CATALOG["product-hunt"] = replace(
     CATALOG["product-hunt"],
-    url="https://www.producthunt.com/feed",
-    method="rss",
+    url="https://www.producthunt.com/",
+    method="search",
     availability="implemented",
-    surface="Recently updated public product listings; no revenue/popularity verification",
+    surface="Reviews and launch comments via Brave Search; product pages are not fetched",
 )
 
 
@@ -247,8 +247,8 @@ _ACCESS_NOTES = {
         "Needs SEARCH_PROVIDER=brave."
     ),
     "google-trends": "Trending RSS only; feed presence does not establish growth or demand.",
-    "app-store": "Country top-free chart samples only; selected-app research comes later.",
-    "product-hunt": "Recently updated feed listings; launch date and traction are not verified.",
+    "app-store": "Top-grossing charts in four categories; rank is not revenue.",
+    "product-hunt": "Search excerpts of reviews and comments; pages return 403 to direct fetches.",
     "founder-stories": "Featured excerpts only; revenue claims are unverified.",
     "market-changes": "Shopify changelog; wider change searches need SEARCH_PROVIDER=brave.",
 }

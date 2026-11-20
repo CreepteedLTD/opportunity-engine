@@ -1,0 +1,881 @@
+{
+ "items": 77,
+ "scored": 73,
+ "invented": 0,
+ "invented_rate": 0.0,
+ "found": 24,
+ "recall": 0.9230769230769231,
+ "ungrounded": 0,
+ "ungrounded_rate": 0.0,
+ "restated": 0,
+ "errors": 0,
+ "cost_usd": 0.031018,
+ "avg_latency_ms": 1775,
+ "details": [
+  {
+   "id": "apple-app-stor-capcut-photo-video-editor",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "apple-app-stor-claude-by-anthropic",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "apple-app-stor-depop-buy-sell-clothes",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "apple-app-stor-google",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "apple-app-stor-google-gemini",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "apple-app-stor-momo-ai-photo-video-maker",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "apple-app-stor-netflix-game-controller",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "apple-app-stor-shots-photo-video-generator",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "apple-app-stor-storyreel-drama-shorts-tv",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "apple-app-stor-whatsapp-messenger",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "google-trends-ahs-season-13",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "google-trends-alexandra-eala",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "google-trends-eng-vs-sl",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "google-trends-ethan-hawke",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "google-trends-f35",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "google-trends-guardians-magic-number",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "google-trends-lawrence-tanter",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "google-trends-mariners-game",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "google-trends-netflix-time-travel-series-dark",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "google-trends-oceans-calling-2026",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "google-trends-tommy-tuberville",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "google-trends-ufc-bjj-11",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "google-trends-wendy-s",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "google-trends-when-is-daylight-savings-time",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "google-trends-wild-card-standings",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "google-trends-xbox",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "indie-hackers--building-a-5k-mrr-app-while-freelancing-",
+   "expect": "observation",
+   "grounded": 1,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": [
+    {
+     "title": "Solo developer's app reaches $5k MRR while freelancing",
+     "type": "successful_business",
+     "quote": "Building a $5k MRR app while freelancing",
+     "confidence": 6
+    }
+   ]
+  },
+  {
+   "id": "indie-hackers--from-weekend-project-to-1m-mrr-in-two-ye",
+   "expect": "observation",
+   "grounded": 1,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": [
+    {
+     "title": "Product grown to $1M MRR in two years",
+     "type": "successful_business",
+     "quote": "grew a product to $1M MRR in two years",
+     "confidence": 7
+    }
+   ]
+  },
+  {
+   "id": "indie-hackers--growing-a-side-project-in-a-crowded-mark",
+   "expect": "observation",
+   "grounded": 1,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": [
+    {
+     "title": "Side project reaches $1M ARR while founder keeps a full-time job",
+     "type": "successful_business",
+     "quote": "Now, he's at $1M ARR.",
+     "confidence": 8
+    }
+   ]
+  },
+  {
+   "id": "indie-hackers--pivoting-a-saas-into-a-mid-5-figure-mrr-",
+   "expect": "observation",
+   "grounded": 1,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": [
+    {
+     "title": "SaaS pivoted into a services consultancy earning mid-5-figure MRR",
+     "type": "successful_business",
+     "quote": "And now, it's bringing in a mid-5-figure MRR",
+     "confidence": 6
+    }
+   ]
+  },
+  {
+   "id": "indie-hackers--quitting-a-career-in-venture-capital-to-",
+   "expect": "observation",
+   "grounded": 1,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": [
+    {
+     "title": "Founder's wellness app portfolio reaches $12.5k/mo",
+     "type": "successful_business",
+     "quote": "Presh Dineshkumar is building a portfolio of wellness apps and he's currently at $12.5k/mo",
+     "confidence": 7
+    }
+   ]
+  },
+  {
+   "id": "indie-hackers--quitting-his-job-to-grow-his-5-figure-mr",
+   "expect": "observation",
+   "grounded": 1,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": [
+    {
+     "title": "Side project grows to $7k/mo, founder quits job",
+     "type": "successful_business",
+     "quote": "Now, it's bringing in $7k/mo",
+     "confidence": 6
+    }
+   ]
+  },
+  {
+   "id": "indie-hackers--this-founder-left-academia-built-four-fa",
+   "expect": "observation",
+   "grounded": 1,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": [
+    {
+     "title": "Founder grows business to $12.5k MRR after four failed products",
+     "type": "successful_business",
+     "quote": "grew a business to $12.5k MRR",
+     "confidence": 6
+    }
+   ]
+  },
+  {
+   "id": "indie-hackers--this-founder-solved-his-agency-s-problem",
+   "expect": "observation",
+   "grounded": 1,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": [
+    {
+     "title": "Founder grew agency-born SaaS to $3M ARR",
+     "type": "successful_business",
+     "quote": "Lav Crnobrnja grew his product to $3M ARR",
+     "confidence": 7
+    }
+   ]
+  },
+  {
+   "id": "product-hunt-agentscore",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "product-hunt-ctrlops-1-0",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "product-hunt-floot-mcp",
+   "expect": "either",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "product-hunt-harness-manager",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "product-hunt-intellagents-io",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "product-hunt-jev-seo",
+   "expect": "either",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "product-hunt-jev-state",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "product-hunt-koreshield",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "product-hunt-locklines",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "product-hunt-minimi-2-0",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "product-hunt-noan",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "product-hunt-opaline",
+   "expect": "either",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "product-hunt-opencontroller-by-lyzr",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "product-hunt-schol-learn-by-building",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "product-hunt-storytailor",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "product-hunt-tonebird",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "selected-marke-improved-shipping-and-duty-data-in-analy",
+   "expect": "either",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "product-hunt-clipdrop-reviews-2026-product-hunt",
+   "expect": "observation",
+   "grounded": 1,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": [
+    {
+     "title": "Paid ClipDrop user says Pro is too expensive for three features",
+     "type": "customer_pain",
+     "quote": "I found it way too expensive for my use",
+     "confidence": 7
+    }
+   ]
+  },
+  {
+   "id": "product-hunt-taplio-reviews-2026-product-hunt",
+   "expect": "observation",
+   "grounded": 1,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": [
+    {
+     "title": "Taplio user says the tool is too expensive for its value",
+     "type": "customer_pain",
+     "quote": "I have testet it for a while and feel it is too expensive for the value it brings",
+     "confidence": 7
+    }
+   ]
+  },
+  {
+   "id": "product-hunt-midjourney-reviews-2026-product-hunt",
+   "expect": "observation",
+   "grounded": 1,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": [
+    {
+     "title": "Midjourney users report being charged after cancelling",
+     "type": "customer_pain",
+     "quote": "Keep on taking your money after cancellation",
+     "confidence": 6
+    }
+   ]
+  },
+  {
+   "id": "product-hunt-ngrok-reviews-2026-product-hunt",
+   "expect": "observation",
+   "grounded": 1,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": [
+    {
+     "title": "Custom domain pricing feels too expensive for a user",
+     "type": "customer_pain",
+     "quote": "But for custom domain name its too expensive for me.",
+     "confidence": 7
+    }
+   ]
+  },
+  {
+   "id": "product-hunt-monica-reviews-2026-product-hunt",
+   "expect": "observation",
+   "grounded": 1,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": [
+    {
+     "title": "Monica paid plan usage caps frustrate users",
+     "type": "customer_pain",
+     "quote": "it only gave me 200 prompts to use with the best models",
+     "confidence": 8
+    }
+   ]
+  },
+  {
+   "id": "product-hunt-openseo-reviews-2026-product-hunt",
+   "expect": "observation",
+   "grounded": 1,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": [
+    {
+     "title": "Users say big SEO tools are too expensive",
+     "type": "customer_pain",
+     "quote": "The big players in this space are just too expensive.",
+     "confidence": 7
+    }
+   ]
+  },
+  {
+   "id": "product-hunt-sidekick-browser-reviews-2026-product-hunt",
+   "expect": "observation",
+   "grounded": 1,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": [
+    {
+     "title": "Sidekick Browser user finds pricing too expensive alongside business subscriptions",
+     "type": "customer_pain",
+     "quote": "find the pricing a bit too expensive to add onto the other subscriptions needed for my business",
+     "confidence": 7
+    }
+   ]
+  },
+  {
+   "id": "product-hunt-livereview-free-risk-aware-code-review-auto-app",
+   "expect": "observation",
+   "grounded": 1,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": [
+    {
+     "title": "Parallel coding agents create a rebase and re-review loop that burns time and tokens",
+     "type": "customer_pain",
+     "quote": "the rebase, re-review, rebase loop burns a lot of time and tokens",
+     "confidence": 7
+    }
+   ]
+  },
+  {
+   "id": "product-hunt-cardboard-ai",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "product-hunt-databox-cli",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "reddit-selec-r-smallbusiness-on-reddit-app-site-for-comparin",
+   "expect": "observation",
+   "grounded": 1,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": [
+    {
+     "title": "Small business owner seeks competitor comparison and update-alert tool",
+     "type": "customer_pain",
+     "quote": "Is there such a thing out there? Do I have to try and make it myself?",
+     "confidence": 6
+    }
+   ]
+  },
+  {
+   "id": "reddit-selec-r-copilot-on-reddit-what-the-heck-happened-to-c",
+   "expect": "observation",
+   "grounded": 1,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": [
+    {
+     "title": "Copilot change erased a small business user's trained workflow",
+     "type": "customer_pain",
+     "quote": "This change has completely derailed my small business, and the past year of work I did with the chatbot to train it on a workflow that was effective has been completely erased.",
+     "confidence": 6
+    }
+   ]
+  },
+  {
+   "id": "reddit-selec-r-localllm-on-reddit-paid-8k-for-a-dgx-spark-at",
+   "expect": "observation",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "reddit-selec-r-ai-agents-on-reddit-what-are-the-best-ai-tool",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "reddit-selec-r-technology-on-reddit-america-s-10tn-ai-infras",
+   "expect": "observation",
+   "grounded": 1,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": [
+    {
+     "title": "Commenter says AI hardware prices are too high for a small business",
+     "type": "customer_pain",
+     "quote": "if the price of hardware comes down from these insane heights and I could actually afford something like this for a small business",
+     "confidence": 4
+    }
+   ]
+  },
+  {
+   "id": "reddit-selec-software-anything-software-related",
+   "expect": "observation",
+   "grounded": 1,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": [
+    {
+     "title": "Large ISO mount attempts freeze the file browser",
+     "type": "customer_pain",
+     "quote": "every time I try to mount it, no matter if I use PowerISO, Virtual Clonedrive or the Windows built in mount, the file browser just freezes and does nothing",
+     "confidence": 4
+    }
+   ]
+  },
+  {
+   "id": "apple-app-stor-fax-from-iphone-send-doc-app",
+   "expect": "observation",
+   "grounded": 1,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": [
+    {
+     "title": "Fax app ranks #8 by revenue in US App Store Business category",
+     "type": "successful_business",
+     "quote": "FAX from iPhone: Send Doc App by Municorn Limited is #8 by revenue among Business apps in the US App Store",
+     "confidence": 8
+    }
+   ]
+  },
+  {
+   "id": "apple-app-stor-simplywise-cost-estimator",
+   "expect": "observation",
+   "grounded": 1,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": [
+    {
+     "title": "SimplyWise Cost Estimator ranks #10 by revenue among US Business apps",
+     "type": "successful_business",
+     "quote": "SimplyWise: Cost Estimator by SimplyWise, Inc. is #10 by revenue among Business apps in the US App Store",
+     "confidence": 8
+    }
+   ]
+  },
+  {
+   "id": "apple-app-stor-invoice-maker-invoice-fly",
+   "expect": "observation",
+   "grounded": 1,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": [
+    {
+     "title": "Invoice Fly ranked #7 by revenue among US Business apps",
+     "type": "successful_business",
+     "quote": "Invoice Maker - Invoice Fly by Labhouse Mobile is #7 by revenue among Business apps in the US App Store",
+     "confidence": 8
+    }
+   ]
+  },
+  {
+   "id": "apple-app-stor-mileiq-mileage-tracker-log",
+   "expect": "observation",
+   "grounded": 1,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": [
+    {
+     "title": "MileIQ ranks #1 by revenue among US Finance apps",
+     "type": "successful_business",
+     "quote": "MileIQ: Mileage Tracker & Log by MileIQ Inc. is #1 by revenue among Finance apps in the US App Store",
+     "confidence": 8
+    }
+   ]
+  },
+  {
+   "id": "apple-app-stor-build-credit-fix-it-dovly",
+   "expect": "observation",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "apple-app-stor-gmail-email-by-google",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "apple-app-stor-linkedin-community-network",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "apple-app-stor-zoom-workplace",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "apple-app-stor-grok",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "apple-app-stor-dropbox-cloud-storage-backup",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  }
+ ],
+ "dataset": "v2",
+ "route": "anthropic:claude-haiku-5-5",
+ "prompt_version": "observation_extractor_v4",
+ "at": "2026-11-11T09:33:48+00:00"
+}

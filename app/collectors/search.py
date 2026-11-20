@@ -27,6 +27,13 @@ CHANGE_QUERIES = [
     "AI model price cut per token",
     "now available in new countries payments launch",
 ]
+PRODUCT_HUNT_QUERIES = [
+    "site:producthunt.com reviews too expensive",
+    "site:producthunt.com reviews missing feature alternative",
+    "site:producthunt.com reviews switched from",
+    "site:producthunt.com I built this because",
+    "site:producthunt.com launch would you pay",
+]
 
 
 def published(value: str | None, fallback: datetime) -> datetime:
@@ -119,4 +126,16 @@ def market_changes(search: Search | None) -> SearchCollector:
         hunter="Change",
         signal="market_change_candidate",
         coverage="Pricing, platform and regulatory change queries, last week, via Brave Search",
+    )
+
+
+def product_hunt(search: Search | None) -> SearchCollector:
+    return SearchCollector(
+        search,
+        PRODUCT_HUNT_QUERIES,
+        hunter="New Business",
+        signal="product_feedback_candidate",
+        coverage="Product Hunt reviews and launch comments, last month, via Brave Search",
+        host="producthunt.com",
+        freshness="pm",
     )

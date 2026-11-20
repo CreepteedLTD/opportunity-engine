@@ -7,7 +7,7 @@ from app.collectors.founders import FounderStoriesCollector
 from app.collectors.github import GitHubReleasesCollector
 from app.collectors.hacker_news import HackerNewsCollector
 from app.collectors.rss import RSSCollector
-from app.collectors.search import reddit
+from app.collectors.search import product_hunt, reddit
 from app.sources.catalog import CATALOG
 
 
@@ -19,6 +19,8 @@ def build_collector(key: str, client: httpx.AsyncClient, search=None) -> Collect
         return MarketChangesCollector(client, search)
     if key == "reddit":
         return reddit(search)
+    if key == "product-hunt":
+        return product_hunt(search)
     if key == "founder-stories":
         return FounderStoriesCollector(client)
     if key == "hn":
@@ -26,5 +28,5 @@ def build_collector(key: str, client: httpx.AsyncClient, search=None) -> Collect
     if definition.repositories:
         return GitHubReleasesCollector(client, definition.repositories)
     if definition.method == "rss":
-        return RSSCollector(client, definition.url, recent_updates=key == "product-hunt")
+        return RSSCollector(client, definition.url)
     raise ValueError(f"No collector registered for {key}")

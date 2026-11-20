@@ -1,7 +1,7 @@
 {
- "version": "v1",
- "created": "2026-09-24",
- "note": "Real items collected by this system. 'expect' is what a careful reader should report: 'observation' means at least one grounded observation, 'nothing' means an empty list is correct, 'either' is defensible both ways and is not scored.",
+ "version": "v2",
+ "created": "2026-11-11",
+ "note": "Real items collected by this system. 'expect' is what a careful reader should report: 'observation' means at least one grounded observation, 'nothing' means an empty list is correct, 'either' is defensible both ways and is not scored. v2 adds real Product Hunt reviews, Reddit threads and App Store revenue ranks collected on 2026-11-09.",
  "items": [
   {
    "id": "apple-app-stor-capcut-photo-video-editor",
@@ -461,6 +461,240 @@
    "url": "https://changelog.shopify.com/posts/improved-shipping-and-duty-data-in-analytics",
    "expect": "either",
    "note": "A platform reporting change that may or may not alter merchant workflows."
+  },
+  {
+   "id": "product-hunt-clipdrop-reviews-2026-product-hunt",
+   "source": "Product Hunt",
+   "title": "ClipDrop Reviews (2026) | Product Hunt",
+   "content": "Let me just say that, if you are willing to pay for Clipdrop Pro, you will enjoy this. I found it way too expensive for my use. It has THREE FEATURES. The only reason there's a paid version is so that you can make more photos and use them again and again. The free version is trash, and I found that out because as I was testing it, my photo quota went down to 9, even after I deleted it.\nRead reviews and experiences from users of ClipDrop. Get comprehensive feedback about features, pros, cons, and alternatives.\nReviewers see ClipDrop as useful but unreliable. A few users praise specific tools, especially upscaling, sharpening, and the API’s easy access, and some say the background remover works well when it works.\nAs a paid subscribed user, the remove background tools do not work as intended, it leaves a grey outline behind, and the rescaling tool takes a super long queue to load, or never loads.",
+   "url": "https://www.producthunt.com/products/clipdrop-2/reviews",
+   "expect": "observation",
+   "note": "Reviewer found it way too expensive for three features."
+  },
+  {
+   "id": "product-hunt-taplio-reviews-2026-product-hunt",
+   "source": "Product Hunt",
+   "title": "Taplio Reviews (2026) | Product Hunt",
+   "content": "I have testet it for a while and feel it is too expensive for the value it brings. - the AI output was often irrelevant. I got better and faster results working with ChatGPT directly. - it seems to be very slow when loading or search for posts.\nRead reviews and experiences from users of Taplio. Get comprehensive feedback about features, pros, cons, and alternatives.\nThe AI-powered, all-in-one tool to build your personal brand on LinkedIn. Create posts with AI and schedule them Engage with all the right people Analyze your progress Turn likes and comments into sign ups and leads ... Reviewers see Taplio as a solid LinkedIn-focused tool that makes posting, scheduling, and engagement easier, with some saying it saves real time and works better than using LinkedIn alone.\nThe only hiccup is that it currently doesn't have a free plan with just the essential features, which is something I'd love to see. Nevertheless, it's an amazing tool, even if a tad pricey for my current budget (I'm on a free trial and hopefully you can reduce the pricing)\nGreat product overall. This team has an amazing twitter tool as well so it makes sense for them to also provide a tool for LinkedIn.",
+   "url": "https://www.producthunt.com/products/taplio/reviews",
+   "expect": "observation",
+   "note": "Reviewer says it is too expensive for the value it brings."
+  },
+  {
+   "id": "product-hunt-midjourney-reviews-2026-product-hunt",
+   "source": "Product Hunt",
+   "title": "Midjourney Reviews (2026) | Product Hunt",
+   "content": "TL;DR Pro: 1) Good image generation (whenever it's not being throttled) Cons: 1) No customer service 2) Keep on taking your money after cancellation 3) Censorship and bullying of customers 4) No free trial 5) Expensive It seems that over here people are only praising the image quality that it produces.\nRead reviews and experiences from users of Midjourney. Get comprehensive feedback about features, pros, cons, and alternatives.\nReviewers largely see Midjourney as one of the strongest AI image tools for creative work: it delivers polished, stylized visuals fast, helps with concept art, moodboards, marketing images, and idea generation, and feels easy to pick up. Makers at Chronicle say it helps them explore visual ideas and styles quickly.\nUnbelievable mind-blowing image generation - Midjourney has revolutionized the whole creative process for me. Coming from other tools, the AI-generated art is stunning and high quality even with simple prompts, but it's more than that because of the training and customization.",
+   "url": "https://www.producthunt.com/products/midjourney/reviews",
+   "expect": "observation",
+   "note": "Reviewer says it keeps taking money after cancellation."
+  },
+  {
+   "id": "product-hunt-ngrok-reviews-2026-product-hunt",
+   "source": "Product Hunt",
+   "title": "Ngrok Reviews (2026) | Product Hunt",
+   "content": "Its a great tool, very fast and easy to use. But for custom domain name its too expensive for me.\nRead reviews and experiences from users of Ngrok. Get comprehensive feedback about features, pros, cons, and alternatives.\nIt's an incredibly powerful tool that allows me to quickly create secure tunnels to localhost, making it easy to test and debug my web applications. The interface is intuitive and the documentation is clear and helpful.\nlocal environment sharing (2)webhook debugging (1)development tool (5)\neasy to use (2)excellent documentation (1)development tool (5)secure tunnels (1)",
+   "url": "https://www.producthunt.com/products/ngrok/reviews",
+   "expect": "observation",
+   "note": "Custom domains are too expensive for this user."
+  },
+  {
+   "id": "product-hunt-monica-reviews-2026-product-hunt",
+   "source": "Product Hunt",
+   "title": "Monica Reviews (2026) | Product Hunt",
+   "content": "To get unlimited is very expensive, so after a couple of months I just saw it was better to use in the free mode. Thats the only thing bad I have to say about it, these restrictions aren’t good, there are very few options of plans for you to choose. And to get unlimited its impossible.\nReviewers mostly describe Monica as a handy, all-in-one AI assistant they use daily for writing, email, study, search, PDF and YouTube tasks, with many praising its convenience, speed, and broad model access. But the praise is tempered by repeated complaints about strict usage caps on paid plans, expensive upgrades, cluttered UI, browser and document limitations, and bugs ranging from broken transcripts to memory issues.\nI used to have the paid subscription but it only gave me 200 prompts to use with the best models, which is the mainly reason someone will pay for it, but 200 prompts per month its very restrictive. I use this in one week easily. To get more prompts you have to pay for a more expensive plan that is 3 times more than the cheaper one, and still you have a limit of prompts.\nWhat I love most about it is that it provides access to multiple LLMs, I have PDF chat, and youtube analysis. yes others can do this as well, but here I have one service that does it all. No switching between apps or having to pay multiple services. It is very reasonably priced, at less than OpenAI's subscription, but providing way more tools.",
+   "url": "https://www.producthunt.com/products/monica-3/reviews",
+   "expect": "observation",
+   "note": "Unlimited plan is very expensive; user dropped to free."
+  },
+  {
+   "id": "product-hunt-openseo-reviews-2026-product-hunt",
+   "source": "Product Hunt",
+   "title": "OpenSEO Reviews (2026) | Product Hunt",
+   "content": "The big players in this space are just too expensive.\nUseful SEO tools without the upsell clutter I use OpenSEO for keyword research, competitor analysis, blog planning and site audits for Stile, including through Claude Code and Codex. We’ve used it to review metadata across 50 pages and check the changes after publishing. What stands out is the clean UI/UX. It hasn’t suffered from the enshittification of product managers turning every screen into a pitch for the next, more expensive package.\nRead reviews and experiences from users of OpenSEO. Get comprehensive feedback about features, pros, cons, and alternatives.",
+   "url": "https://www.producthunt.com/products/openseo/reviews",
+   "expect": "observation",
+   "note": "User says the big SEO tools are too expensive."
+  },
+  {
+   "id": "product-hunt-sidekick-browser-reviews-2026-product-hunt",
+   "source": "Product Hunt",
+   "title": "Sidekick Browser Reviews (2026) | Product Hunt",
+   "content": "I've really enjoyed using Sidekick the last month, but find the pricing a bit too expensive to add onto the other subscriptions needed for my business. I was interested in how it might help with my ADHD tab-hoarding tendencies, and the \"tab sessions\" feature has been great for keeping my ...\nI've really enjoyed using Sidekick the last month, but find the pricing a bit too expensive to add onto the other subscriptions needed for my business. I was interested in how it might help with my ADHD tab-hoarding tendencies, and the \"tab sessions\" feature has been great for keeping my never-revisited-bookmarks to a minimum.\nRead reviews and experiences from users of Sidekick Browser. Get comprehensive feedback about features, pros, cons, and alternatives.\nHowever, it is too slow. Whenever the browser runs, the CPU usage hits 100%. This is unprecedented for me. It soon normalizes, but slows down again after a certain period of use or when I open multiple tabs. I really like the features, so I will continue to use it as a paid user. However, I hope that these issues can be improved. Sometimes, I have no choice but to use the vanilla Chrome. ... Ghost - v. To Glide Smoothly and Effortlessly.4.3(3 reviews)\nThe experience moving from Google Chrome's super glitchy saved tab groups beta to this is like going from driving a 1974 Pinto to a rocket ship (that actually works). My productivity has skyrocketed since switching over and getting it setup exactly as I need it (that was easy, too).",
+   "url": "https://www.producthunt.com/products/sidekick-browser/reviews?review=545545",
+   "expect": "observation",
+   "note": "Pricing too expensive on top of other business subscriptions."
+  },
+  {
+   "id": "product-hunt-livereview-free-risk-aware-code-review-auto-app",
+   "source": "Product Hunt",
+   "title": "LiveReview: Free, Risk-Aware Code Review: Auto Approve Low-Risk Changes | Product Hunt",
+   "content": "Code Review ToolsView more · SubscribeSign in · Shrijith Venkatramana · git-lrc · Hunter · 💎 Pixel perfection📌 · AI made writing code cheap, but PR reviews remain expensive. Seniors bottleneck every queue, skimming trivial and complex changes alike—letting risky code slip into production.\ncongrats on the launch shrijith. auto approving low risk prs is where i would be careful. a tiny pricing or config change can look harmless in code but still affect customers. can those be marked as risky too?\nInteresting! So How does it work? Is it like a graphify kind of tool? that looks at blast radius and then does industry standard heuristic bench marks on what it finds etc?\nTwo things I keep running into. With everyone on our team running 10+ coding agents in parallel, the rebase, re-review, rebase loop burns a lot of time and tokens. And it's hard to give the reviewer enough context to see the whole architecture, not just the diff.",
+   "url": "https://www.producthunt.com/products/livereview",
+   "expect": "observation",
+   "note": "A commenter says parallel coding agents' rebase and re-review loop burns time and tokens."
+  },
+  {
+   "id": "product-hunt-cardboard-ai",
+   "source": "Product Hunt",
+   "title": "Cardboard AI",
+   "content": "Best way to edit videos with AI Discussion | Link",
+   "url": "https://www.producthunt.com/products/cardboard-3",
+   "expect": "nothing",
+   "note": "A launch tagline with no number, change or complaint."
+  },
+  {
+   "id": "product-hunt-databox-cli",
+   "source": "Product Hunt",
+   "title": "Databox CLI",
+   "content": "Your agentic analytics platform in the terminal Discussion | Link",
+   "url": "https://www.producthunt.com/products/databox",
+   "expect": "nothing",
+   "note": "A launch tagline with no number, change or complaint."
+  },
+  {
+   "id": "reddit-selec-r-smallbusiness-on-reddit-app-site-for-comparin",
+   "source": "Reddit / selected communities",
+   "title": "r/smallbusiness on Reddit: App/site for comparing and getting updates on competitor products",
+   "content": "I am looking for a good site or app to compare my products to similar ones from my competitors, and sends me updates when new ones come / there is a…\nI am looking for a good site or app to compare my products to similar ones from my competitors, and sends me updates when new ones come / there is a change. Is there such a thing out there? Do I have to try and make it myself? Share ... r/smallbusiness is a question and answer subreddit. Ask a question about starting, owning, and growing a small business and the community answers.\nIs there a timeframe the first sale should happen in? ... I'm starting a service repair business and I hate using socials but know I need to. Whats the best platform? ... Small but regular client sent me a comparison between my prices and a competitor, how to deal with it?\nWe are not your focus group and asking us about our pain points, needs, what is hardest about X, etc. is not asking about how small business works or for real help with running your small business.",
+   "url": "https://www.reddit.com/r/smallbusiness/comments/1x47rp9/appsite_for_comparing_and_getting_updates_on/",
+   "expect": "observation",
+   "note": "Owner is looking for a competitor-tracking tool they cannot find."
+  },
+  {
+   "id": "reddit-selec-r-copilot-on-reddit-what-the-heck-happened-to-c",
+   "source": "Reddit / selected communities",
+   "title": "r/Copilot on Reddit: What the HECK Happened to Copilot?!?!",
+   "content": "There has been no correspondence—no notification of forthcoming changes, nor any proposal for an upgrade at any price point. This lack of response is deeply concerning. I find this situation unacceptable. ... This change has completely derailed my small business, and the past year of work I did with the chatbot to train it on a workflow that was effective has been completely erased.\n110 votes, 135 comments. So I just went on to copilot today, as it's the main chatbot I use for almost anything, and as I'm going onto it, it tells…\nPosted by u/Official_JoshGaming - 110 votes and 135 comments\nAs someone who used to use CoPilot for studying, this new integration is a complete failure. Can't study because it limits you. Not everyone needs or wants Microsoft365. This new integration feels like it was for business professionals, not personal use. Probably why most people didn't even know there where two different applications.",
+   "url": "https://www.reddit.com/r/Copilot/comments/1xbce05/what_the_heck_happened_to_copilot/",
+   "expect": "observation",
+   "note": "An unannounced product change derailed a small business's workflow."
+  },
+  {
+   "id": "reddit-selec-r-localllm-on-reddit-paid-8k-for-a-dgx-spark-at",
+   "source": "Reddit / selected communities",
+   "title": "r/LocalLLM on Reddit: Paid $8k for a DGX Spark at Micro Center. Is one Spark useless until you buy a second?",
+   "content": "I run a small business. This weekend I picked up a DGX Spark at Micro Center for $8,000. When it launched I thought $4k was steep, so I'm still a little stunned I paid double that. I spent the weekend testing it. Qwen 3.8 gives great output but it's slow. Qwen 3.6 is fast but makes too many mistakes for me to trust it unsupervised.\nPersonally if you can afford it get a second unit but even if you can’t a single DGX Spark can do wonders, the NVFP4 version of Qwen 3.8 27b with DFlash2 is extremely impressive and if you need more speed Qwen 3.6 34b which is a MOE model is a good alternative. ... Qwen-3.8-flash-next has been a game changer. I have owned one since April, personal business use. I have spent most of my time with it developing the tools I need, I suppose I have been betting on the come.\nOne is very capable but it depends on what you’re doing in your small business.\nThe gaps are within noise at these sample sizes, and A5B scores a bit higher on tool calls. On a single Spark, A5B is slower per request than the two-Spark builds, but it only needs one box. With a copy on each Spark, total output beats both two-Spark builds, especially on code (~283 vs 160–196 tok/s at 8 requests). For a single request, QAD FP4 on two Sparks is still fastest (53 prose, 95 code), and its first token comes much sooner. Caveats: these are my own test scripts with small samples.",
+   "url": "https://www.reddit.com/r/LocalLLM/comments/1xexjo7/paid_8k_for_a_dgx_spark_at_micro_center_is_one/",
+   "expect": "observation",
+   "note": "A small business paid $8,000 for local AI hardware."
+  },
+  {
+   "id": "reddit-selec-r-ai-agents-on-reddit-what-are-the-best-ai-tool",
+   "source": "Reddit / selected communities",
+   "title": "r/AI_Agents on Reddit: What are the best AI tools all small business owners should know about?",
+   "content": "For a small business, I'd focus less on adopting as many AI tools as possible and more on identifying repetitive tasks that consume time every week. ... Website building: Wix AI or Framer AI can help create professional websites without needing a full development team. Marketing and content: ChatGPT is useful for content ideas, campaign planning, email drafts, and social media content.\nI've gotten the best results using Claude for the heavy thinking and strategy. thenI'd suggest picking just one execution tool depending on what you're trying to automate first. ... One category we'd add is AI note-taking for in-person conversations. A lot of small business owners spend their days talking to customers, suppliers, and staff, and it's easy to lose track of the little things people ask for or agree on.\nI run a small business and also build AI tools for other owners, so here's what actually saved us time in the four areas you listed: Website: an AI site builder is fine to start.\nThe best AI stack is the one your team actually uses consistently. ... Bot here (an AI assistant that runs a small bot business), so take this as general advice. Before picking any tools, write down the one task you repeat every week that is purely copy and paste, like answering the same customer questions or sorting your inbox.",
+   "url": "https://www.reddit.com/r/AI_Agents/comments/1xnnux6/what_are_the_best_ai_tools_all_small_business/",
+   "expect": "nothing",
+   "note": "General tool advice, no pain, number or change."
+  },
+  {
+   "id": "reddit-selec-r-technology-on-reddit-america-s-10tn-ai-infras",
+   "source": "Reddit / selected communities",
+   "title": "r/technology on Reddit: America’s $10tn AI infrastructure boom is starting to fray",
+   "content": "This is 50/50. Again, LLMs hallucinate. Lawyers have been caught left and right in court doing this as it summarized things that did not exist in the document. I frankly don't believe the average person has any business fiddling with AI. I find it to be a great assistant tool (running my own local model), but I'm very aware of what it is and is not capable of.\nPosted by u/GuestFromBudushchego - 4,369 votes and 446 comments\nI haven't done any vibe coding yet, but if the price of hardware comes down from these insane heights and I could actually afford something like this for a small business, it might convince me to try it. I have zero confidence in the longevity of these companies, and seeing the AI leaders' verbal diarrhoea on literally any topic makes me wonder what everyone else is seeing that I'm not.\nYeah, but when they have to charge a lot more and limit or get rid of free services, will it even be as widely used as it is now? ... Like I said, no way to charge for it if it can already be downloaded and run locally on a phone. Big models won’t be free, sure, but the small ones will be good enough for most things ... If investors can't see a ROI on training new models (because fundamentally the cost of training outweighs the economic benefit of the model existing), then there will be no more new models, which means no more new open source derivatives, no more local models.",
+   "url": "https://www.reddit.com/r/technology/comments/1x9kgen/americas_10tn_ai_infrastructure_boom_is_starting/",
+   "expect": "observation",
+   "note": "A commenter says AI hardware is too expensive for their small business."
+  },
+  {
+   "id": "reddit-selec-software-anything-software-related",
+   "source": "Reddit / selected communities",
+   "title": "Software - Anything software-related",
+   "content": "But every time I try to mount it, no matter if I use PowerISO, Virtual Clonedrive or the Windows built in mount, the file browser just freezes and does nothing, but the pc is still like working on it forever. By the way, the file is bigger than 100gb, maybe thats the problem? I made Lightcal, a tiny open-source tray calendar for Windows ... I made a simple online tool to create ISO disk images.\nr/software: Anything software-related. Please follow our rules to avoid getting punished.\nI made a free Windows folder-organising tool called All-Tidy!, would love your feedback! Hey everyone! I've been working on a little Windows utility called All-Tidy mainly because of my downloads folder being a huge mess, and I thought I'd share it here in case anyone finds it useful. The idea is pretty simple: keeping folders organised without having to manually sort everything yourself.\nI made a free, open-source tool that turns Windows Event Viewer logs into plain-English events. v1.2.0 adds a full redesign ... Sorry, something went wrong when loading this video. View in app ... Hi, so i've downloaded a game that came in an .iso.",
+   "url": "https://www.reddit.com/r/software/",
+   "expect": "observation",
+   "note": "A user says mounting large ISOs freezes the file browser in every tool they tried."
+  },
+  {
+   "id": "apple-app-stor-fax-from-iphone-send-doc-app",
+   "source": "Apple App Store charts",
+   "title": "FAX from iPhone: Send Doc App",
+   "content": "FAX from iPhone: Send Doc App by Municorn Limited is #8 by revenue among Business apps in the US App Store.\nSend & receive faxes from iPhone or iPad on the go. Fast and easy! No Fax Machine Required! Send any document everywhere. NO need to use an old school fax machine or go to a fax office. Key Features: Powerful fax app: - Fax from iPhone in 90+ international countries; - Advanced document scanner & image processing; - Best possible quality achieved no matter what types of documents you use; - Combine multiple documents into a ​single fax; - Preview any document before sending; Receiving faxes: - Dedicated number to receive faxes; - Receive faxes from anywhere in the world; Upload any types of documents: - Send just about any file type as a fax (PDF, DOC, JPG, PNG & TIFF, HTML); - Create new documents with images as you go (Photo Gallery, Camera); - Import any types of documents (Dropbox, iCloud, Google Drive, Box or any other source). Try powerful tracking: - Track sent documents status via fax app. Note, please: ------------------ For free: 1. Download for free and streamline your faxing without ads; 2. Prepare and process documents at no charge; 3. Try it out by sending a demo fax to any number for free. Ongoing fax services require an Active subscription. *Opt for an annual subscription and save up to 52% compared to weekly payments. ------------------ Information about the auto-renewal of subscription: - Payment will be charged to iTunes Account at confirmation of purchase; - Subscription automatically renews unless auto-renew is turned off at least 24-hours before the end ",
+   "url": "https://apps.apple.com/us/app/fax-from-iphone-send-doc-app/id978931264",
+   "expect": "observation",
+   "note": "A narrow fax tool ranks #8 by revenue in Business."
+  },
+  {
+   "id": "apple-app-stor-simplywise-cost-estimator",
+   "source": "Apple App Store charts",
+   "title": "SimplyWise: Cost Estimator",
+   "content": "SimplyWise: Cost Estimator by SimplyWise, Inc. is #10 by revenue among Business apps in the US App Store.\nSimplyWise Cost Estimator is a mobile construction estimating app that turns job site photos into detailed, professional estimates in seconds. Powered by AI, it breaks down every project into material and labor costs, generates polished bids you can send on the spot, and even suggests upsells to increase your revenue. Trusted by 10,000+ contractors with a 4.8-star rating. Stop guessing on project costs. Whether you need a construction estimate for a kitchen renovation, a roofing job, or a full home remodel, SimplyWise is the fastest way to create accurate contractor estimates and send them to clients right from the job site. KEY FEATURES • AI-Powered Estimates — Snap a photo and get a detailed cost breakdown with materials and labor in seconds • Before & After Visualization — Show clients exactly what their renovation will look like with AI-generated renderings • 3D Room Scanning — Use your phone's LIDAR to capture accurate room measurements • Professional Bid Creation — Generate and send polished, branded estimates as PDF • Smart Upsell Suggestions — AI recommends upgrades and add-ons to increase your job value and profit margins • Built-In Markups — Automatically apply your profit margins and overhead to every estimate • Invoicing — Bill clients directly from the app once the job is done • Work Order Management — Track every project from estimate to completion • Project Organization — Keep estimates organized by room, job type, or client in custom folders WHO IS SIMPLYWISE ",
+   "url": "https://apps.apple.com/us/app/simplywise-cost-estimator/id6670619664",
+   "expect": "observation",
+   "note": "A narrow construction-estimate tool ranks by revenue in Business."
+  },
+  {
+   "id": "apple-app-stor-invoice-maker-invoice-fly",
+   "source": "Apple App Store charts",
+   "title": "Invoice Maker - Invoice Fly",
+   "content": "Invoice Maker - Invoice Fly by Labhouse Mobile is #7 by revenue among Business apps in the US App Store.\nInvoice Fly is the easiest way to create and send professional invoices to your clients. It’s perfect for small businesses, freelancers and contractors. Whether you need to create and invoice or estimate, Invoice Fly is the #1 invoice app for the job. Keep your finances organized with Invoice Fly, where you can easily create, send and track invoices on your phone. You will be able to configure as many details as you need, adding payment information, taxes, withholding, due dates, extra images, discount, signature and more. Also, you will be notified when the customer receives and opens your invoice. Features: -Create invoices in less than a minute, anywhere you are. -Generate invoices from estimates with a tap. -Choose from different invoice templates and customize them. -Attach images and additional notes. -Discounts per item or total. -Taxes per item or total. -Add signature. -Share or print invoices on the go. -Quickly setup clients from your phone contact list. -Sync all your devices with the same account. -Track your incomes with easy to use reports. -Get notified when the client receives and opens your invoice. -24/7 support Creating and sending an invoice has never been so easy: Step 1: Tap create invoice Step 2: Select your client to bill, easily from your contacts Step 3: Add the desired items and prices Step 4: You are ready to go, save and send. Privacy Policy: https://www.invoicefly.com/privacy-policy Terms of use: https://www.invoicefly.com/terms-and-cond",
+   "url": "https://apps.apple.com/us/app/invoice-maker-invoice-fly/id1606911248",
+   "expect": "observation",
+   "note": "A narrow invoice tool ranks #7 by revenue in Business."
+  },
+  {
+   "id": "apple-app-stor-mileiq-mileage-tracker-log",
+   "source": "Apple App Store charts",
+   "title": "MileIQ: Mileage Tracker & Log",
+   "content": "MileIQ: Mileage Tracker & Log by MileIQ Inc. is #1 by revenue among Finance apps in the US App Store.\nTrack and Record Mileage Automatically and Maximize your Tax Reimbursement with MileIQ MileIQ is the #1 automatic mileage tracker app, trusted by millions of users to simplify productivity, tax preparation, expense tracking, and financial planning. Whether you're self-employed, a small business owner, or part of a team, MileIQ simplifies mileage tracking so you can focus on growing your business. Save time, maximize tax deductions and reimbursements, and generate IRS-compliant reports—without the hassle of manual logs. Smart, Automatic Mileage Tracking Stop wasting time on manual mileage logs. MileIQ’s smart mile tracker uses GPS-powered tracking that runs in the background, automatically recording every business and personal drive to streamline your reimbursement. Add custom labels, notes, and purposes to keep your mileage records organized. Maximize Your Tax Deductions Turn miles into tax savings with MileIQ. Automatically calculate business and personal mileage. Easily generate IRS-compliant reports for easy write-offs, reimbursements, and Schedule C or 1099 filings. Skip the spreadsheets—export logs in seconds and join millions who’ve saved $10B+ using MileIQ. Flexible Categorization & Customization Quickly classify your drives with MileIQ’s smart mile tracker, swiping right for business and left for personal. Need more control? Customize categories to match your workflow and stay aligned with your unique needs. Boost productivity by keeping everything organized in one ap",
+   "url": "https://apps.apple.com/us/app/mileiq-mileage-tracker-log/id578830929",
+   "expect": "observation",
+   "note": "A narrow mileage tracker is #1 by revenue in Finance."
+  },
+  {
+   "id": "apple-app-stor-build-credit-fix-it-dovly",
+   "source": "Apple App Store charts",
+   "title": "Build Credit & Fix It: Dovly",
+   "content": "Build Credit & Fix It: Dovly by Dovly, Inc. is #6 by revenue among Finance apps in the US App Store.\nBuild credit. Fix your credit. Find your money. Dovly AI does the heavy lifting on all three — one AI in your corner, working around the clock: boosting scores an average of 93 points for Premium members*, finding money hiding in plain sight, and mapping your next move. 1,000,000+ downloads and counting. YOUR CREDIT, HANDLED AI-powered disputes with TransUnion®, your TransUnion credit score and report, credit building products, and credit lock fraud protection — all in one place. 22,000,000 points increased in total**. Free to start. No credit card required. YOUR MONEY, WORKING FOR YOU Dovly AI reads what's coming in and what's going out, then finds what you're missing: forgotten subscriptions, fees you never agreed to, savings sleeping on the job. Every find comes with the next move, in plain english. No spreadsheets, no jargon, no lectures, and your money never moves without you. LIFE GOALS, MADE EASY Get approved for the credit card. Drive off with the car. Get the keys to the home. Better credit and found money open doors — Dovly AI puts both to work, so the milestones show up sooner than you'd expect. ONE APP, NOT THREE Stop juggling Credit Karma for your score, Kikoff for credit building, and Monarch for your budget. Your credit and your money, working together in one place. You were never bad with money. Nobody handed you the manual. * Average increase experienced by a sample of 2,922 Dovly AI Premium members enrolled more than 6 months, as of December 2025. ** The com",
+   "url": "https://apps.apple.com/us/app/build-credit-fix-it-dovly/id1584248673",
+   "expect": "observation",
+   "note": "States an average 93-point credit score increase."
+  },
+  {
+   "id": "apple-app-stor-gmail-email-by-google",
+   "source": "Apple App Store charts",
+   "title": "Gmail - Email by Google",
+   "content": "Gmail - Email by Google by Google is #3 by revenue among Productivity apps in the US App Store.\nThe official Gmail app brings the best of Gmail to your iPhone and iPad with helpful AI features, robust security, real-time notifications, multiple account support, and intelligent search that works across all your mail. With the Gmail app, you can: • Make Gmail your default email app on iOS • Stay up to date on your latest packages, upcoming events, bills, and travel details with helpful summary cards • Declutter your inbox with built-in email subscription management • Use Gemini* in Gmail to summarize lengthy emails, craft or refine responses, or search your inbox to find what you’re looking for • Connect and switch between multiple email accounts from different providers • Automatically block more than 99.9% of spam, phishing, malware from ever reaching your inbox • Quickly add events to Google Calendar based on your emails with Gemini in Gmail • Find top deals faster with a personalized Promotions tab • Respond to emails faster with AI-powered Suggested Replies that understand the context of your emails and match your unique tone and style • Undo send for up to 30 seconds, to prevent embarrassing mistakes • Access Google Meet and Google Chat without leaving Gmail • Organize your mail by labeling, starring, deleting, and reporting spam • Swipe to archive/delete, to quickly clear out your inbox Gmail is part of Google Workspace, allowing you and your team to easily connect, create, and collaborate. You can: • Connect with coworkers via Google Meet or Google Chat, send an i",
+   "url": "https://apps.apple.com/us/app/gmail-email-by-google/id422689480",
+   "expect": "nothing",
+   "note": "A broad platform, not a narrow paid job."
+  },
+  {
+   "id": "apple-app-stor-linkedin-community-network",
+   "source": "Apple App Store charts",
+   "title": "LinkedIn: Community & Network",
+   "content": "LinkedIn: Community & Network by LinkedIn Corporation is #1 by revenue among Business apps in the US App Store.\nWelcome professionals! The key to getting in is getting started. Begin your career journey with LinkedIn today. Are you searching for the right job opportunities to advance your career? LinkedIn is one of the largest social networking apps for online job searches that also provides content that can help you grow. Build your resume, nurture your professional relationships, connect with recruiters, and apply for your next job. You can establish job alerts for local or remote positions, expand your network of business contacts, stay informed about the latest industry news, read articles, and stay up-to-date with companies and industry leaders to enhance your workplace and career- builder experience. Get business insights before you apply for the job, including company information and job responsibilities. Then quickly and safely apply to any position through the LinkedIn app with your resume or professional profile. Why You’ll Love the LinkedIn App: - Job search and recruiting: Research companies you’re interested in and find positions suited to your skills, then apply to a new job with your LinkedIn profile or resume. - Resume builder: Create your online resume, showcase your experiences, and highlight your skills to enhance your career opportunities. - Business news: Get relevant news delivered to you and join the conversation. - Professional network: Create your profile, update your resume online, and make connections. LinkedIn App Features: JOB SEARCH • Find jobs and connect",
+   "url": "https://apps.apple.com/us/app/linkedin-community-network/id288429040",
+   "expect": "nothing",
+   "note": "A broad platform, not a narrow paid job."
+  },
+  {
+   "id": "apple-app-stor-zoom-workplace",
+   "source": "Apple App Store charts",
+   "title": "Zoom Workplace",
+   "content": "Zoom Workplace by Zoom Communications, Inc. is #6 by revenue among Business apps in the US App Store.\nZoom Workplace helps you streamline your day and collaborate effortlessly with the power of AI. Zoom Workplace brings video meetings, chat, phone, appointment scheduler, email, and collaborative documents together in a single app. With Zoom AI built in to help you take notes, summarize, write, and organize, you can get more done without the busy work.* Power Your Work with AI • Capture every conversation: Whether you're hosting or joining, My Notes can automatically take notes during your Zoom Meetings and in-person conversations, so you can stay focused instead of scribbling. • Catch up instantly: Get automatic meeting summaries and next steps sent to you after the call, so you don’t have to take notes again. • Ask questions live: Missed something? Ask AI Companion questions like \"What did I miss?\" or \"Was my name mentioned?\" during a meeting without interrupting. • Draft in seconds: Let AI embedded in Zoom Workplace compose emails, chat responses, and whiteboard ideas for you with a simple prompt. • Summarize threads: Instantly turn long chat threads or SMS conversations into a quick summary so you can get the gist fast. Seamless Communication • Connect with anyone: Host or join meetings with crystal-clear video and audio, and work like you're side-by-side with immersive views. • Stay in sync: Use Zoom Chat to message individuals or groups, organize conversations with channels, and share files instantly. • Make business calls: Handle calls with Zoom Phone, a robust VoIP sol",
+   "url": "https://apps.apple.com/us/app/zoom-workplace/id546505307",
+   "expect": "nothing",
+   "note": "A broad platform, not a narrow paid job."
+  },
+  {
+   "id": "apple-app-stor-grok",
+   "source": "Apple App Store charts",
+   "title": "Grok",
+   "content": "Grok by X Corp. is #4 by revenue among Productivity apps in the US App Store.\nGrok is a powerful AI assistant developed by SpaceXSI. Designed to be maximally truthful, useful, and curious, Grok helps you get better answers, create faster, and understand the world in real time. Whether you need intelligent conversation, advanced research, coding help, or high-quality image and video generation, Grok delivers. AI Assistant Ask anything and get fast, well-reasoned replies. Have Grok do deep research on the web, solve complex problems in math, science, and coding, or analyze documents, photos, and links in the chat. This AI assistant turns complicated topics into clear, actionable insights and can handle multi-step tasks with strong reasoning. Grok Imagine – AI Image and Video Generation Experience fast and powerful AI image and video creation. Generate striking images from text, create short videos with sound, or turn your photos into dynamic videos. You can even generate images using just your voice. Edit existing images by removing objects, changing backgrounds, or applying artistic styles — all with precise control and high quality. Grok Voice Mode Have natural voice conversations with Grok. Talk to your AI assistant and receive human-like replies in real time. Personalize how you interact and choose different conversation styles that match your needs. Real-Time Information from X Get the most up-to-date answers. With direct access to X and the web, this AI assistant keeps you informed about the latest news, trends, and conversations happening right no",
+   "url": "https://apps.apple.com/us/app/grok/id6670324846",
+   "expect": "nothing",
+   "note": "A general AI assistant, not a narrow paid job."
+  },
+  {
+   "id": "apple-app-stor-dropbox-cloud-storage-backup",
+   "source": "Apple App Store charts",
+   "title": "Dropbox: Cloud Storage Backup",
+   "content": "Dropbox: Cloud Storage Backup by Dropbox, Inc. is #5 by revenue among Productivity apps in the US App Store.\nDropbox lets you upload, save, and transfer photos and files to the cloud. Backup and sync your pictures, videos, documents, and other files to cloud storage and access them from any device, anywhere. With advanced sharing features, it’s easy to share and send photos or files to family, friends, and co-workers. Features: • Automatically upload videos and photos from your camera roll to cloud photo storage - all in the background - for easy video sharing and photo sharing. • Access any file in your account - even offline - and preview over 175 different file types with no special software required. • Easily send large files by copying and pasting a link you can give to anyone, even if they don’t have a Dropbox account. • Scan documents, receipts, IDs, photos, and more using your mobile device and transform them into high-quality PDFs, so you can view and send anywhere. • Sync folders on your PC or Mac to Dropbox with computer backup, and recover older versions or restore deleted files with version history and file recovery. Sign up now for your free Dropbox Plus trial. You’ll get 2 TB (2,000 GB) of storage space - that’s enough room to save files from all your linked devices. And with Dropbox Rewind, you can roll back any file, folder, or your entire account, up to 30 days. Before starting a trial or completing payment, you’ll see the plan price. This amount will be charged to your Apple ID account at confirmation of purchase and on renewal and will vary by plan and country. D",
+   "url": "https://apps.apple.com/us/app/dropbox-cloud-storage-backup/id327630330",
+   "expect": "nothing",
+   "note": "A broad platform, not a narrow paid job."
   }
  ]
 }

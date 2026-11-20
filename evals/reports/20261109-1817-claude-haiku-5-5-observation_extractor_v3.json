@@ -1,0 +1,535 @@
+{
+ "items": 51,
+ "scored": 47,
+ "invented": 0,
+ "invented_rate": 0.0,
+ "found": 8,
+ "recall": 1.0,
+ "ungrounded": 0,
+ "ungrounded_rate": 0.0,
+ "restated": 1,
+ "errors": 0,
+ "cost_usd": 0.013756,
+ "avg_latency_ms": 1298,
+ "details": [
+  {
+   "id": "apple-app-stor-capcut-photo-video-editor",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "apple-app-stor-claude-by-anthropic",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "apple-app-stor-depop-buy-sell-clothes",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "apple-app-stor-google",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "apple-app-stor-google-gemini",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "apple-app-stor-momo-ai-photo-video-maker",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "apple-app-stor-netflix-game-controller",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "apple-app-stor-shots-photo-video-generator",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "apple-app-stor-storyreel-drama-shorts-tv",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "apple-app-stor-whatsapp-messenger",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "google-trends-ahs-season-13",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "google-trends-alexandra-eala",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "google-trends-eng-vs-sl",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "google-trends-ethan-hawke",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "google-trends-f35",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "google-trends-guardians-magic-number",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "google-trends-lawrence-tanter",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "google-trends-mariners-game",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "google-trends-netflix-time-travel-series-dark",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "google-trends-oceans-calling-2026",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "google-trends-tommy-tuberville",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "google-trends-ufc-bjj-11",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "google-trends-wendy-s",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "google-trends-when-is-daylight-savings-time",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "google-trends-wild-card-standings",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "google-trends-xbox",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "indie-hackers--building-a-5k-mrr-app-while-freelancing-",
+   "expect": "observation",
+   "grounded": 1,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": [
+    {
+     "title": "Hobby project grows to $5k MRR while founder freelances",
+     "type": "successful_business",
+     "quote": "growing his $5k MRR product",
+     "confidence": 6
+    }
+   ]
+  },
+  {
+   "id": "indie-hackers--from-weekend-project-to-1m-mrr-in-two-ye",
+   "expect": "observation",
+   "grounded": 1,
+   "ungrounded": 0,
+   "restated": 1,
+   "error": null,
+   "observations": [
+    {
+     "title": "Weekend project grew to $1M MRR in two years",
+     "type": "successful_business",
+     "quote": "From weekend project to $1M MRR in two years",
+     "confidence": 7
+    }
+   ]
+  },
+  {
+   "id": "indie-hackers--growing-a-side-project-in-a-crowded-mark",
+   "expect": "observation",
+   "grounded": 1,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": [
+    {
+     "title": "Solo side project reaches $1M ARR",
+     "type": "successful_business",
+     "quote": "Now, he's at $1M ARR.",
+     "confidence": 8
+    }
+   ]
+  },
+  {
+   "id": "indie-hackers--pivoting-a-saas-into-a-mid-5-figure-mrr-",
+   "expect": "observation",
+   "grounded": 1,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": [
+    {
+     "title": "SaaS pivoted into a services consultancy at mid-5-figure MRR",
+     "type": "business_model",
+     "quote": "And now, it's bringing in a mid-5-figure MRR",
+     "confidence": 6
+    }
+   ]
+  },
+  {
+   "id": "indie-hackers--quitting-a-career-in-venture-capital-to-",
+   "expect": "observation",
+   "grounded": 1,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": [
+    {
+     "title": "Wellness app portfolio at $12.5k/mo",
+     "type": "successful_business",
+     "quote": "he's currently at $12.5k/mo",
+     "confidence": 6
+    }
+   ]
+  },
+  {
+   "id": "indie-hackers--quitting-his-job-to-grow-his-5-figure-mr",
+   "expect": "observation",
+   "grounded": 1,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": [
+    {
+     "title": "Side project reaches $7k/mo, prompting a job exit",
+     "type": "successful_business",
+     "quote": "Now, it's bringing in $7k/mo",
+     "confidence": 7
+    }
+   ]
+  },
+  {
+   "id": "indie-hackers--this-founder-left-academia-built-four-fa",
+   "expect": "observation",
+   "grounded": 1,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": [
+    {
+     "title": "Founder reaches $12.5k MRR after four failed products",
+     "type": "successful_business",
+     "quote": "After four failures, Selene Lee grew a business to $12.5k MRR",
+     "confidence": 7
+    }
+   ]
+  },
+  {
+   "id": "indie-hackers--this-founder-solved-his-agency-s-problem",
+   "expect": "observation",
+   "grounded": 1,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": [
+    {
+     "title": "Agency-born SaaS grown to $3M ARR",
+     "type": "successful_business",
+     "quote": "Lav Crnobrnja grew his product to $3M ARR",
+     "confidence": 6
+    }
+   ]
+  },
+  {
+   "id": "product-hunt-agentscore",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "product-hunt-ctrlops-1-0",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "product-hunt-floot-mcp",
+   "expect": "either",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "product-hunt-harness-manager",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "product-hunt-intellagents-io",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "product-hunt-jev-seo",
+   "expect": "either",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "product-hunt-jev-state",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "product-hunt-koreshield",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "product-hunt-locklines",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "product-hunt-minimi-2-0",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "product-hunt-noan",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "product-hunt-opaline",
+   "expect": "either",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "product-hunt-opencontroller-by-lyzr",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "product-hunt-schol-learn-by-building",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "product-hunt-storytailor",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "product-hunt-tonebird",
+   "expect": "nothing",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  },
+  {
+   "id": "selected-marke-improved-shipping-and-duty-data-in-analy",
+   "expect": "either",
+   "grounded": 0,
+   "ungrounded": 0,
+   "restated": 0,
+   "error": null,
+   "observations": []
+  }
+ ],
+ "dataset": "v1",
+ "route": "anthropic:claude-haiku-5-5",
+ "prompt_version": "observation_extractor_v3",
+ "at": "2026-11-09T18:17:45+00:00"
+}

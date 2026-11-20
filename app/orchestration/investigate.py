@@ -46,7 +46,8 @@ def plan_investigating(session: Session, run: Run) -> None:
         .limit(limit)
     )
     for external_id in items:
-        country, _, app_id = external_id.partition(":")
+        country, _, entity = external_id.partition(":")
+        app_id = entity.rpartition(":")[2]
         enqueue(
             session,
             run,
