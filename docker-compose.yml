@@ -37,7 +37,7 @@ services:
       INVESTIGATE_LIMIT_PER_RUN: ${INVESTIGATE_LIMIT_PER_RUN:-5}
       SEARCH_PROVIDER: ${SEARCH_PROVIDER:-none}
       BRAVE_API_KEY: ${BRAVE_API_KEY:-}
-      SEARCH_PRICE_PER_1000: ${SEARCH_PRICE_PER_1000:-0}
+      SEARCH_PRICE_PER_1000: ${SEARCH_PRICE_PER_1000:-5}
     command: ["alembic", "upgrade", "head"]
     depends_on:
       db:
@@ -84,6 +84,16 @@ services:
       TEST_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-opportunity}:${POSTGRES_PASSWORD:-opportunity}@db:5432/${POSTGRES_DB:-opportunity}
     depends_on:
       db:
+        condition: service_healthy
+  tunnel:
+    profiles: ["tunnel"]
+    image: cloudflare/cloudflared:2025.11.1
+    command: ["tunnel", "--no-autoupdate", "run"]
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
+    restart: unless-stopped
+    depends_on:
+      api:
         condition: service_healthy
 volumes:
   postgres_data:

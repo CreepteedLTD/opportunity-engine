@@ -168,7 +168,7 @@ class Opportunity(IdentityMixin, TimestampMixin, Base):
     __table_args__ = (
         CheckConstraint(
             "status IN ('candidate', 'researching', 'promising', 'validating', 'build', "
-            "'rejected', 'parked')",
+            "'rejected', 'parked', 'screened_out')",
             name="status_values",
         ),
     )
@@ -240,3 +240,30 @@ class ResearchQuestion(IdentityMixin, Base):
     llm_call_id: Mapped[uuid.UUID | None] = mapped_column()
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class OpportunityCheck(IdentityMixin, Base):
+    __tablename__ = "opportunity_checks"
+    __table_args__ = (
+        CheckConstraint(
+            "outcome IN ('passed', 'screened_out', 'unchecked')", name="outcome_values"
+        ),
+        CheckConstraint("crowded_verdict IN ('pass', 'fail', 'unsure')", name="crowded_values"),
+        CheckConstraint("doable_verdict IN ('pass', 'fail', 'unsure')", name="doable_values"),
+    )
+    opportunity_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("opportunities.id", ondelete="CASCADE"), unique=True
+    )
+    run_id: Mapped[uuid.UUID | None] = mapped_column()
+    prompt_version: Mapped[str] = mapped_column(String(80))
+    llm_call_id: Mapped[uuid.UUID | None] = mapped_column()
+    outcome: Mapped[str] = mapped_column(String(20))
+    crowded_verdict: Mapped[str] = mapped_column(String(10))
+    crowded_reason: Mapped[str] = mapped_column(Text, server_default="")
+    doable_verdict: Mapped[str] = mapped_column(String(10))
+    doable_reason: Mapped[str] = mapped_column(Text, server_default="")
+    competitors: Mapped[list[dict[str, Any]]] = mapped_column(JSONB, server_default="[]")
+    list_articles: Mapped[list[dict[str, Any]]] = mapped_column(JSONB, server_default="[]")
+    blockers: Mapped[list[dict[str, Any]]] = mapped_column(JSONB, server_default="[]")
+    overridden_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

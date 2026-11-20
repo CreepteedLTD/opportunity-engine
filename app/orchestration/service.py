@@ -19,13 +19,13 @@ from app.llm.gateway import Gateway
 from app.llm.provider import AnthropicProvider, OpenAICompatible
 from app.logging import configure_logging
 from app.models import Run
-from app.orchestration.daily import DAILY, RESEARCH, build_handlers
+from app.orchestration.daily import CHECKING, DAILY, RESEARCH, build_handlers
 from app.orchestration.worker import execute_one
 from app.orchestration.workflow import advance, schedule_run
 from app.search.gateway import search_gateway_for
 
 logger = logging.getLogger(__name__)
-WORKFLOWS = {"daily": DAILY, "manual": DAILY, "research": RESEARCH}
+WORKFLOWS = {"daily": DAILY, "manual": DAILY, "research": RESEARCH, "check": CHECKING}
 IDLE_SECONDS = 5
 
 

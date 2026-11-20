@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id);
-const VIEWS = [['new', 'New'], ['interesting', 'Interesting'], ['parked', 'Parked'], ['rejected', 'Not interesting'], ['all', 'All']];
+const VIEWS = [['new', 'New'], ['interesting', 'Interesting'], ['parked', 'Parked'], ['rejected', 'Not interesting'], ['screened_out', 'Rejected by the app'], ['all', 'All']];
 const VERDICTS = [['interesting', 'Interesting'], ['not_interesting', 'Not interesting'], ['park', 'Park']];
 const VERDICT_LABEL = Object.fromEntries(VERDICTS);
 let view = new URLSearchParams(location.search).get('view') || 'new';
@@ -41,9 +41,44 @@ async function load() {
       if (view === 'all') meta.append(node('span', 'status-tag', words(item.status)));
       const title = node('button', 'card-title', item.title); title.type = 'button'; title.onclick = () => showDetail(item.id);
       card.append(meta, title, node('p', 'excerpt', item.summary));
+      const check = checkNote(item);
+      if (check) card.append(check);
       $('items').append(card);
     }
   } catch (e) { if (current === requestNumber) $('status').textContent = e.message; }
+}
+
+function checkNote(item) {
+  const c = item.check;
+  if (!c) return null;
+  const box = node('div', `check-note ${c.outcome}`);
+  if (c.outcome === 'unchecked') { box.append(node('p', '', 'Not fully checked.')); return box; }
+  const line = (label, verdict, reason) => { const p = node('p'); p.append(node('strong', '', `${label}: `), reason); return p; };
+  if (c.outcome === 'screened_out' && item.status !== 'screened_out') {
+    box.className = 'check-note';
+    box.append(node('p', 'eyebrow', 'KEPT BY YOU AFTER THE APP REJECTED IT'));
+    box.append(line(c.crowded_verdict === 'fail' ? 'Crowded' : 'Not doable', '', c.crowded_verdict === 'fail' ? c.crowded_reason : (c.blockers.map(b => b.detail).join('; ') || c.doable_reason)));
+  } else if (c.outcome === 'screened_out') {
+    box.append(node('p', 'eyebrow', 'REJECTED BY THE APP'));
+    if (c.crowded_verdict === 'fail') box.append(line('Crowded', c.crowded_verdict, c.crowded_reason));
+    if (c.doable_verdict === 'fail') box.append(line('Not doable', c.doable_verdict, c.blockers.map(b => b.detail).join('; ') || c.doable_reason));
+    if (c.competitors.length) {
+      const list = node('p', 'byline'); list.append('Found: ');
+      c.competitors.slice(0, 8).forEach((x, i) => { if (i) list.append(', '); list.append(link(x.url, x.price ? `${x.name} (${x.price})` : x.name)); });
+      box.append(list);
+    }
+    const status = node('span', 'byline'); status.setAttribute('role', 'status');
+    const back = node('button', 'bring-back', 'Bring back'); back.type = 'button';
+    back.onclick = async () => {
+      back.disabled = true; status.textContent = 'Bringing it back…';
+      try { await api(`/api/opportunities/${item.id}/bring-back`, {method: 'POST', headers: {'X-Requested-With': 'OpportunityEngine'}}); load(); }
+      catch (e) { back.disabled = false; status.textContent = e.message; }
+    };
+    const row = node('div', 'check-actions'); row.append(back, status); box.append(row);
+  } else {
+    box.append(line('Crowded', c.crowded_verdict, c.crowded_reason), line('Doable', c.doable_verdict, c.doable_reason));
+  }
+  return box;
 }
 
 function field(label, value) { const wrap = node('div', 'field'); wrap.append(node('p', 'eyebrow', label), node('p', '', value)); return wrap; }

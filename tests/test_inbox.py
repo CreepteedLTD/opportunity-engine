@@ -19,7 +19,9 @@ def test_inbox_shell_and_unavailable_database():
     session.scalar.side_effect = session.execute.side_effect
     app.dependency_overrides[get_session] = lambda: session
     with TestClient(app) as client:
-        assert "Your discovery inbox" in client.get("/").text
+        assert "Your discovery inbox" in client.get("/posts").text
+        home = client.get("/", follow_redirects=False)
+        assert home.status_code == 307 and home.headers["location"] == "/opportunities"
         assert client.get("/static/inbox.js").status_code == 200
         for path in ["/api/sources", "/api/items", f"/api/items/{uuid.uuid4()}"]:
             response = client.get(path)

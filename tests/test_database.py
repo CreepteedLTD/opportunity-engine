@@ -56,6 +56,7 @@ def test_migration_roundtrip_and_drift(migrated_database):
         "opportunity_observations",
         "opportunity_feedback",
         "research_questions",
+        "opportunity_checks",
     }
     command.check(config)
     connection.commit()

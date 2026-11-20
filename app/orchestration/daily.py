@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 
 from app.collectors.base import CollectionContext
 from app.models import Run
+from app.orchestration.check import CHECK, check_handler, plan_checking
 from app.orchestration.extract import EXTRACT, extract_handler, plan_extracting
 from app.orchestration.generate import GENERATE, generate_handler, plan_generating
 from app.orchestration.investigate import INVESTIGATE, investigate_handler, plan_investigating
@@ -50,9 +51,11 @@ DAILY = [
     Stage("investigating", plan_investigating),
     Stage("extracting", plan_extracting),
     Stage("generating", plan_generating),
+    Stage("checking", plan_checking),
     Stage("researching", plan_researching),
 ]
 RESEARCH = [Stage("researching", plan_researching)]
+CHECKING = [Stage("checking", plan_checking)]
 
 
 def bound_search(search_gateway, session: Session, task):
@@ -119,4 +122,5 @@ def build_handlers(
         GENERATE: generate_handler(generate_gateway, model=generate_model),
         PLAN: plan_handler(research_gateway, model=research_model),
         ANSWER: answer_handler(research_gateway, model=research_model, search_gateway=search),
+        CHECK: check_handler(research_gateway, model=research_model, search_gateway=search),
     }

@@ -1,10 +1,12 @@
 """Every model call goes through here: budget first, cache before that, cost recorded after."""
 
 import logging
+import uuid
 from decimal import Decimal
 
 from pydantic import BaseModel, ValidationError
 from sqlalchemy import select, update
+from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.orm import Session
 
 from app.models import LlmCall, Run
@@ -145,22 +147,25 @@ class Gateway:
         output=None,
         error=None,
     ) -> None:
-        session.add(
-            LlmCall(
-                run_id=run.id,
-                task_id=task_id,
-                step_key=step_key,
-                purpose=purpose,
-                prompt_version=prompt_version,
-                provider=reply.provider,
-                model=reply.model,
-                output=output,
-                tokens_in=reply.tokens_in,
-                tokens_out=reply.tokens_out,
-                cost_usd=cost,
-                latency_ms=reply.latency_ms,
-                status=status,
-                error=error,
-            )
+        values = dict(
+            run_id=run.id,
+            task_id=task_id,
+            step_key=step_key,
+            purpose=purpose,
+            prompt_version=prompt_version,
+            provider=reply.provider,
+            model=reply.model,
+            output=output,
+            tokens_in=reply.tokens_in,
+            tokens_out=reply.tokens_out,
+            cost_usd=cost,
+            latency_ms=reply.latency_ms,
+            status=status,
+            error=error,
+        )
+        session.execute(
+            pg_insert(LlmCall)
+            .values(id=uuid.uuid4(), **values)
+            .on_conflict_do_update(index_elements=[LlmCall.step_key], set_=values)
         )
         session.commit()

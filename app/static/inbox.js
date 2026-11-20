@@ -14,7 +14,7 @@ async function load() {
   const current = ++requestNumber;
   $('items').replaceChildren(); $('status').textContent='Loading collected items…'; $('prev').disabled=true; $('next').disabled=true;
   const params = new URLSearchParams({page:String(page), q:$('query').value.trim()}); if(source) params.set('source',source);
-  history.replaceState(null,'',`/?${params}`);
+  history.replaceState(null,'',`/posts?${params}`);
   try {
     const [sources, data] = await Promise.all([api('/api/sources'),api(`/api/items?${params}`)]);
     if(current !== requestNumber) return;

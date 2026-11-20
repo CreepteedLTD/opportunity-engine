@@ -168,3 +168,28 @@ def test_search_is_off_until_a_provider_and_key_are_configured():
     )
     assert isinstance(gateway.provider, BraveSearch)
     assert gateway.price == Decimal("0.005")
+
+
+@pytest.mark.integration
+def test_a_failed_search_can_be_retried_under_the_same_key(migrated_database):
+    connection, _ = migrated_database
+
+    class Flaky:
+        def __init__(self):
+            self.calls = 0
+
+        async def search(self, query, *, count=5, freshness=None):
+            self.calls += 1
+            if self.calls == 1:
+                raise SearchError("timeout")
+            return results(2)
+
+    provider = Flaky()
+    with Session(connection) as session:
+        run = a_run(session, "daily:flaky")
+        gateway = SearchGateway(provider, price_per_1000=5.0)
+        with pytest.raises(SearchError):
+            look_up(gateway, session, run)
+        assert len(look_up(gateway, session, run)) == 2
+        [row] = session.scalars(select(WebSearch)).all()
+        assert row.status == "succeeded" and row.error is None

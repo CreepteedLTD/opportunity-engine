@@ -14,6 +14,7 @@ from app.database import get_session
 from app.models import (
     Observation,
     Opportunity,
+    OpportunityCheck,
     OpportunityFeedback,
     OpportunityObservation,
     ResearchQuestion,
@@ -34,7 +35,34 @@ VIEWS = {
     "interesting": ["promising", "researching", "validating", "build"],
     "parked": ["parked"],
     "rejected": ["rejected"],
+    "screened_out": ["screened_out"],
 }
+
+
+class CheckNote(BaseModel):
+    outcome: str
+    crowded_verdict: str
+    crowded_reason: str
+    doable_verdict: str
+    doable_reason: str
+    competitors: list[dict]
+    blockers: list[dict]
+    overridden: bool = False
+
+
+def note_of(check: OpportunityCheck | None) -> CheckNote | None:
+    if check is None:
+        return None
+    return CheckNote(
+        outcome=check.outcome,
+        crowded_verdict=check.crowded_verdict,
+        crowded_reason=check.crowded_reason,
+        doable_verdict=check.doable_verdict,
+        doable_reason=check.doable_reason,
+        competitors=check.competitors,
+        blockers=check.blockers,
+        overridden=check.overridden_at is not None,
+    )
 
 
 class OpportunitySummary(BaseModel):
@@ -46,6 +74,7 @@ class OpportunitySummary(BaseModel):
     sources: int
     observations: int
     created_at: datetime
+    check: CheckNote | None = None
 
 
 class Evidence(BaseModel):
@@ -113,8 +142,9 @@ def backing():
     )
 
 
-def summary_of(opp: Opportunity, sources, observations) -> dict:
+def summary_of(opp: Opportunity, sources, observations, check=None) -> dict:
     return dict(
+        check=note_of(check),
         id=opp.id,
         title=opp.title,
         summary=opp.summary,
@@ -129,11 +159,15 @@ def summary_of(opp: Opportunity, sources, observations) -> dict:
 @router.get("", response_model=list[OpportunitySummary])
 def list_opportunities(
     session: DB,
-    view: Annotated[Literal["new", "interesting", "parked", "rejected", "all"], Query()] = "new",
+    view: Annotated[
+        Literal["new", "interesting", "parked", "rejected", "screened_out", "all"], Query()
+    ] = "new",
 ):
     counts = backing()
-    query = select(Opportunity, counts.c.sources, counts.c.observations).outerjoin(
-        counts, counts.c.opportunity_id == Opportunity.id
+    query = (
+        select(Opportunity, counts.c.sources, counts.c.observations, OpportunityCheck)
+        .outerjoin(counts, counts.c.opportunity_id == Opportunity.id)
+        .outerjoin(OpportunityCheck, OpportunityCheck.opportunity_id == Opportunity.id)
     )
     if view != "all":
         query = query.where(Opportunity.status.in_(VIEWS[view]))
@@ -151,8 +185,9 @@ def list_opportunities(
 def detail(session: Session, opportunity_id: uuid.UUID) -> OpportunityDetail:
     counts = backing()
     row = session.execute(
-        select(Opportunity, counts.c.sources, counts.c.observations)
+        select(Opportunity, counts.c.sources, counts.c.observations, OpportunityCheck)
         .outerjoin(counts, counts.c.opportunity_id == Opportunity.id)
+        .outerjoin(OpportunityCheck, OpportunityCheck.opportunity_id == Opportunity.id)
         .where(Opportunity.id == opportunity_id)
     ).first()
     if row is None:
@@ -301,3 +336,30 @@ def research_again(
     except SQLAlchemyError:
         session.rollback()
         raise HTTPException(503, "Research could not be started. Please try again.") from None
+
+
+@router.post("/{opportunity_id}/bring-back", response_model=OpportunityDetail)
+def bring_back(
+    opportunity_id: uuid.UUID,
+    session: DB,
+    x_requested_with: Annotated[str | None, Header()] = None,
+):
+    if x_requested_with != "OpportunityEngine":
+        raise HTTPException(403, "A same-origin application request is required.")
+    try:
+        opp = session.get(Opportunity, opportunity_id)
+        if opp is None:
+            raise HTTPException(404, "Opportunity not found")
+        if opp.status != "screened_out":
+            raise HTTPException(409, "Only ideas the app rejected can be brought back.")
+        check = session.scalar(
+            select(OpportunityCheck).where(OpportunityCheck.opportunity_id == opp.id)
+        )
+        if check is not None:
+            check.overridden_at = func.now()
+        opp.status = "candidate"
+        session.commit()
+        return detail(session, opp.id)
+    except SQLAlchemyError:
+        session.rollback()
+        raise HTTPException(503, "The idea could not be brought back. Please try again.") from None
