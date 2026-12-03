@@ -6,6 +6,7 @@ from app.collectors.changes import MarketChangesCollector
 from app.collectors.founders import FounderStoriesCollector
 from app.collectors.github import GitHubReleasesCollector
 from app.collectors.hacker_news import HackerNewsCollector
+from app.collectors.msp import msp_collector
 from app.collectors.rss import RSSCollector
 from app.collectors.search import product_hunt, reddit
 from app.sources.catalog import CATALOG
@@ -13,6 +14,8 @@ from app.sources.catalog import CATALOG
 
 def build_collector(key: str, client: httpx.AsyncClient, search=None) -> Collector:
     definition = CATALOG[key]
+    if key.startswith("msp-"):
+        return msp_collector(key, search)
     if key in {"google-trends", "app-store"}:
         return AttentionCollector(client, key)
     if key == "market-changes":

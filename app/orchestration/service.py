@@ -13,7 +13,7 @@ from sqlalchemy import select
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session
 
-from app.config import Settings
+from app.config import Settings, profile_params
 from app.database import build_engine
 from app.llm.gateway import Gateway
 from app.llm.provider import AnthropicProvider, OpenAICompatible
@@ -41,6 +41,7 @@ def run_params(settings: Settings) -> dict:
         "investigate_limit": settings.investigate_limit_per_run,
         "generate_limit": settings.generate_limit_per_run,
         "research_limit": settings.research_limit_per_run,
+        **profile_params(settings),
     }
 
 

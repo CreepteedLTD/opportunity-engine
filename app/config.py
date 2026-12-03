@@ -4,12 +4,23 @@ from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy.engine import make_url
 
+# Prompt versions a profile's runs use instead of the defaults.
+PROFILE_PROMPTS = {
+    "msp": {
+        "prompt_version": "observation_extractor_msp_v1",
+        "generator_prompt_version": "opportunity_generator_msp_v1",
+        "checker_prompt_version": "opportunity_checker_msp_v1",
+    }
+}
+
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
     app_name: str = "Opportunity Discovery System"
     environment: Literal["development", "test", "production"] = "development"
+    # Which sources and prompts a copy of the engine uses: everything, or only MSP problems.
+    profile: Literal["general", "msp"] = "general"
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = "INFO"
     database_url: SecretStr = SecretStr(
         "postgresql+psycopg://opportunity:opportunity@localhost:5432/opportunity"
@@ -75,3 +86,8 @@ class Settings(BaseSettings):
                 "DATABASE_URL must be a postgresql+psycopg URL with host and database"
             ) from None
         return value
+
+
+def profile_params(settings: Settings) -> dict:
+    """What every run needs to know about which copy of the engine started it."""
+    return {"profile": settings.profile, **PROFILE_PROMPTS.get(settings.profile, {})}

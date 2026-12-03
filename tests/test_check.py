@@ -14,6 +14,7 @@ from app.orchestration.check import (
     plan_checking,
     verdicts,
 )
+from app.orchestration.extract import load_prompt
 from app.search.gateway import SearchGateway
 from app.search.provider import SearchError, SearchResult
 from tests.test_extraction import a_run
@@ -185,6 +186,35 @@ def test_candidate_is_checked_once(migrated_database):
         assert row.llm_call_id is not None
         session.refresh(opp)
         assert opp.status == "screened_out"
+
+
+def test_vendor_will_build_blocker_fails():
+    blockers = [{"kind": "vendor_will_build", "detail": "NinjaOne shipped patch reports"}]
+    out = verdicts(judgement(doable="fail", blockers=blockers), RESULTS)
+    assert out["doable_verdict"] == "fail" and out["outcome"] == "screened_out"
+    assert out["blockers"] == blockers
+
+
+@pytest.mark.integration
+def test_check_records_profile_prompt_version(migrated_database):
+    connection, _ = migrated_database
+    provider = FakeProvider(reply(QUERIES), crowded_reply())
+    search = FakeSearch(FOUND[:6], FOUND[6:])
+    with Session(connection) as session:
+        opp = an_opportunity(session)
+        run = a_run(session, key="daily:check-msp")
+        run.params = {"checker_prompt_version": "opportunity_checker_msp_v1"}
+        plan_checking(session, run)
+        session.commit()
+        handler = check_handler(Gateway(provider), model="m", search_gateway=SearchGateway(search))
+        work(session, handler, CHECK)
+
+        judge_prompt = provider.calls[1][0]["content"]
+        assert judge_prompt == load_prompt("opportunity_checker_msp_v1")
+        row = session.scalar(
+            select(OpportunityCheck).where(OpportunityCheck.opportunity_id == opp.id)
+        )
+        assert row.prompt_version == "opportunity_checker_msp_v1"
 
 
 class FailingSearch:

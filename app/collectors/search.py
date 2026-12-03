@@ -48,7 +48,17 @@ def published(value: str | None, fallback: datetime) -> datetime:
 
 class SearchCollector:
     def __init__(
-        self, search: Search | None, queries, *, hunter, signal, coverage, host=None, freshness="pw"
+        self,
+        search: Search | None,
+        queries,
+        *,
+        hunter,
+        signal,
+        coverage,
+        host=None,
+        freshness="pw",
+        hosts=(),
+        path=None,
     ):
         self.search = search
         self.freshness = freshness
@@ -56,7 +66,15 @@ class SearchCollector:
         self.hunter = hunter
         self.signal = signal
         self.coverage = coverage
-        self.host = host
+        self.hosts = (host, *hosts) if host else tuple(hosts)
+        self.path = path
+
+    def wanted(self, url: str) -> bool:
+        parts = urlsplit(url)
+        host = parts.hostname or ""
+        if self.hosts and not any(host == h or host.endswith("." + h) for h in self.hosts):
+            return False
+        return not self.path or parts.path.startswith(self.path)
 
     async def collect(self, context: CollectionContext) -> CollectionResult:
         result = CollectionResult()
@@ -78,8 +96,7 @@ class SearchCollector:
                 except ValueError:
                     result.errors += 1
                     continue
-                host = urlsplit(url).hostname or ""
-                if url in seen or (self.host and not host.endswith(self.host)):
+                if url in seen or not self.wanted(url):
                     result.skipped += 1
                     continue
                 seen.add(url)

@@ -22,6 +22,7 @@ services:
     environment: &app_environment
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-opportunity}:${POSTGRES_PASSWORD:-opportunity}@db:5432/${POSTGRES_DB:-opportunity}
       ENVIRONMENT: ${ENVIRONMENT:-development}
+      PROFILE: ${PROFILE:-general}
       LOG_LEVEL: ${LOG_LEVEL:-INFO}
       LLM_ROUTE_EXTRACT: ${LLM_ROUTE_EXTRACT:-ollama:llama3.2}
       LLM_ROUTE_GENERATE: ${LLM_ROUTE_GENERATE:-}

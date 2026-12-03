@@ -29,7 +29,7 @@ WINDOW_HOURS = 48
 
 
 def plan_collecting(session: Session, run: Run) -> None:
-    for key in implemented_discovery_keys():
+    for key in implemented_discovery_keys(run.params.get("profile", "general")):
         if not get_source(session, key).enabled:
             continue
         enqueue(

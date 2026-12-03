@@ -13,6 +13,7 @@ class SourceDefinition:
     hunters: tuple[str, ...] = ()
     surface: str = "Selected evidence for an explicit research question"
     access_note: str = ""
+    profile: str = "general"
 
 
 CATALOG = {
@@ -195,11 +196,13 @@ CATALOG["product-hunt"] = replace(
 )
 
 
-def implemented_discovery_keys():
+def implemented_discovery_keys(profile: str = "general"):
     return [
         key
         for key, source in CATALOG.items()
-        if source.purpose == "discovery" and source.availability == "implemented"
+        if source.purpose == "discovery"
+        and source.availability == "implemented"
+        and source.profile == profile
     ]
 
 
@@ -254,3 +257,47 @@ _ACCESS_NOTES = {
 }
 for key, note in _ACCESS_NOTES.items():
     CATALOG[key] = replace(CATALOG[key], access_note=note)
+
+
+# A separate copy of the engine (PROFILE=msp) collects only these.
+_MSP = [
+    (
+        "msp-communities",
+        "MSP / Spiceworks community threads",
+        "https://community.spiceworks.com",
+        "social",
+        ("Money",),
+        "MSP and IT threads about PSA, RMM and documentation tools via Brave Search",
+    ),
+    (
+        "msp-reviews",
+        "MSP / G2 and Capterra reviews",
+        "https://www.g2.com",
+        "marketplace",
+        ("Money",),
+        "Review excerpts of PSA, RMM and MSP backup tools via Brave Search",
+    ),
+    (
+        "msp-freelance",
+        "MSP / Upwork job posts",
+        "https://www.upwork.com",
+        "jobs",
+        ("Money",),
+        "Upwork job posts for PSA/RMM integrations and MSP automation via Brave Search",
+    ),
+]
+for key, name, url, source_type, hunters, surface in _MSP:
+    CATALOG[key] = SourceDefinition(
+        name,
+        url,
+        "search",
+        source_type,
+        purpose="discovery",
+        availability="implemented",
+        hunters=hunters,
+        surface=surface,
+        access_note=(
+            "Brave Search excerpts only; pages are not fetched. Needs SEARCH_PROVIDER=brave."
+        ),
+        profile="msp",
+    )

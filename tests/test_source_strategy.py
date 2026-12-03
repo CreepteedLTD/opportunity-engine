@@ -38,7 +38,7 @@ def test_default_discovery_has_twelve_families_and_never_fetches_legacy_sources(
                     "founder-stories",
                     "market-changes",
                     "reddit",
-                }:
+                } or key.startswith("msp-"):
                     continue
                 result = await collect_source(session, client, key, context)
                 assert result.inserted == 0 and result.skipped == 1
@@ -65,8 +65,12 @@ def test_coverage_seeding_preserves_flags_and_blocks_unimplemented_enable(migrat
         app.dependency_overrides[get_session] = lambda: session
         with TestClient(app) as client:
             rows = client.get("/api/sources").json()
-            assert len(rows) == 20
-            discovery = [s for s in rows if s["purpose"] == "discovery"]
+            assert len(rows) == 23
+            discovery = [
+                s
+                for s in rows
+                if s["purpose"] == "discovery" and not (s["key"] or "").startswith("msp-")
+            ]
             assert len(discovery) == 12
             assert all(s["access_note"] for s in discovery)
             assert all(

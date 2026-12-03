@@ -53,7 +53,9 @@ class Giant(BaseModel):
 
 
 class Blocker(BaseModel):
-    kind: Literal["licence", "hardware", "expertise", "forbidden", "local_knowledge"]
+    kind: Literal[
+        "licence", "hardware", "expertise", "forbidden", "local_knowledge", "vendor_will_build"
+    ]
     detail: str
 
 
@@ -254,6 +256,7 @@ def check_handler(gateway, *, model: str, search_gateway=None):
             return {"skipped": "already_checked"}
         if opp.status != "candidate":
             return {"skipped": "not_a_candidate"}
+        version = (run.params or {}).get("checker_prompt_version", CHECKER_VERSION)
         values, step_key = await judge(
             session,
             gateway,
@@ -263,13 +266,14 @@ def check_handler(gateway, *, model: str, search_gateway=None):
             model=model,
             search_key=task.key,
             call_key=task.key,
+            version=version,
             task_id=task.id,
         )
         session.add(
             OpportunityCheck(
                 opportunity_id=opp.id,
                 run_id=run.id,
-                prompt_version=CHECKER_VERSION,
+                prompt_version=version,
                 llm_call_id=call_id(session, step_key) if step_key else None,
                 **values,
             )
@@ -285,19 +289,27 @@ def check_handler(gateway, *, model: str, search_gateway=None):
     return handle
 
 
+def start_backfill(session: Session, settings) -> Run:
+    from app.config import profile_params
+
+    key = f"check:backfill:{datetime.now(UTC):%Y-%m-%dT%H:%M:%S}"
+    run = start_run(session, workflow="check", key=key, stage="checking")
+    run.budget_usd = Decimal(str(settings.daily_llm_budget_usd))
+    run.params = profile_params(settings)
+    session.flush()
+    plan_checking(session, run)
+    return run
+
+
 def backfill() -> None:
     from app.config import Settings
     from app.database import build_engine
 
     settings = Settings()
     with Session(build_engine(settings)) as session:
-        key = f"check:backfill:{datetime.now(UTC):%Y-%m-%dT%H:%M:%S}"
-        run = start_run(session, workflow="check", key=key, stage="checking")
-        run.budget_usd = Decimal(str(settings.daily_llm_budget_usd))
-        session.flush()
-        plan_checking(session, run)
+        run = start_backfill(session, settings)
         session.commit()
-        print(f"Started {key}")
+        print(f"Started {run.key}")
 
 
 if __name__ == "__main__":
