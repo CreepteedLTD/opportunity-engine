@@ -7,23 +7,25 @@ import signal
 import socket
 from decimal import Decimal
 
+import anthropic
 import httpx
 from sqlalchemy import select
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session
 
-from app.config import Settings
+from app.config import Settings, profile_params
 from app.database import build_engine
 from app.llm.gateway import Gateway
-from app.llm.provider import OpenAICompatible
+from app.llm.provider import AnthropicProvider, OpenAICompatible
 from app.logging import configure_logging
 from app.models import Run
-from app.orchestration.daily import DAILY, build_handlers
+from app.orchestration.daily import CHECKING, DAILY, RESEARCH, build_handlers
 from app.orchestration.worker import execute_one
 from app.orchestration.workflow import advance, schedule_run
+from app.search.gateway import search_gateway_for
 
 logger = logging.getLogger(__name__)
-WORKFLOWS = {"daily": DAILY, "manual": DAILY}
+WORKFLOWS = {"daily": DAILY, "manual": DAILY, "research": RESEARCH, "check": CHECKING}
 IDLE_SECONDS = 5
 
 
@@ -37,13 +39,21 @@ def run_params(settings: Settings) -> dict:
         "limit": settings.collection_limit,
         "extract_limit": settings.extract_limit_per_run,
         "investigate_limit": settings.investigate_limit_per_run,
+        "generate_limit": settings.generate_limit_per_run,
+        "research_limit": settings.research_limit_per_run,
+        **profile_params(settings),
     }
 
 
-def gateway_for(settings: Settings, client) -> tuple[Gateway, str]:
+def gateway_for(settings: Settings, client, purpose: str = "extract") -> tuple[Gateway, str]:
     """Route a purpose to a provider; the model name never appears in the code."""
-    provider_name, model = settings.route("extract")
-    if provider_name == "openrouter":
+    provider_name, model = settings.route(purpose)
+    if provider_name == "anthropic":
+        key = settings.anthropic_api_key
+        provider = AnthropicProvider(
+            anthropic.AsyncAnthropic(api_key=key.get_secret_value() if key else None)
+        )
+    elif provider_name == "openrouter":
         key = settings.openrouter_api_key
         provider = OpenAICompatible(
             client,
@@ -112,7 +122,13 @@ async def serve(settings: Settings) -> None:
         async with httpx.AsyncClient(
             timeout=10, max_redirects=5, headers={"User-Agent": "OpportunityEngine/0.1"}
         ) as client:
-            handlers = build_handlers(client, *gateway_for(settings, client))
+            handlers = build_handlers(
+                client,
+                *gateway_for(settings, client),
+                generate=gateway_for(settings, client, "generate"),
+                search=search_gateway_for(settings, client),
+                research=gateway_for(settings, client, "research"),
+            )
             while not stop.is_set():
                 try:
                     await cycle(

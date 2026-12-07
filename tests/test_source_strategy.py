@@ -37,7 +37,8 @@ def test_default_discovery_has_twelve_families_and_never_fetches_legacy_sources(
                     "product-hunt",
                     "founder-stories",
                     "market-changes",
-                }:
+                    "reddit",
+                } or key.startswith("msp-"):
                     continue
                 result = await collect_source(session, client, key, context)
                 assert result.inserted == 0 and result.skipped == 1
@@ -64,8 +65,12 @@ def test_coverage_seeding_preserves_flags_and_blocks_unimplemented_enable(migrat
         app.dependency_overrides[get_session] = lambda: session
         with TestClient(app) as client:
             rows = client.get("/api/sources").json()
-            assert len(rows) == 20
-            discovery = [s for s in rows if s["purpose"] == "discovery"]
+            assert len(rows) == 29
+            discovery = [
+                s
+                for s in rows
+                if s["purpose"] == "discovery" and not (s["key"] or "").startswith("msp-")
+            ]
             assert len(discovery) == 12
             assert all(s["access_note"] for s in discovery)
             assert all(
@@ -78,6 +83,7 @@ def test_coverage_seeding_preserves_flags_and_blocks_unimplemented_enable(migrat
                     "product-hunt",
                     "founder-stories",
                     "market-changes",
+                    "reddit",
                 }
             )
             response = client.patch(
@@ -92,7 +98,7 @@ def test_coverage_seeding_preserves_flags_and_blocks_unimplemented_enable(migrat
 
 
 def test_access_checks_do_not_enable_unreliable_sources():
-    for key in ("google-play", "reddit"):
+    for key in ("google-play",):
         source = CATALOG[key]
         details = coverage(source.name)
         assert details["availability"] == "planned"

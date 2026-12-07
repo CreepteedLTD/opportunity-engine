@@ -3,6 +3,7 @@
 import time
 from dataclasses import dataclass
 
+import anthropic
 import httpx
 
 
@@ -22,6 +23,39 @@ class Reply:
 
 class ProviderError(Exception):
     """The model could not be reached or refused the request."""
+
+
+class AnthropicProvider:
+    """Claude through the official SDK, with the schema enforced as structured output."""
+
+    def __init__(self, client: anthropic.AsyncAnthropic):
+        self.client = client
+
+    async def complete(self, *, model, messages, schema, max_tokens=None) -> Reply:
+        system = "\n\n".join(m["content"] for m in messages if m["role"] == "system")
+        turns = [m for m in messages if m["role"] != "system"]
+        started = time.monotonic()
+        try:
+            response = await self.client.messages.parse(
+                model=model,
+                max_tokens=max_tokens or 16000,
+                system=system,
+                messages=turns,
+                output_format=schema,
+            )
+        except anthropic.APIError as exc:
+            raise ProviderError(f"{type(exc).__name__}") from None
+        if response.parsed_output is not None:
+            text = response.parsed_output.model_dump_json()
+        else:
+            text = "".join(b.text for b in response.content if b.type == "text")
+        return Reply(
+            text=text,
+            model=f"anthropic/{response.model}",
+            tokens_in=response.usage.input_tokens,
+            tokens_out=response.usage.output_tokens,
+            latency_ms=int((time.monotonic() - started) * 1000),
+        )
 
 
 class OpenAICompatible:

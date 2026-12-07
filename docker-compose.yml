@@ -22,17 +22,25 @@ services:
     environment: &app_environment
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-opportunity}:${POSTGRES_PASSWORD:-opportunity}@db:5432/${POSTGRES_DB:-opportunity}
       ENVIRONMENT: ${ENVIRONMENT:-development}
+      PROFILE: ${PROFILE:-general}
       LOG_LEVEL: ${LOG_LEVEL:-INFO}
       LLM_ROUTE_EXTRACT: ${LLM_ROUTE_EXTRACT:-ollama:llama3.2}
+      LLM_ROUTE_GENERATE: ${LLM_ROUTE_GENERATE:-}
+      GENERATE_LIMIT_PER_RUN: ${GENERATE_LIMIT_PER_RUN:-30}
+      LLM_ROUTE_RESEARCH: ${LLM_ROUTE_RESEARCH:-}
+      RESEARCH_LIMIT_PER_RUN: ${RESEARCH_LIMIT_PER_RUN:-2}
       OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434/v1}
       OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       DAILY_LLM_BUDGET_USD: ${DAILY_LLM_BUDGET_USD:-1.0}
       LLM_ESTIMATE_USD: ${LLM_ESTIMATE_USD:-0.01}
       EXTRACT_LIMIT_PER_RUN: ${EXTRACT_LIMIT_PER_RUN:-25}
       INVESTIGATE_LIMIT_PER_RUN: ${INVESTIGATE_LIMIT_PER_RUN:-5}
       SEARCH_PROVIDER: ${SEARCH_PROVIDER:-none}
       BRAVE_API_KEY: ${BRAVE_API_KEY:-}
-      SEARCH_PRICE_PER_1000: ${SEARCH_PRICE_PER_1000:-0}
+      SEARCH_PRICE_PER_1000: ${SEARCH_PRICE_PER_1000:-5}
+      REDDIT_CLIENT_ID: ${REDDIT_CLIENT_ID:-}
+      REDDIT_CLIENT_SECRET: ${REDDIT_CLIENT_SECRET:-}
     command: ["alembic", "upgrade", "head"]
     depends_on:
       db:
@@ -79,6 +87,16 @@ services:
       TEST_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-opportunity}:${POSTGRES_PASSWORD:-opportunity}@db:5432/${POSTGRES_DB:-opportunity}
     depends_on:
       db:
+        condition: service_healthy
+  tunnel:
+    profiles: ["tunnel"]
+    image: cloudflare/cloudflared:2025.11.1
+    command: ["tunnel", "--no-autoupdate", "run"]
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
+    restart: unless-stopped
+    depends_on:
+      api:
         condition: service_healthy
 volumes:
   postgres_data:

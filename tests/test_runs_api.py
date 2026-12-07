@@ -52,6 +52,33 @@ def test_manual_run_is_queued_for_the_worker(client):
 
 
 @pytest.mark.integration
+def test_manual_run_in_msp_copy_uses_msp_sources_and_prompts(client, monkeypatch):
+    test_client, session = client
+    seed_sources(session)
+    monkeypatch.setenv("PROFILE", "msp")
+
+    response = test_client.post("/api/runs", json={"country": "US", "limit": 5}, headers=HEADERS)
+
+    assert response.status_code == 201
+    run = session.get(Run, uuid.UUID(response.json()["id"]))
+    assert run.params["profile"] == "msp"
+    assert run.params["checker_prompt_version"] == "opportunity_checker_msp_v1"
+    sources = {
+        t.input["source"] for t in session.scalars(select(Task).where(Task.run_id == run.id))
+    }
+    assert sources == {
+        "msp-communities",
+        "msp-reviews",
+        "msp-freelance",
+        "msp-reddit",
+        "msp-microsoft",
+        "msp-hudu",
+        "msp-news",
+        "msp-github",
+    }
+
+
+@pytest.mark.integration
 def test_manual_run_needs_an_application_request(client):
     test_client, session = client
     only_app_store(session)

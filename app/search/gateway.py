@@ -2,9 +2,11 @@
 
 import logging
 import time
+import uuid
 from decimal import Decimal
 
 from sqlalchemy import select, update
+from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.orm import Session
 
 from app.llm.gateway import BudgetExceeded
@@ -74,20 +76,23 @@ class SearchGateway:
     def _record(
         self, session, run, task_id, step_key, query, purpose, found, started, *, status, error=None
     ) -> None:
-        session.add(
-            WebSearch(
-                run_id=run.id,
-                task_id=task_id,
-                step_key=step_key,
-                provider=type(self.provider).__name__,
-                query=query,
-                purpose=purpose,
-                results=[result.__dict__ for result in found],
-                cost_usd=self.price,
-                latency_ms=int((time.monotonic() - started) * 1000),
-                status=status,
-                error=error,
-            )
+        values = dict(
+            run_id=run.id,
+            task_id=task_id,
+            step_key=step_key,
+            provider=type(self.provider).__name__,
+            query=query,
+            purpose=purpose,
+            results=[result.__dict__ for result in found],
+            cost_usd=self.price,
+            latency_ms=int((time.monotonic() - started) * 1000),
+            status=status,
+            error=error,
+        )
+        session.execute(
+            pg_insert(WebSearch)
+            .values(id=uuid.uuid4(), **values)
+            .on_conflict_do_update(index_elements=[WebSearch.step_key], set_=values)
         )
         session.commit()
 

@@ -27,7 +27,7 @@ def schema_engine(migrated_database):
 
 def apple_chart(request):
     """The Apple chart feed, plus the lookup the investigate stage makes for each app."""
-    if request.url.host == "itunes.apple.com":
+    if request.url.host == "itunes.apple.com" and "/rss/" not in request.url.path:
         return httpx.Response(
             200,
             json={
@@ -49,15 +49,20 @@ def apple_chart(request):
                 ],
             },
         )
-    if request.url.host != "rss.marketingtools.apple.com":
+    if request.url.host != "itunes.apple.com":
         return httpx.Response(404)
     return httpx.Response(
         200,
         json={
             "feed": {
-                "country": "us",
-                "results": [
-                    {"id": "123", "name": "Example", "url": "https://apps.apple.com/us/app/id123"}
+                "entry": [
+                    {
+                        "im:name": {"label": "Example"},
+                        "id": {
+                            "label": "https://apps.apple.com/us/app/id123",
+                            "attributes": {"im:id": "123"},
+                        },
+                    }
                 ],
             }
         },

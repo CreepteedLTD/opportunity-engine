@@ -7,7 +7,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app.collectors.attention import AttentionCollector
+from app.collectors.attention import CATEGORIES, AttentionCollector
 from app.collectors.base import CollectionContext
 from app.collectors.http import FetchError
 from app.config import Settings
@@ -26,10 +26,17 @@ def context():
 def apple(ids):
     return {
         "feed": {
-            "country": "us",
-            "updated": "test",
-            "results": [
-                {"id": i, "name": f"App {i}", "url": f"https://apps.apple.com/us/app/id{i}"}
+            "updated": {"label": "test"},
+            "entry": [
+                {
+                    "im:name": {"label": f"App {i}"},
+                    "im:artist": {"label": "Maker"},
+                    "summary": {"label": f"Invoices &amp; receipts for app {i}"},
+                    "id": {
+                        "label": f"https://apps.apple.com/us/app/id{i}?uo=2",
+                        "attributes": {"im:id": i},
+                    },
+                }
                 for i in ids
             ],
         }
@@ -50,17 +57,23 @@ def collect(key, payload):
 
         async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
             result = await AttentionCollector(client, key).collect(context())
-            assert len(requests) == 1
+            assert len(requests) == (len(CATEGORIES) if key == "app-store" else 1)
             return result
 
     return asyncio.run(run())
 
 
-def test_apple_rank_and_bound():
+def test_apple_category_revenue_ranks_with_descriptions():
     result = collect("app-store", apple(["1", "2", "3"]))
-    assert [e["rank"] for e in result.snapshot["entries"]] == [1, 2]
-    assert len(result.items) == 2
-    assert result.snapshot["surface"] == "overall-top-free"
+    assert [e["rank"] for e in result.snapshot["entries"]] == [1, 2] * len(CATEGORIES)
+    assert len(result.items) == 2 * len(CATEGORIES)
+    assert result.snapshot["surface"] == "category-top-grossing"
+    first = result.items[0]
+    assert first.content == (
+        "App 1 by Maker is #1 by revenue among Business apps in the US App Store.\n"
+        "Invoices & receipts for app 1"
+    )
+    assert first.url == "https://apps.apple.com/us/app/id1"
 
 
 def test_google_unique_query_links_and_no_rank():
@@ -81,7 +94,7 @@ def test_bad_response_and_country_validation():
     with pytest.raises(FetchError):
         collect("google-trends", b"<html></html>")
     with pytest.raises(FetchError):
-        collect("app-store", {"feed": {"country": "gb", "results": []}})
+        collect("app-store", {"feed": {"entry": "nope"}})
     with pytest.raises(ValueError):
         CollectionContext(**{**context().model_dump(), "country": "../us"})
 
@@ -97,7 +110,7 @@ def test_snapshots_survive_deduplication_and_compare_only_same_scope(migrated_da
         persist_result(session, source, first)
         second = collect("app-store", apple(["2", "1"]))
         outcome = persist_result(session, source, second)
-        assert outcome.duplicates == 2
+        assert outcome.duplicates == 2 * len(CATEGORIES)
         assert session.scalar(select(func.count()).select_from(RawItem)) == 2
         assert session.scalar(select(func.count()).select_from(SourceSnapshot)) == 2
         app = create_app(Settings(_env_file=None))

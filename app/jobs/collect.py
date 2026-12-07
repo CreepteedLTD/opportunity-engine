@@ -6,7 +6,7 @@ import uuid
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.config import Settings
+from app.config import Settings, profile_params
 from app.database import build_engine
 from app.logging import configure_logging
 from app.models import Task
@@ -14,6 +14,13 @@ from app.orchestration.daily import DAILY
 from app.orchestration.queue import start_run
 from app.services.ingestion import seed_sources
 from app.sources.catalog import CATALOG, DISCOVERY_KEYS
+
+
+def queue_collection(session: Session, settings: Settings, *, country: str, limit: int):
+    run = start_run(session, workflow="manual", key=f"manual:{uuid.uuid4()}", stage=DAILY[0].name)
+    run.params = {"country": country.upper(), "limit": limit, **profile_params(settings)}
+    DAILY[0].plan(session, run)
+    return run
 
 
 def run(args, settings):
@@ -24,14 +31,7 @@ def run(args, settings):
                 seed_sources(session)
                 print(json.dumps({"seeded": list(CATALOG)}))
                 return 0
-            run = start_run(
-                session,
-                workflow="manual",
-                key=f"manual:{uuid.uuid4()}",
-                stage=DAILY[0].name,
-            )
-            run.params = {"country": args.country.upper(), "limit": args.limit}
-            DAILY[0].plan(session, run)
+            run = queue_collection(session, settings, country=args.country, limit=args.limit)
             session.commit()
             queued = session.scalars(select(Task.key).where(Task.run_id == run.id)).all()
         print(json.dumps({"run": run.key, "tasks": list(queued)}))

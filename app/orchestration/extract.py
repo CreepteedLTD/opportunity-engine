@@ -20,7 +20,7 @@ logger = logging.getLogger(__name__)
 
 EXTRACT = "extract_item"
 EXTRACT_TIMEOUT_S = 120
-PROMPT_VERSION = "observation_extractor_v3"
+PROMPT_VERSION = "observation_extractor_v4"
 PROMPTS = Path(__file__).resolve().parents[2] / "prompts"
 DEFAULT_LIMIT = 25
 MAX_CONTENT_CHARS = 6000

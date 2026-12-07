@@ -140,6 +140,7 @@ class Observation(IdentityMixin, Base):
     llm_call_id: Mapped[uuid.UUID | None] = mapped_column()
     ordinal: Mapped[int] = mapped_column(Integer, server_default="0")
     observed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
+    considered_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), index=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
 
@@ -160,3 +161,109 @@ class CollectionRun(IdentityMixin, Base):
     trigger: Mapped[str] = mapped_column(String(20))
     parameters: Mapped[dict[str, Any]] = mapped_column(JSONB)
     results: Mapped[list[dict[str, Any]]] = mapped_column(JSONB)
+
+
+class Opportunity(IdentityMixin, TimestampMixin, Base):
+    __tablename__ = "opportunities"
+    __table_args__ = (
+        CheckConstraint(
+            "status IN ('candidate', 'researching', 'promising', 'validating', 'build', "
+            "'rejected', 'parked', 'screened_out')",
+            name="status_values",
+        ),
+    )
+    title: Mapped[str] = mapped_column(Text)
+    summary: Mapped[str] = mapped_column(Text)
+    status: Mapped[str] = mapped_column(String(20), server_default="candidate", index=True)
+    opportunity_type: Mapped[str] = mapped_column(String(40))
+    target_user: Mapped[str] = mapped_column(Text)
+    problem_or_behavior: Mapped[str] = mapped_column(Text)
+    proposed_mechanism: Mapped[str] = mapped_column(Text)
+    why_now: Mapped[str] = mapped_column(Text)
+    distribution_hypothesis: Mapped[str] = mapped_column(Text)
+    monetization_hypothesis: Mapped[str] = mapped_column(Text)
+    time_to_test: Mapped[str] = mapped_column(Text)
+    prompt_version: Mapped[str] = mapped_column(String(80))
+    llm_call_id: Mapped[uuid.UUID | None] = mapped_column()
+
+
+class OpportunityObservation(Base):
+    __tablename__ = "opportunity_observations"
+    opportunity_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("opportunities.id", ondelete="CASCADE"), primary_key=True
+    )
+    observation_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("observations.id"), primary_key=True, index=True
+    )
+    llm_call_id: Mapped[uuid.UUID | None] = mapped_column()
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class OpportunityFeedback(IdentityMixin, Base):
+    __tablename__ = "opportunity_feedback"
+    __table_args__ = (
+        CheckConstraint(
+            "verdict IN ('interesting', 'not_interesting', 'park')", name="verdict_values"
+        ),
+    )
+    opportunity_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("opportunities.id", ondelete="CASCADE"), index=True
+    )
+    verdict: Mapped[str] = mapped_column(String(20))
+    reason: Mapped[str] = mapped_column(Text, server_default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class ResearchQuestion(IdentityMixin, Base):
+    __tablename__ = "research_questions"
+    __table_args__ = (
+        CheckConstraint(
+            "status IN ('pending', 'answered', 'inconclusive', 'failed')", name="status_values"
+        ),
+        CheckConstraint(
+            "confidence IS NULL OR confidence IN ('low', 'medium', 'high')",
+            name="confidence_values",
+        ),
+    )
+    opportunity_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("opportunities.id", ondelete="CASCADE"), index=True
+    )
+    run_id: Mapped[uuid.UUID | None] = mapped_column()
+    question_type: Mapped[str] = mapped_column(String(30))
+    question: Mapped[str] = mapped_column(Text)
+    queries: Mapped[list[str]] = mapped_column(JSONB, server_default="[]")
+    status: Mapped[str] = mapped_column(String(20), server_default="pending")
+    finding: Mapped[str] = mapped_column(Text, server_default="")
+    confidence: Mapped[str | None] = mapped_column(String(10))
+    sources: Mapped[list[dict[str, Any]]] = mapped_column(JSONB, server_default="[]")
+    prompt_version: Mapped[str] = mapped_column(String(80))
+    llm_call_id: Mapped[uuid.UUID | None] = mapped_column()
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class OpportunityCheck(IdentityMixin, Base):
+    __tablename__ = "opportunity_checks"
+    __table_args__ = (
+        CheckConstraint(
+            "outcome IN ('passed', 'screened_out', 'unchecked')", name="outcome_values"
+        ),
+        CheckConstraint("crowded_verdict IN ('pass', 'fail', 'unsure')", name="crowded_values"),
+        CheckConstraint("doable_verdict IN ('pass', 'fail', 'unsure')", name="doable_values"),
+    )
+    opportunity_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("opportunities.id", ondelete="CASCADE"), unique=True
+    )
+    run_id: Mapped[uuid.UUID | None] = mapped_column()
+    prompt_version: Mapped[str] = mapped_column(String(80))
+    llm_call_id: Mapped[uuid.UUID | None] = mapped_column()
+    outcome: Mapped[str] = mapped_column(String(20))
+    crowded_verdict: Mapped[str] = mapped_column(String(10))
+    crowded_reason: Mapped[str] = mapped_column(Text, server_default="")
+    doable_verdict: Mapped[str] = mapped_column(String(10))
+    doable_reason: Mapped[str] = mapped_column(Text, server_default="")
+    competitors: Mapped[list[dict[str, Any]]] = mapped_column(JSONB, server_default="[]")
+    list_articles: Mapped[list[dict[str, Any]]] = mapped_column(JSONB, server_default="[]")
+    blockers: Mapped[list[dict[str, Any]]] = mapped_column(JSONB, server_default="[]")
+    overridden_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

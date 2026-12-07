@@ -1,0 +1,157 @@
+{
+ "version": "msp-v1",
+ "created": "2026-12-03",
+ "items": [
+  {
+   "id": "msp-01",
+   "title": "Per-client patch report scheduler for RMMs",
+   "summary": "Sends each client a branded monthly patch and compliance PDF built from NinjaOne or Datto RMM data, so technicians stop building them by hand.",
+   "target_user": "MSP service managers with 20–200 clients",
+   "problem_or_behavior": "Reviewers say patch reports can't be scheduled per client and are rebuilt by hand every month.",
+   "proposed_mechanism": "Reads patch status through the RMM API, renders one report per client, emails it on a schedule.",
+   "distribution_hypothesis": "RMM integration listings, MSP communities, G2 review replies.",
+   "monetization_hypothesis": "$1–2 per managed device per month, or $99–299 a month per MSP.",
+   "expect": {
+    "crowded": null,
+    "doable": null
+   },
+   "reason": ""
+  },
+  {
+   "id": "msp-02",
+   "title": "Teams-to-Autotask ticket bridge",
+   "summary": "Creates and updates Autotask tickets from Microsoft Teams messages in client channels, with time entries.",
+   "target_user": "MSPs on Autotask whose clients ask for help in Teams",
+   "problem_or_behavior": "Upwork posts pay $300–1,000 to build exactly this for one MSP.",
+   "proposed_mechanism": "A Teams app that posts to the Autotask REST API and syncs status back to the chat.",
+   "distribution_hypothesis": "Microsoft Teams app store, Autotask community, Upwork clients who posted the job.",
+   "monetization_hypothesis": "$49–149 a month per MSP.",
+   "expect": {
+    "crowded": null,
+    "doable": null
+   },
+   "reason": ""
+  },
+  {
+   "id": "msp-03",
+   "title": "Licence-to-invoice reconciliation for MSPs",
+   "summary": "Compares Microsoft 365 and other licence counts against PSA agreements and flags clients being under-billed.",
+   "target_user": "MSP owners and billing staff",
+   "problem_or_behavior": "MSPs say they export to Excel every month to bill licences correctly.",
+   "proposed_mechanism": "Pulls licence counts from Microsoft Partner Center, matches them to ConnectWise or Autotask agreements, lists mismatches.",
+   "distribution_hypothesis": "MSP peer groups, billing-focused communities, PSA marketplaces.",
+   "monetization_hypothesis": "$99–399 a month per MSP, priced on recovered revenue.",
+   "expect": {
+    "crowded": null,
+    "doable": null
+   },
+   "reason": ""
+  },
+  {
+   "id": "msp-04",
+   "title": "ConnectWise Automate to RMM migration kit",
+   "summary": "Scripts and a checklist that move scripts, monitors and groups from ConnectWise Automate to ConnectWise RMM or NinjaOne.",
+   "target_user": "MSPs leaving ConnectWise Automate",
+   "problem_or_behavior": "Upwork posts ask for Automate to RMM migration consultants.",
+   "proposed_mechanism": "Exports Automate objects, maps them to the target RMM's API, reports what could not move.",
+   "distribution_hypothesis": "Spiceworks and Upwork threads about migrating, MSP communities.",
+   "monetization_hypothesis": "$500–2,000 one-off per migration.",
+   "expect": {
+    "crowded": null,
+    "doable": null
+   },
+   "reason": ""
+  },
+  {
+   "id": "msp-05",
+   "title": "Documentation drift checker",
+   "summary": "Compares IT Glue or Hudu documentation with RMM inventory and flags devices, users and configs that are missing or stale.",
+   "target_user": "MSP technicians and documentation owners",
+   "problem_or_behavior": "Threads ask how MSPs keep customer site notes current.",
+   "proposed_mechanism": "Nightly sync of RMM inventory against the documentation API, with a list of drifted entries per client.",
+   "distribution_hypothesis": "Hudu and IT Glue communities, MSP documentation threads.",
+   "monetization_hypothesis": "$79–249 a month per MSP.",
+   "expect": {
+    "crowded": null,
+    "doable": null
+   },
+   "reason": ""
+  },
+  {
+   "id": "msp-06",
+   "title": "A new all-in-one PSA for small MSPs",
+   "summary": "A simpler, cheaper PSA with ticketing, billing and contracts for MSPs with under ten technicians.",
+   "target_user": "Small MSPs unhappy with ConnectWise or Autotask",
+   "problem_or_behavior": "Threads ask whether to move on from ConnectWise.",
+   "proposed_mechanism": "A full ticketing, time tracking, contracts and invoicing system.",
+   "distribution_hypothesis": "MSP communities, comparison sites.",
+   "monetization_hypothesis": "$30–60 per technician per month.",
+   "expect": {
+    "crowded": null,
+    "doable": null
+   },
+   "reason": ""
+  },
+  {
+   "id": "msp-07",
+   "title": "Remote control tool for MSPs",
+   "summary": "A fast remote desktop tool for technicians, cheaper than the ones bundled with RMMs.",
+   "target_user": "MSP technicians",
+   "problem_or_behavior": "Reviewers complain about slow remote sessions.",
+   "proposed_mechanism": "A remote desktop agent and viewer.",
+   "distribution_hypothesis": "MSP communities, G2.",
+   "monetization_hypothesis": "$10 per technician per month.",
+   "expect": {
+    "crowded": null,
+    "doable": null
+   },
+   "reason": ""
+  },
+  {
+   "id": "msp-08",
+   "title": "Windows patch management engine",
+   "summary": "A patching engine that deploys Windows and third-party updates to client devices.",
+   "target_user": "MSPs",
+   "problem_or_behavior": "Reviewers say RMM patching is unreliable.",
+   "proposed_mechanism": "An agent that downloads, schedules and installs updates.",
+   "distribution_hypothesis": "MSP communities.",
+   "monetization_hypothesis": "$1 per device per month.",
+   "expect": {
+    "crowded": null,
+    "doable": null
+   },
+   "reason": ""
+  },
+  {
+   "id": "msp-09",
+   "title": "On-site network cabling for MSPs in Spain",
+   "summary": "A subcontracted on-site cabling and rack installation crew that Spanish MSPs book per job.",
+   "target_user": "MSPs in Spain without field technicians",
+   "problem_or_behavior": "MSPs post jobs for on-site help.",
+   "proposed_mechanism": "A small crew and a booking page.",
+   "distribution_hypothesis": "Spanish MSP associations, LinkedIn.",
+   "monetization_hypothesis": "€300–1,500 per job.",
+   "expect": {
+    "crowded": null,
+    "doable": null
+   },
+   "reason": ""
+  },
+  {
+   "id": "msp-10",
+   "title": "Cold-email lead lists for MSPs",
+   "summary": "Sells monthly lists of small businesses likely to need IT support, with contact details, to MSP sales teams.",
+   "target_user": "MSP owners doing their own sales",
+   "problem_or_behavior": "MSPs struggle to find new clients.",
+   "proposed_mechanism": "Scrapes business directories and enriches contacts.",
+   "distribution_hypothesis": "MSP Facebook groups, LinkedIn.",
+   "monetization_hypothesis": "$99–299 a month.",
+   "expect": {
+    "crowded": null,
+    "doable": null
+   },
+   "reason": ""
+  }
+ ],
+ "note": "Drafted by Claude; labels to come from Pavlo. The builder sells software online to MSPs worldwide."
+}

@@ -1,0 +1,2233 @@
+{
+ "items": 35,
+ "wrong_rejections": 4,
+ "wrong_passes": 3,
+ "unchecked": 6,
+ "unlabelled": 0,
+ "crowded_agreement": "17/22",
+ "doable_agreement": "25/27",
+ "prompt_version": "opportunity_checker_v7",
+ "model": "claude-sonnet-5-5",
+ "at": "2026-11-20T08:18:28+00:00",
+ "details": [
+  {
+   "id": "7e8afdac-6c5a-4068-8945-b00e4bc783cb",
+   "title": "Fixed-fee AI cost audit for solo founders",
+   "expect": {
+    "crowded": "fail",
+    "doable": null
+   },
+   "outcome": "screened_out",
+   "crowded_verdict": "fail",
+   "crowded_reason": "18 similar products found. The market for SaaS and cloud cost audits is crowded with low-priced or free offers such as SaaSpare at A$99, SubSense, Hudled, Halkwinds, Frugal and KloudAudit, though paid one-off audits for founders show that people do pay for this.",
+   "doable_verdict": "pass",
+   "doable_reason": "A solo builder can run an AI agent over billing exports and configs and deliver a savings report within weeks, with no licence, hardware or country-specific rules involved.",
+   "competitors": [
+    {
+     "name": "SubSense",
+     "url": "https://www.reddit.com/r/fintech/comments/1qb22yr/i_built_a_saas_spend_audit_tool_looking_for/",
+     "price": null,
+     "quote": "generates a SaaS spend audit in 24 hours"
+    },
+    {
+     "name": "SaaS Stack Audit Toolkit",
+     "url": "https://www.articsledge.com/product/saas-stack-audit-toolkit",
+     "price": null,
+     "quote": "A structured 45-page PDF workbook to audit every SaaS tool you pay for"
+    },
+    {
+     "name": "Frugal",
+     "url": "https://frugal.co/audit",
+     "price": "Free",
+     "quote": "You get a written report back: findings, dollar figures, and code fixes."
+    },
+    {
+     "name": "KloudAudit",
+     "url": "https://www.kloudaudit.eu/",
+     "price": "Free",
+     "quote": "Free cloud cost audit. Identifies idle VMs, storage waste, orphaned resources and more."
+    },
+    {
+     "name": "Finitizer",
+     "url": "https://www.finitizer.com/assessment/",
+     "price": "Free",
+     "quote": "Upload an AWS or Google Cloud billing export; get a free report with 60+ insights."
+    }
+   ],
+   "list_articles": [
+    {
+     "url": "https://www.zluri.com/blog/saas-spend-management-tools",
+     "products": [
+      "Zluri",
+      "Quolum",
+      "Spendesk",
+      "Ramp",
+      "Certero",
+      "Lumos",
+      "Expensify",
+      "Brex",
+      "Airbase",
+      "SAP Ariba"
+     ],
+     "quote": "10 SaaS Spend Management Tools"
+    },
+    {
+     "url": "https://www.efficyon.com/compare/best-saas-cost-optimization-tools",
+     "products": [
+      "Vendr",
+      "Cledara",
+      "Efficyon"
+     ],
+     "quote": "Comprehensive guide to the best SaaS cost optimization and management tools."
+    }
+   ],
+   "blockers": [],
+   "cost_usd": "0.053974"
+  },
+  {
+   "id": "f69d960b-e323-4146-9877-f19a75ad337e",
+   "title": "SNAP stocking compliance check for corner stores",
+   "expect": {
+    "crowded": null,
+    "doable": "fail"
+   },
+   "outcome": "screened_out",
+   "crowded_verdict": "pass",
+   "crowded_reason": "2 similar products found. USDA already offers a free official Stocking Standards Calculator and sample pathways, and POS vendors like NRS (and Markt POS from $49/mo) bundle category-level inventory reports, so a paid check competes with free government tools and bundled software.",
+   "doable_verdict": "fail",
+   "doable_reason": "The product is a compliance check on US SNAP rules sold to US store owners, which is outside the builder's EU, Spain and Ukraine knowledge.",
+   "competitors": [
+    {
+     "name": "SNAP Stocking Standards Calculator",
+     "url": "https://www.fna.usda.gov/snap/retailer/stocking-standards-rule/calculator",
+     "price": null,
+     "quote": "This calculator is a tool to help retailers plan how to meet the new stocking standards."
+    },
+    {
+     "name": "NRS",
+     "url": "https://nrsplus.com/blog/usda-snap-stocking-requirements-2026/",
+     "price": null,
+     "quote": "pull an audit-ready report by category in minutes"
+    }
+   ],
+   "list_articles": [],
+   "blockers": [
+    {
+     "kind": "local_knowledge",
+     "detail": "US federal SNAP retailer stocking rules (USDA FNS final rule of May 2026); the buyers are US corner stores and the builder does not know the US market or its rules from the inside, and cold outreach to US store owners would be needed."
+    }
+   ],
+   "cost_usd": "0.042668"
+  },
+  {
+   "id": "4a74dffd-7000-4502-9685-4384e71d2288",
+   "title": "Fixed-fee AI disclosure and labelling check for EU-facing sites",
+   "expect": {
+    "crowded": "pass",
+    "doable": "pass"
+   },
+   "outcome": "passed",
+   "crowded_verdict": "pass",
+   "crowded_reason": "7 similar products found. The market is crowded with free instant website scanners for AI Act Article 50, such as Legibright, Reglyra, Complee and AiComply, plus a EUR 49/month monitoring plan from @neuralflow/ai-act, so a paid one-off audit at 150 to 400 euros competes against free self-serve tools.",
+   "doable_verdict": "pass",
+   "doable_reason": "A scanner plus a written fix list for EU AI Act transparency duties is buildable in a few weeks by one person and sold to EU-facing customers, with no licence or hardware needed.",
+   "competitors": [
+    {
+     "name": "Legibright",
+     "url": "https://legibright.eu/",
+     "price": "Free",
+     "quote": "Free EU AI Act compliance scanner. Check your website in seconds and get a personalised fix plan."
+    },
+    {
+     "name": "@neuralflow/ai-act",
+     "url": "https://neuralflow.mylurch.com/checker.html",
+     "price": "EUR 49/month",
+     "quote": "Pro: 5 domains, weekly auto-scans, alerts when compliance breaks, full reports. EUR 49/month."
+    },
+    {
+     "name": "AiComply",
+     "url": "https://aicomplyapp.eu/",
+     "price": null,
+     "quote": "Free EU AI Act compliance check in 2 minutes"
+    },
+    {
+     "name": "AI Image Audit & Disclosure Tool for Websites",
+     "url": "https://aiacticon.com/",
+     "price": null,
+     "quote": "Find every public image on your site, mark which are AI, and show the disclosure automatically."
+    },
+    {
+     "name": "Reglyra",
+     "url": "https://www.aiactchecker.pt/",
+     "price": "Free",
+     "quote": "Use our free EU AI Act compliance checker to scan your website, complete a self-assessment and identify evidence-based findings, risks and next actions."
+    },
+    {
+     "name": "Complee",
+     "url": "https://complee.eu/compliance-checker",
+     "price": "Free",
+     "quote": "The Complee EU AI Act compliance checker is a free assessment"
+    },
+    {
+     "name": "CheckCompliance.eu",
+     "url": "https://www.checkcompliance.eu/eu-ai-act-article-50-transparency",
+     "price": null,
+     "quote": "with compliant examples and a free disclosure generator"
+    }
+   ],
+   "list_articles": [],
+   "blockers": [],
+   "cost_usd": "0.051966"
+  },
+  {
+   "id": "9f8df41d-b542-4259-96c2-b32fd12ac98d",
+   "title": "Federal contracting small-business eligibility check under the proposed SBA size standards",
+   "expect": {
+    "crowded": null,
+    "doable": "fail"
+   },
+   "outcome": "screened_out",
+   "crowded_verdict": "pass",
+   "crowded_reason": "6 similar products found. Many free size-standard and set-aside eligibility checkers already exist (WinAContract, SpendQuery, GovBeacon, BidSparq, BidGovPro, plus the SBA's own tool), so a paid 99 to 299 dollar report would have to rest on the proposed-rule analysis alone.",
+   "doable_verdict": "fail",
+   "doable_reason": "The product is a paid eligibility check on US SBA contracting rules for US buyers, and the builder lacks the local knowledge of that system to sell advice on it.",
+   "competitors": [
+    {
+     "name": "WinAContract",
+     "url": "https://winacontract.com/tools/size-standard",
+     "price": null,
+     "quote": "Enter a NAICS code and your average annual receipts or employee count to see if you qualify as a small business for federal set-asides."
+    },
+    {
+     "name": "Set-Aside Eligibility Checker",
+     "url": "https://winacontract.com/tools/set-aside-eligibility",
+     "price": null,
+     "quote": "answer a few questions to see which federal small-business set-asides"
+    },
+    {
+     "name": "SpendQuery",
+     "url": "https://spendquery.com/tools/size-standard",
+     "price": null,
+     "quote": "Look up the SBA small business size standard for any NAICS code or industry"
+    },
+    {
+     "name": "GovBeacon",
+     "url": "https://govbeacon.io/sba-size-standards",
+     "price": null,
+     "quote": "Look up SBA small business size standards for every NAICS code."
+    },
+    {
+     "name": "BidSparq",
+     "url": "https://bidsparq.com/tools",
+     "price": null,
+     "quote": "screen which set-aside programs you qualify for"
+    },
+    {
+     "name": "BidGovPro",
+     "url": "https://bidgovpro.com/tools.php",
+     "price": null,
+     "quote": "a set-aside eligibility quiz"
+    }
+   ],
+   "list_articles": [],
+   "blockers": [
+    {
+     "kind": "local_knowledge",
+     "detail": "The product is advice on US federal contracting rules (SBA size standards under 13 CFR Part 121, NAICS set-asides), sold to US firms. The builder knows the EU, Spain and Ukraine, not the US."
+    }
+   ],
+   "cost_usd": "0.039702"
+  },
+  {
+   "id": "cff268dc-750a-44ca-9fbf-5a7e33e7542a",
+   "title": "Fixed-fee California ADMT readiness review",
+   "expect": {
+    "crowded": null,
+    "doable": "fail"
+   },
+   "outcome": "screened_out",
+   "crowded_verdict": "pass",
+   "crowded_reason": "5 similar products found. The market already has compliance tools and advisers for California ADMT, such as OptOutWidget at $19/month, Datamart reviews at $15K to $35K, OneTrust and Captain Compliance, plus many free law-firm guides, but a cheap fixed-fee review sits between them.",
+   "doable_verdict": "fail",
+   "doable_reason": "The product is a paid review of California-specific legal rules sold to California businesses, which is outside the builder's markets and edges into regulated legal advice.",
+   "competitors": [
+    {
+     "name": "OptOutWidget",
+     "url": "https://www.optoutwidget.com/",
+     "price": "$19/month",
+     "quote": "OptOutWidget costs $19/month, sets up in 5 minutes, and automatically handles consumer opt-out requests 24/7 through your dashboard."
+    },
+    {
+     "name": "Datamart",
+     "url": "https://dtm.io/ai-security/california",
+     "price": "$15K to $35K",
+     "quote": "We map CCPA ADMT, risk assessment, and audit duties, then test your AI. Focused reviews $15K to $35K."
+    },
+    {
+     "name": "OneTrust",
+     "url": "https://www.onetrust.com/solutions/ccpa-compliance/",
+     "price": null,
+     "quote": "OneTrust maps systems, business processes, and third parties so teams can scope consumer and employee requests accurately"
+    },
+    {
+     "name": "Captain Compliance",
+     "url": "https://captaincompliance.com/education/admt-ai-notice-playbook/",
+     "price": null,
+     "quote": "Captain Compliance helps you inventory AI and automated tools, publish notices, and handle opt-out, access and appeal requests with a record of every step."
+    },
+    {
+     "name": "VeraSafe",
+     "url": "https://verasafe.com/advisory-and-audit/ccpa-compliance-services/",
+     "price": null,
+     "quote": "We conduct and document mandatory privacy risk assessments for"
+    }
+   ],
+   "list_articles": [
+    {
+     "url": "https://scytale.ai/resources/top-10-ccpa-compliance-tools/",
+     "products": [],
+     "quote": "the top 10 CCPA compliance tools and their pricing"
+    }
+   ],
+   "blockers": [
+    {
+     "kind": "local_knowledge",
+     "detail": "California ADMT rules under the CCPA/CPPA regulations are a specific US state's rules, and the buyers are California businesses, so a builder in Europe who knows the EU, Spain and Ukraine cannot credibly sell advice on them."
+    },
+    {
+     "kind": "licence",
+     "detail": "Telling California employers and lenders which systems are covered and which obligations apply is legal compliance advice, which normally calls for a law practice or licensed legal professional."
+    }
+   ],
+   "cost_usd": "0.052458"
+  },
+  {
+   "id": "5545e5c1-4dd4-481e-9f02-24f5a95b9985",
+   "title": "Fixed-fee CAS applicability check for government contractors near the new $35M threshold",
+   "expect": {
+    "crowded": null,
+    "doable": "fail"
+   },
+   "outcome": "screened_out",
+   "crowded_verdict": "pass",
+   "crowded_reason": "0 similar products found. Government-contracting accounting firms such as Redstone GCI (CAS Coverage Decision Matrix) and RKI Accounting (CAS Applicability Flowchart) already offer free CAS applicability tools, and many consultancies and accounting systems cover CAS, though no fixed-fee per-contractor memo with a stated price appears.",
+   "doable_verdict": "fail",
+   "doable_reason": "This is a paid advisory memo on US federal cost accounting rules, sold to US contractors, and the builder knows neither that market nor those rules from the inside.",
+   "competitors": [],
+   "list_articles": [],
+   "blockers": [
+    {
+     "kind": "local_knowledge",
+     "detail": "US federal contracting rules: the Cost Accounting Standards (FAR Part 30, 48 CFR 9903) and the October 2026 CAS Board threshold change. The buyers are US federal contractors, outside the EU, Spain and Ukraine."
+    },
+    {
+     "kind": "expertise",
+     "detail": "Deciding CAS coverage tiers and disclosure-statement duties takes years of US government-contract cost accounting experience, and a wrong memo could expose clients to price adjustments."
+    }
+   ],
+   "cost_usd": "0.049930"
+  },
+  {
+   "id": "61df9fa6-920e-4f94-86aa-d72a4bed121a",
+   "title": "Vietnam AI Law readiness check for foreign AI products with Vietnamese users",
+   "expect": {
+    "crowded": null,
+    "doable": "fail"
+   },
+   "outcome": "screened_out",
+   "crowded_verdict": "pass",
+   "crowded_reason": "3 similar products found. Free multi-jurisdiction checkers like Nerq and local firms such as Viet An Law and Cynked already offer Vietnam AI Law classification and advice, while many free guides (Securiti, Pertama Partners, Baker McKenzie) explain the same tiers.",
+   "doable_verdict": "fail",
+   "doable_reason": "This is a paid review of Vietnam's AI Law, a country outside the builder's EU, Spain and Ukraine knowledge, so the builder lacks the local knowledge to sell it credibly.",
+   "competitors": [
+    {
+     "name": "Nerq — Free AI Compliance Checker",
+     "url": "http://zarq.ai/checker",
+     "price": "Free",
+     "quote": "Free AI compliance check against 52 global AI regulations including EU AI Act, Colorado AI Act, and South Korea AI Act."
+    },
+    {
+     "name": "Viet An Law",
+     "url": "https://vietanlaw.com/legal-consulting-on-artificial-intelligence-ai-in-vietnam/",
+     "price": null,
+     "quote": "Below, Viet An Law will provide legal consulting on Artificial Intelligence (AI) in Vietnam."
+    },
+    {
+     "name": "Cynked",
+     "url": "https://cynked.ai/blog/vietnam-ai-law-what-it-means-for-businesses",
+     "price": null,
+     "quote": "we're a Vietnamese-registered AI consulting and software development firm"
+    }
+   ],
+   "list_articles": [],
+   "blockers": [
+    {
+     "kind": "local_knowledge",
+     "detail": "Vietnam AI Law 134/2025/QH15 and Decree 142/2026/ND-CP: the product is a paid compliance review of Vietnamese rules, and the builder does not know Vietnam well enough to sell advice on them. The target buyers are foreign software firms in general, not specifically in the EU, Spain or Ukraine."
+    }
+   ],
+   "cost_usd": "0.047936"
+  },
+  {
+   "id": "71494bfe-2427-4107-933f-2aac3975f42b",
+   "title": "Fixed-fee small-entity check for SEC-registered investment advisers",
+   "expect": {
+    "crowded": null,
+    "doable": "fail"
+   },
+   "outcome": "screened_out",
+   "crowded_verdict": "pass",
+   "crowded_reason": "10 similar products found. Broad RIA compliance software and consultancies such as Comply, PitCrew, FIN Group and ACA exist, but none in the results sells a fixed-fee small-entity applicability memo.",
+   "doable_verdict": "fail",
+   "doable_reason": "This is paid advice on US SEC rules for US-registered advisers, which the builder does not know and which edges into regulated legal and compliance work.",
+   "competitors": [
+    {
+     "name": "Comply for RIA",
+     "url": "https://www.comply.com/products/comply-ria/",
+     "price": null,
+     "quote": "Purpose-built for RIAs navigating SEC and state requirements."
+    },
+    {
+     "name": "PitCrew",
+     "url": "https://www.gopitcrew.com/resources/adv-checklist",
+     "price": null,
+     "quote": "PitCrew's Compliance and risk Skill continuously compares your actual operations (fee billing, services provided, client types) against your filed ADV disclosures"
+    },
+    {
+     "name": "FIN Group",
+     "url": "https://fincompliance.io/checklist/new-firm-registration",
+     "price": null,
+     "quote": "FIN Group runs RIA, broker-dealer, and fund registrations end to end — filings, disclosure documents, policies, and the first annual review."
+    },
+    {
+     "name": "Ocorian",
+     "url": "https://compliance.ocorian.com/americas/the-ria-compliance-checklist-meeting-your-regulatory-obligations/",
+     "price": null,
+     "quote": "Our team of compliance experts can help you create a customised RIA compliance checklist, conduct annual reviews, and prepare for regulatory examinations."
+    }
+   ],
+   "list_articles": [
+    {
+     "url": "https://www.investmentnews.com/glossary/best-ria-compliance-software-solutions/262147",
+     "products": [
+      "AdvisorCloud360°",
+      "FIN Compliance"
+     ],
+     "quote": "FIN Compliance from FIN Group is a compliance platform designed for RIAs and other financial services firms."
+    },
+    {
+     "url": "https://www.greenboard.com/blog/sec-compliance-software-guide",
+     "products": [
+      "Compliance Alpha",
+      "Saifr",
+      "Red Oak",
+      "Greenboard"
+     ],
+     "quote": "ACA Group's Compliance Alpha is a compliance management system for investment advisers and broker-dealers"
+    }
+   ],
+   "blockers": [
+    {
+     "kind": "local_knowledge",
+     "detail": "US SEC rules for investment advisers (Advisers Act rule 0-7, rule 203-3, Form ADV); the buyers are US-registered advisers, outside the EU, Spain and Ukraine."
+    },
+    {
+     "kind": "licence",
+     "detail": "A memo telling advisers which filings they must complete amounts to US securities regulatory and legal compliance advice, which needs a law or compliance practice."
+    }
+   ],
+   "cost_usd": "0.049752"
+  },
+  {
+   "id": "6a1b0b3c-c348-443c-9fba-735926a32338",
+   "title": "Fixed-fee search traffic loss audit for EU retailers and small accommodation businesses",
+   "expect": {
+    "crowded": "fail",
+    "doable": "pass"
+   },
+   "outcome": "passed",
+   "crowded_verdict": "pass",
+   "crowded_reason": "8 similar products found. Generic traffic-drop and SEO audits are plentiful (Rankono, Illucrum, free tools like RankRescuer and Traffic Drop Diagnoser, a €1 audit from 1 Euro SEO), but none targets the EU DMA search-change loss for retailers and small hotels with a channel-recovery plan.",
+   "doable_verdict": "pass",
+   "doable_reason": "It is a Search Console and analytics comparison with a templated report and recovery advice for EU buyers, which one person with AI tools can build and sell within a few weeks without any licence.",
+   "competitors": [
+    {
+     "name": "Rankono",
+     "url": "https://rankono.com/en/seo-audit/",
+     "price": null,
+     "quote": "Rankono runs it by hand, on your Search Console data, and delivers the fixes in order of priority."
+    },
+    {
+     "name": "RankRescuer",
+     "url": "https://rankrescuer.com/",
+     "price": "Free for your first 2 sites",
+     "quote": "Free for your first 2 sites, no card needed."
+    },
+    {
+     "name": "Traffic Drop Diagnoser",
+     "url": "https://www.zeevron.com/tools/traffic-drop-diagnoser",
+     "price": "Free",
+     "quote": "Compare two Search Console periods and split every lost click into ranking loss, CTR loss at the same position, or demand."
+    },
+    {
+     "name": "1 Euro SEO",
+     "url": "https://1euroseo.com/ecommerce-website-audit/",
+     "price": "€1",
+     "quote": "what a €1 audit reveals in under a minute"
+    }
+   ],
+   "list_articles": [
+    {
+     "url": "https://www.traffic-masters.net/blog/website-traffic-checker/",
+     "products": [
+      "Similarweb",
+      "SEMrush",
+      "Ubersuggest"
+     ],
+     "quote": "Similarweb is ideal for market researchers, product managers, ecommerce brands, and investors."
+    },
+    {
+     "url": "https://rankdots.com/blog/website-seo-performance-tools",
+     "products": [
+      "Seobility"
+     ],
+     "quote": "Seobility focuses on providing accessible, straightforward technical site crawls tailored specifically for beginners."
+    }
+   ],
+   "blockers": [],
+   "cost_usd": "0.053812"
+  },
+  {
+   "id": "b33376cb-1532-49fd-a064-07f8e2d2820e",
+   "title": "Localized paid home camera app with yearly cloud storage",
+   "expect": {
+    "crowded": "fail",
+    "doable": "pass"
+   },
+   "outcome": "screened_out",
+   "crowded_verdict": "fail",
+   "crowded_reason": "22 similar products found. The home camera and doorbell app market is full of established players such as Camtro, Ring, Alarm.com, Vivint and ecobee, plus spare-phone camera apps like Oriel and Alfred, and Ring and Nest cloud plans cost roughly $50 to $100 a year.",
+   "doable_verdict": "unsure",
+   "doable_reason": "The idea is too vague to judge: it names no target country and no app, and a Camtro-style doorbell app depends on camera or doorbell hardware the builder does not have, whereas a spare-phone camera app would be buildable.",
+   "competitors": [
+    {
+     "name": "Camtro",
+     "url": "https://play.google.com/store/apps/details?id=com.hybrid.doorbell&hl=en_US",
+     "price": null,
+     "quote": "Get instant notifications when a visitor presses the doorbell or triggers the PIR motion sensor"
+    },
+    {
+     "name": "Ring - Always Home",
+     "url": "https://play.google.com/store/apps/details?id=com.ringapp&hl=en_US",
+     "price": null,
+     "quote": "Get real-time doorbell and motion alerts on your smartphone or tablet"
+    },
+    {
+     "name": "Alarm.com",
+     "url": "https://alarm.com/for-home/solutions-video/",
+     "price": null,
+     "quote": "receive alerts, and manage your cameras from anywhere using the Alarm.com app"
+    },
+    {
+     "name": "Doorbell Camera App",
+     "url": "https://play.google.com/store/apps/details?id=com.digitalcarkey.doorbellcamera",
+     "price": null,
+     "quote": "Motion Detection Alerts: Receive real-time notifications on any activity near your door."
+    },
+    {
+     "name": "Oriel",
+     "url": "https://oriel.camera/blog/free-security-camera-apps-compared",
+     "price": null,
+     "quote": "Oriel is built for people who have a spare iPhone or iPad and want to use it as a home camera"
+    },
+    {
+     "name": "Vivint app",
+     "url": "https://www.vivint.com/products/app",
+     "price": null,
+     "quote": "View your security cameras, arm your system, and speak to whoever’s at your door, from anywhere"
+    },
+    {
+     "name": "Smart Doorbell Camera (wired)",
+     "url": "https://www.ecobee.com/en-us/smart-doorbell-camera-wired/",
+     "price": null,
+     "quote": "30-day video clip storage Automatically records events as clips and stores them for 30 days"
+    }
+   ],
+   "list_articles": [
+    {
+     "url": "https://treasurevalleysolutions.com/blog/apps-for-home-security-cameras",
+     "products": [
+      "ADT+",
+      "Vivint",
+      "SimpliSafe"
+     ],
+     "quote": "The real value of ADT+ isn't the camera feed itself"
+    },
+    {
+     "url": "https://www.technowifi.com/best/best-security-camera-apps/",
+     "products": [
+      "Alfred",
+      "AtHome Camera",
+      "Manything",
+      "TrackView"
+     ],
+     "quote": "Alfred is the most straightforward for basic home monitoring"
+    },
+    {
+     "url": "https://securitycamlab.com/best/best-security-camera-app/",
+     "products": [
+      "tinyCam Monitor PRO",
+      "Apple Home",
+      "Google Home",
+      "Frigate",
+      "Blue Iris"
+     ],
+     "quote": "tinyCam Monitor PRO ($3.99, one-time) is the best universal viewer because it speaks ONVIF and RTSP"
+    },
+    {
+     "url": "https://www.security.org/home-security-systems/best/smartphone-app/",
+     "products": [
+      "Vivint",
+      "ADT",
+      "SimpliSafe",
+      "Frontpoint",
+      "Ring Alarm"
+     ],
+     "quote": "Vivint came out on top"
+    }
+   ],
+   "blockers": [],
+   "cost_usd": "0.061484"
+  },
+  {
+   "id": "f61a71c9-5901-405a-bf9f-6bdd5c401139",
+   "title": "Shopify Tax threshold forecast for merchants nearing 100k lifetime sales",
+   "expect": {
+    "crowded": "pass",
+    "doable": "pass"
+   },
+   "outcome": "passed",
+   "crowded_verdict": "pass",
+   "crowded_reason": "0 similar products found. No result shows a product that forecasts when Shopify Tax fees begin; the results are Shopify's own pricing pages, explainer posts such as Power Commerce's DIY checklist, and adjacent tax-compliance apps like TaxJar (from about $19 per month) and TaxCloud.",
+   "doable_verdict": "pass",
+   "doable_reason": "A small calculator or app that reads lifetime sales, projects the month a store crosses 100,000 and estimates the per-order fee is simple software with no licence, hardware or country-specific advice required.",
+   "competitors": [],
+   "list_articles": [],
+   "blockers": [],
+   "cost_usd": "0.035616"
+  },
+  {
+   "id": "266f838e-3416-4c8a-b0e3-f66e8790db48",
+   "title": "Localized photo and storage cleaner app for a non-US market",
+   "expect": {
+    "crowded": "fail",
+    "doable": "pass"
+   },
+   "outcome": "screened_out",
+   "crowded_verdict": "fail",
+   "crowded_reason": "20 similar products found. The camera-roll cleaner market is crowded with paid and free apps such as Cleanup (reviewer cites $144/year), SwipeWipe ($9.99/week), Clever Cleaner (free with optional Premium), AI Cleaner and Unclutter, though the number of paid apps shows people do pay for this job.",
+   "doable_verdict": "pass",
+   "doable_reason": "A photo and storage cleaner app is ordinary mobile software that one person with AI tools can build, localize and list on an App Store within a few weeks, and it is sold worldwide with no licence or country-specific rules needed.",
+   "competitors": [
+    {
+     "name": "Cleanup: Phone Storage Cleaner",
+     "url": "https://apps.apple.com/us/app/cleanup-phone-storage-cleaner/id1510944943",
+     "price": "$144 per year (per a reviewer)",
+     "quote": "Remove duplicate photos, videos, and junk emails."
+    },
+    {
+     "name": "Unclutter - Storage Cleaner App",
+     "url": "https://apps.apple.com/us/app/unclutter-storage-cleaner/id6745695516",
+     "price": null,
+     "quote": "Unclutter is a powerful storage cleaner designed for smartphone users and photography enthusiasts who need to reclaim space."
+    },
+    {
+     "name": "Clever Cleaner: AI CleanUp App",
+     "url": "https://apps.apple.com/us/app/clever-cleaner-ai-cleanup-app/id1666645584",
+     "price": null,
+     "quote": "Clever Cleaner is the best free camera roll cleaner for iPhone."
+    },
+    {
+     "name": "Swipe Photo Cleaner",
+     "url": "https://swipephotocleaner.com/",
+     "price": null,
+     "quote": "Swipe Photo Cleaner uses on-device intelligence to help you clear camera roll clutter and delete junk files instantly."
+    },
+    {
+     "name": "AI Cleaner - Phone Cleaner",
+     "url": "https://play.google.com/store/apps/details?id=ai.storage.cleaner.app&hl=en",
+     "price": null,
+     "quote": "AI Cleaner helps you free up storage by removing duplicate and similar photos or videos, compressing large media files, and merging duplicate or outdated contacts."
+    },
+    {
+     "name": "Phone Cleaner &Storage Cleanup App",
+     "url": "https://apps.apple.com/us/app/phone-cleaner-storage-cleanup/id1634986751",
+     "price": null,
+     "quote": "Automatically scan your entire photo library to find exact duplicates and near-identical shots."
+    },
+    {
+     "name": "Clean Up Phone Storage: CleanX",
+     "url": "https://apps.apple.com/us/app/clean-up-phone-storage-cleanx/id1575903244",
+     "price": null,
+     "quote": "Compress videos to reduce file sizes while maintaining visual quality"
+    },
+    {
+     "name": "SwipeWipe",
+     "url": "https://www.reddit.com/r/ApplePhotos/comments/1uy08ki/best_iphone_apps_i_found_to_clean_up_your_photo/",
+     "price": "$9.99/week",
+     "quote": "SwipeWipe is $9.99/week!?"
+    }
+   ],
+   "list_articles": [
+    {
+     "url": "https://alternativeto.net/software/swipewipe/",
+     "products": [
+      "Sponge - Gallery Cleaner",
+      "PhotoSwooper",
+      "Meerabel",
+      "CleanMyPhone",
+      "PhotoSlimmer"
+     ],
+     "quote": "Apps similar to Swipewipe include Sponge - Gallery Cleaner , which has a free version."
+    },
+    {
+     "url": "https://top-apps-list.com/articles/best-iphone-apps-clean-up-photo-library/",
+     "products": [
+      "Clever Cleaner",
+      "CleanMyPhone",
+      "Swiped",
+      "Swipewipe",
+      "Remo",
+      "Cleanup"
+     ],
+     "quote": "Remo and Cleanup are reasonable budget or storage-focused alternatives."
+    },
+    {
+     "url": "https://www.favvyapp.com/en/blog/swipewipe-alternatives",
+     "products": [
+      "Clever Cleaner",
+      "Favvy",
+      "Swipewipe"
+     ],
+     "quote": "Clever Cleaner is the best free option"
+    },
+    {
+     "url": "https://www.meerabel.com/en/blog/best-photo-deleting-apps/",
+     "products": [
+      "Slidebox",
+      "CleanMy®Phone",
+      "Meerabel",
+      "Swipewipe"
+     ],
+     "quote": "We compare Slidebox, CleanMy®Phone, and Meerabel"
+    }
+   ],
+   "blockers": [],
+   "cost_usd": "0.060404"
+  },
+  {
+   "id": "ea619dd6-83a4-457f-9ee7-6d51722a5460",
+   "title": "Cheaper weekly task planner for Things users who want undated tasks",
+   "expect": {
+    "crowded": "fail",
+    "doable": "pass"
+   },
+   "outcome": "screened_out",
+   "crowded_verdict": "fail",
+   "crowded_reason": "12 similar products found. Weekly planners are plentiful, including free ones like Tweek and WeekToDo and paid ones like Weeklane Pro, Morgen and TickTick ($35.99/year), and several already offer a this-week-without-a-day approach, so a cheap Things companion has to stand out on the narrow Things-user angle.",
+   "doable_verdict": "pass",
+   "doable_reason": "A simple weekly task planner app or add-on is plain software that one person with AI tools could ship in a few weeks and sell worldwide with no licence or local knowledge needed.",
+   "competitors": [
+    {
+     "name": "Tweek",
+     "url": "https://tweek.so/",
+     "price": "Free",
+     "quote": "Tweek is a FREE personal and shared to do list app"
+    },
+    {
+     "name": "WeekToDo",
+     "url": "https://weektodo.me/",
+     "price": "Free",
+     "quote": "WeekToDo is a free and Open Source minimalist weekly planner."
+    },
+    {
+     "name": "Weeklane",
+     "url": "https://weeklane.app/",
+     "price": null,
+     "quote": "Weeklane is a minimalist weekly planner for iPhone, iPad, Mac and Android."
+    },
+    {
+     "name": "tingdo",
+     "url": "https://www.reddit.com/r/ProductivityApps/comments/1u297y4/looking_for_an_app_without_time_scheduling/",
+     "price": null,
+     "quote": "I use tingdo. it's not date based, so tasks just sit as next actions till you do them and nothing goes overdue."
+    },
+    {
+     "name": "Morgen",
+     "url": "https://www.morgen.so/",
+     "price": null,
+     "quote": "Morgen prioritizes impactful work and helps you plan your week."
+    },
+    {
+     "name": "Week Plan",
+     "url": "https://weekplan.net/",
+     "price": null,
+     "quote": "Week Plan helps you plan tasks and track hours."
+    }
+   ],
+   "list_articles": [
+    {
+     "url": "https://get-alfred.ai/blog/best-things-3-alternatives",
+     "products": [
+      "Todoist",
+      "OmniFocus",
+      "TickTick"
+     ],
+     "quote": "Todoist (free-$8/month): cross-platform alternative that works on Windows, Android, and web."
+    },
+    {
+     "url": "https://lifestack.ai/blog/things-alternatives",
+     "products": [
+      "TickTick",
+      "Microsoft To Do",
+      "Lifestack"
+     ],
+     "quote": "TickTick offers the best value at $35.99/year"
+    },
+    {
+     "url": "https://selfmanager.ai/articles/things-3-for-windows",
+     "products": [
+      "Todoist",
+      "TickTick",
+      "SelfManager.ai",
+      "Microsoft To Do"
+     ],
+     "quote": "Todoist : Best overall replacement for Things-style task management on Windows."
+    },
+    {
+     "url": "https://www.lilachbullock.com/best-weekly-planner-apps/",
+     "products": [],
+     "quote": "The best weekly planner apps for planning work and life a week at a time"
+    }
+   ],
+   "blockers": [],
+   "cost_usd": "0.053270"
+  },
+  {
+   "id": "d9ce21b5-06fd-474f-ad63-5665372a6f33",
+   "title": "Cheap screen recorder for teams priced out of Loom",
+   "expect": {
+    "crowded": "fail",
+    "doable": "pass"
+   },
+   "outcome": "screened_out",
+   "crowded_verdict": "fail",
+   "crowded_reason": "13 similar products found. The Loom-alternative space is already packed with cheap per-seat recorders such as vyds at $5, Cap Pro at $8.16, ScreenPal at $8, Screencastify at $7 and Tella at $13, several of which already import Loom videos and target this exact pricing complaint.",
+   "doable_verdict": "pass",
+   "doable_reason": "A browser-based screen recorder with share links, per-seat billing and a Loom import is a technically achievable software product for one builder using AI tools, with no licence or local-knowledge barrier.",
+   "competitors": [
+    {
+     "name": "vyds",
+     "url": "https://vyds.io/blog/screen-recorder-for-teams",
+     "price": "$5/seat/month annual",
+     "quote": "The cheapest fully-featured option is vyds Plus at $5/seat/month annual"
+    },
+    {
+     "name": "ScreenPal",
+     "url": "https://vyds.io/blog/screen-recorder-for-teams",
+     "price": "$8/user/month annual",
+     "quote": "ScreenPal Team Business is $8/user/month annual."
+    },
+    {
+     "name": "Tella",
+     "url": "https://www.tella.com/blog/loom-alternatives",
+     "price": "$13 per user per month billed annually",
+     "quote": "Tella Pro costs $13 per user per month billed annually"
+    },
+    {
+     "name": "Cap",
+     "url": "https://www.tella.com/blog/loom-alternatives",
+     "price": "$8.16 a month billed annually",
+     "quote": "Cap Pro is $8.16 a month billed annually."
+    },
+    {
+     "name": "Cap Pro",
+     "url": "https://saascrmreview.com/loom-alternatives/",
+     "price": null,
+     "quote": "Cap Pro costs less per seat than Loom Business, stores files in your own S3 bucket or Google Drive, and imports Loom videos."
+    },
+    {
+     "name": "Screencastify",
+     "url": "https://swarmify.com/blog/loom-alternatives/",
+     "price": "$7 per user per month",
+     "quote": "Screencastify is cheaper at $7 per user per month"
+    },
+    {
+     "name": "Vidyard",
+     "url": "https://hackceleration.com/labs/switch/loom",
+     "price": "$59 per seat per month billed yearly",
+     "quote": "Starter is $59 per seat per month billed yearly, $89 monthly"
+    }
+   ],
+   "list_articles": [
+    {
+     "url": "https://www.clueso.io/compare/loom-alternatives",
+     "products": [
+      "Guidde",
+      "Zight",
+      "Scribe",
+      "Vidyard"
+     ],
+     "quote": "Nine Loom alternatives compared on price and what they do after you hit stop"
+    },
+    {
+     "url": "https://www.tella.com/blog/loom-alternatives",
+     "products": [
+      "Tella",
+      "Cap",
+      "Clipchamp",
+      "OBS Studio"
+     ],
+     "quote": "Compare the 20 best Loom alternatives in 2026 for screen recording, editing, sharing, and AI."
+    },
+    {
+     "url": "https://saascrmreview.com/loom-alternatives/",
+     "products": [
+      "Cap",
+      "Tella",
+      "Vidyard",
+      "Zight"
+     ],
+     "quote": "Loom alternatives compared: Cap, Tella, Vidyard and Zight priced for 10 seats against Loom's $1,800 a year"
+    },
+    {
+     "url": "https://supademo.com/blog/loom-alternatives",
+     "products": [
+      "Loom"
+     ],
+     "quote": "Loom Alternatives in 2026: 7 Tools, Tested & Ranked"
+    }
+   ],
+   "blockers": [],
+   "cost_usd": "0.046986"
+  },
+  {
+   "id": "efa9d8c8-81a4-4f7f-a368-5962795aaa3a",
+   "title": "Pay-per-lookup email finder for occasional users",
+   "expect": {
+    "crowded": "fail",
+    "doable": "pass"
+   },
+   "outcome": "screened_out",
+   "crowded_verdict": "fail",
+   "crowded_reason": "14 similar products found. The email finder market is very crowded, with Hunter at $49 a month, SellHack from $3 a month, Emailchaser at $0.0017 per check, Anymail Finder and Findymail charging only for found emails, BookYourData selling pay-as-you-go packs from $99, and many free tiers covering occasional users.",
+   "doable_verdict": "pass",
+   "doable_reason": "A solo builder could ship a credit-based email lookup wrapper over verification and data providers in a few weeks and sell it worldwide, with no licence or local-knowledge requirement.",
+   "competitors": [
+    {
+     "name": "Anymail Finder",
+     "url": "https://anymailfinder.com/",
+     "price": null,
+     "quote": "You only pay for safe-to-send emails."
+    },
+    {
+     "name": "Findymail",
+     "url": "https://www.findymail.com/",
+     "price": null,
+     "quote": "You only pay for the emails we actually find."
+    },
+    {
+     "name": "SellHack",
+     "url": "https://fitsmallbusiness.com/best-email-finders/",
+     "price": "$3 to $60 monthly (annual plan)",
+     "quote": "plans ranging from $3 to $60 monthly (on an annual plan)"
+    },
+    {
+     "name": "Emailchaser",
+     "url": "https://www.emailchaser.com/learn/best-email-finder-tools",
+     "price": "$0.0017 per verification check",
+     "quote": "You pay $0.0017 per verification check instead of a monthly search cap"
+    },
+    {
+     "name": "Hunter",
+     "url": "https://mailsfinder.com/blog/best-email-finder-tools",
+     "price": "$49 a month for 2,000 searches",
+     "quote": "$49 a month for 2,000 searches, or $34 on annual billing"
+    },
+    {
+     "name": "BookYourData",
+     "url": "https://marketintelligencetools.com/rankings/email-finder-tools/",
+     "price": "Pay-as-you-go packs from $99",
+     "quote": "Pay-as-you-go packs from $99, 10 free credits to start, and credits that never expire."
+    }
+   ],
+   "list_articles": [
+    {
+     "url": "https://www.therankmasters.com/insights/contact-data/best-tools-to-find-company-email-addresses",
+     "products": [
+      "Skrapp",
+      "Snov.io",
+      "GetEmail.io",
+      "Findymail",
+      "UpLead"
+     ],
+     "quote": "Skrapp's Professional plan includes 2,000 credits a month"
+    },
+    {
+     "url": "https://mailsfinder.com/blog/best-email-finder-tools",
+     "products": [
+      "Hunter",
+      "Emailchaser",
+      "Prospeo",
+      "Skrapp.io",
+      "Mailsfinder"
+     ],
+     "quote": "18 email finder tools tested on cost per found address"
+    },
+    {
+     "url": "https://fitsmallbusiness.com/best-email-finders/",
+     "products": [
+      "SellHack",
+      "RocketReach",
+      "UpLead"
+     ],
+     "quote": "To be considered, email finders have to be affordable for small businesses"
+    }
+   ],
+   "blockers": [],
+   "cost_usd": "0.053382"
+  },
+  {
+   "id": "9a350c82-5203-4993-8f19-e46fdf809b71",
+   "title": "Low-cost SEO audit for solo founders",
+   "expect": {
+    "crowded": "fail",
+    "doable": "pass"
+   },
+   "outcome": "screened_out",
+   "crowded_verdict": "fail",
+   "crowded_reason": "20 similar products found. The cheap SEO audit space is very crowded, with SeoLoupe, SEOmator (free), SEOptimer, Ubersuggest ($12/mo or a lifetime plan), SE Ranking (about $52-55/mo) and Seobility (free tier) all targeting solo founders who find Semrush ($139.95/mo) too expensive.",
+   "doable_verdict": "pass",
+   "doable_reason": "A focused site crawler plus keyword report is ordinary web software that one person with AI tools could ship in a few weeks and sell worldwide, with no licence or country-specific knowledge needed.",
+   "competitors": [
+    {
+     "name": "SeoLoupe",
+     "url": "https://www.seoloupe.com/",
+     "price": null,
+     "quote": "Enter your website and get a simple SEO audit with clear fixes in minutes."
+    },
+    {
+     "name": "SEOmator",
+     "url": "https://seomator.com/free-seo-audit-tool",
+     "price": "Free",
+     "quote": "Free, no signup, and the report exports to PDF."
+    },
+    {
+     "name": "SEOptimer",
+     "url": "https://www.seoptimer.com/",
+     "price": null,
+     "quote": "a comprehensive suite of tools covering every SEO / GEO function, at a fraction of the cost of competing tools"
+    },
+    {
+     "name": "Ubersuggest",
+     "url": "https://webseotrends.com/blog/affordable-seo-tools/",
+     "price": "$12 per month",
+     "quote": "Ubersuggest is one of the cheapest SEO tools on this list at just $12 per month"
+    },
+    {
+     "name": "SE Ranking",
+     "url": "https://webseotrends.com/blog/affordable-seo-tools/",
+     "price": "$55/mo",
+     "quote": "Price: From $55/mo with flexible pricing"
+    },
+    {
+     "name": "Mangools",
+     "url": "https://searcheye.io/blog/best-seo-tools-for-small-business",
+     "price": null,
+     "quote": "Mangools is the best keyword research tool for small-business buyers who want one affordable subscription instead of three."
+    },
+    {
+     "name": "Seobility",
+     "url": "https://resources.rework.com/tools/seo-tools/best-seo-audit-tools-2026",
+     "price": "Free",
+     "quote": "Seobility offers a free plan with no time limit, which makes it a handy first audit for a small site."
+    },
+    {
+     "name": "Semrush",
+     "url": "https://searchenginewatch.com/semrush-alternatives-for-small-teams/",
+     "price": "$139.95 a month",
+     "quote": "The Semrush SEO plan costs $139.95 a month."
+    },
+    {
+     "name": "Keywords Everywhere",
+     "url": "https://www.get-ryze.ai/blog/ai-seo-tools-for-solo-founders-cheap-and-free-picks",
+     "price": "$7/month",
+     "quote": "budget tools like Keywords Everywhere ($7/month)"
+    }
+   ],
+   "list_articles": [
+    {
+     "url": "https://gaugius.com/best/cheap-seo-software/",
+     "products": [
+      "Ubersuggest",
+      "Keysearch",
+      "SE Ranking",
+      "Nightwatch"
+     ],
+     "quote": "Ubersuggest is the best budget-friendly workspace for small teams who need keyword research, competitor checks, and basic technical auditing in one place."
+    },
+    {
+     "url": "https://freeinsteadof.com/blog/free-semrush-alternative",
+     "products": [
+      "Search Console",
+      "Keyword Planner",
+      "Ahrefs Free",
+      "Screaming Frog",
+      "OpenSEO",
+      "Ubersuggest"
+     ],
+     "quote": "Free Semrush alternative options compared by job"
+    },
+    {
+     "url": "https://searchenginewatch.com/semrush-alternatives-for-small-teams/",
+     "products": [
+      "SE Ranking",
+      "Mangools",
+      "SpyFu"
+     ],
+     "quote": "Most freelancers need keyword research, rank tracking, a site audit and client reports."
+    },
+    {
+     "url": "https://respona.com/blog/low-cost-seo/",
+     "products": [
+      "SEOptimer",
+      "Mangools",
+      "Keysearch",
+      "WriterZen",
+      "Google Keyword Planner",
+      "AlsoAsked"
+     ],
+     "quote": "SEOptimer is an affordable SEO audit tool that makes it easy to check the health of your website without hiring a consultant."
+    }
+   ],
+   "blockers": [],
+   "cost_usd": "0.062006"
+  },
+  {
+   "id": "31485045-0f38-4599-b568-ef602f45e9f4",
+   "title": "Localized narrow document scanner app for a non-US App Store market",
+   "expect": {
+    "crowded": "pass",
+    "doable": "pass"
+   },
+   "outcome": "screened_out",
+   "crowded_verdict": "fail",
+   "crowded_reason": "Apple already does this for free. Mobile scan-to-PDF is a very crowded market, with Adobe Scan (free), CamScanner, Genius Scan, iScanner and 100+ alternatives, and Apple Notes and Google Drive already scan to PDF for free.",
+   "doable_verdict": "pass",
+   "doable_reason": "A scan-to-PDF app with auto-crop and OCR is a technically routine mobile app that one person with AI tools can ship in weeks and sell worldwide through the app stores.",
+   "competitors": [
+    {
+     "name": "Adobe Scan",
+     "url": "https://www.adobe.com/acrobat/mobile/scanner-app.html",
+     "price": "Free",
+     "quote": "Adobe Scan is completely free to download."
+    },
+    {
+     "name": "CamScanner",
+     "url": "https://apps.apple.com/us/app/camscanner-pdf-scanner-app/id388627783",
+     "price": null,
+     "quote": "Download this scanner app for free to instantly scan, save, and share any document in PDF, JPG, Word, or TXT formats."
+    },
+    {
+     "name": "Genius Scan",
+     "url": "https://play.google.com/store/apps/details?id=com.thegrizzlylabs.geniusscan.free&hl=en",
+     "price": null,
+     "quote": "Genius Scan is a document scanner app in your pocket."
+    },
+    {
+     "name": "iScanner",
+     "url": "https://iscanner.com/",
+     "price": "Free",
+     "quote": "Scan documents on Android or iPhone for FREE with our document scanning app."
+    },
+    {
+     "name": "Scanner App - Scan PDF & Docs",
+     "url": "https://apps.apple.com/us/app/scanner-app-scan-pdf-docs/id1568660349",
+     "price": null,
+     "quote": "Discover an all-in-one Scanner App and PDF converter!"
+    },
+    {
+     "name": "PDF Scanner - Document Scanner",
+     "url": "https://play.google.com/store/apps/details?id=com.camscanner.documentscanner.pdfscanner.textscanner.photos.scanner",
+     "price": null,
+     "quote": "Turn your phone into a powerful PDF scanner and document scanner app."
+    }
+   ],
+   "list_articles": [
+    {
+     "url": "https://alternativeto.net/software/camscanner/",
+     "products": [
+      "FairScan",
+      "OSS Document Scanner",
+      "MakeACopy",
+      "Google Lens",
+      "Tesseract"
+     ],
+     "quote": "The best CamScanner alternatives are FairScan, OSS Document Scanner and MakeACopy."
+    },
+    {
+     "url": "https://worldmetrics.org/alternatives/cam-scanner/",
+     "products": [
+      "Clear Scan",
+      "Genius Scan",
+      "Adobe",
+      "vFlat Scan"
+     ],
+     "quote": "Top 10 CamScanner alternatives ranked for mobile document scanning"
+    }
+   ],
+   "blockers": [],
+   "cost_usd": "0.059072"
+  },
+  {
+   "id": "dc116008-9810-4c1b-983f-8d610d9c12bc",
+   "title": "Pay-as-you-go AI image editor for occasional users",
+   "expect": {
+    "crowded": "fail",
+    "doable": "pass"
+   },
+   "outcome": "screened_out",
+   "crowded_verdict": "fail",
+   "crowded_reason": "18 similar products found. Several tools already sell no-subscription AI image-edit credits (JAI Portal, graficai with $5/$10/$20 packs, AI Photo Editor with never-expiring packs), alongside subscription rivals like Clipdrop Pro at $9/mo and Photoroom Pro at $10.99/month, so the pay-as-you-go angle is proven but already occupied.",
+   "doable_verdict": "pass",
+   "doable_reason": "A credit-based web wrapper around existing AI image-editing models with simple payments is something one person using AI tools can ship in a few weeks and sell worldwide.",
+   "competitors": [
+    {
+     "name": "JAI Portal",
+     "url": "https://www.jaiportal.com/free/ai-image-editor-free",
+     "price": null,
+     "quote": "With no monthly fees and a simple pay-as-you-go model, you control your editing costs and workflow."
+    },
+    {
+     "name": "graficai",
+     "url": "https://graficai.co/solutions/canvas-editor/free-ai-image-editor",
+     "price": "$5, $10, $20",
+     "quote": "Purchase AI credits when you need them — $5, $10, $20 — and use them until they run out."
+    },
+    {
+     "name": "AI Photo Editor",
+     "url": "https://aiphoto-editor.com/pricing",
+     "price": null,
+     "quote": "one-time credit packs that never expire"
+    },
+    {
+     "name": "Clipdrop",
+     "url": "https://aisotools.com/pricing/clipdrop",
+     "price": "$9/mo",
+     "quote": "Free tier. Pro $9/mo with API access and unlimited usage"
+    },
+    {
+     "name": "Photoroom",
+     "url": "https://graficai.co/solutions/canvas-editor/free-ai-image-editor",
+     "price": "$10.99/month",
+     "quote": "Photoroom Pro: $10.99/month."
+    }
+   ],
+   "list_articles": [
+    {
+     "url": "https://techshark.io/tools/alternatives/clipdrop/",
+     "products": [
+      "Photoroom",
+      "Magic Studio",
+      "Pixelcut",
+      "Canva (Magic Studio)",
+      "Adobe Photoshop (Generative Fill)",
+      "Topaz Photo AI"
+     ],
+     "quote": "The best Clipdrop alternatives include Photoroom, Magic Studio, Pixelcut, Canva (Magic Studio), Adobe Photoshop (Generative Fill), and Topaz Photo AI."
+    },
+    {
+     "url": "https://www.tooljunction.io/alternatives/clipdrop",
+     "products": [
+      "Draw Things",
+      "Palette.fm",
+      "Pixelcut",
+      "Pixlr",
+      "TextBuddy"
+     ],
+     "quote": "Also worth comparing: Palette.fm, Pixelcut, Pixlr, and TextBuddy."
+    },
+    {
+     "url": "https://theairankings.com/best-ai-photo-editor/",
+     "products": [
+      "Photoshop",
+      "Lightroom",
+      "Luminar Neo",
+      "Photoroom",
+      "Canva"
+     ],
+     "quote": "Photoroom wins product and e-commerce shots, Canva Magic Studio wins social content"
+    }
+   ],
+   "blockers": [],
+   "cost_usd": "0.058160"
+  },
+  {
+   "id": "705c3c58-2a92-4ad8-a8fe-cc67c1e9c8cc",
+   "title": "Chargeback evidence packager for small online sellers",
+   "expect": {
+    "crowded": "fail",
+    "doable": "pass"
+   },
+   "outcome": "passed",
+   "crowded_verdict": "pass",
+   "crowded_reason": "11 similar products found. The market is quite busy, with cheap evidence-pack services like DisputePack (from $19) and Chargeback Packet Builder ($7 to $19), success-fee tools like Chargeflow (25% of recovered amounts), and free options like Reclaim, but the paying demand is proven and the small-seller fixed-fee niche is still thinly served.",
+   "doable_verdict": "pass",
+   "doable_reason": "Assembling order, shipping and message records into a dispute rebuttal pack is a document and AI-writing service that one person can ship in a few weeks, with no licence needed and a market not tied to one country's rules.",
+   "competitors": [
+    {
+     "name": "DisputePack",
+     "url": "https://dispute-pack.vercel.app/",
+     "price": "From $19",
+     "quote": "Human-reviewed evidence packs for Shopify, Stripe, and PayPal merchants."
+    },
+    {
+     "name": "Chargeback Case",
+     "url": "https://chargebackcase.com/",
+     "price": null,
+     "quote": "A private, offline chargeback response builder for small online sellers."
+    },
+    {
+     "name": "Chargeback Packet Builder",
+     "url": "https://chargebackpacket.com/",
+     "price": "$7 letter kit, $9 review, $19 packet kit",
+     "quote": "A $7 instant chargeback response letter kit, $9 draft review, and evidence-packet workflow for ecommerce sellers preparing dispute responses."
+    },
+    {
+     "name": "Chargeflow",
+     "url": "https://aissist.io/insights/best-chargeback-management-software",
+     "price": "25% of recovered chargebacks",
+     "quote": "25% of recovered chargebacks, dispute fee excluded"
+    },
+    {
+     "name": "Rebutdesk",
+     "url": "https://dynamicbusiness.com/ai-tools/rebutdesk-helpdesk-for-chargebacks.html",
+     "price": null,
+     "quote": "Rebutdesk unifies customer support, Stripe and PayPal chargeback management, and evidence collection for online businesses."
+    },
+    {
+     "name": "Reclaim",
+     "url": "https://redo.com/articles/chargebacks/stripe-dispute-response",
+     "price": "free, no success fee",
+     "quote": "Reclaim does this for Stripe, PayPal and Shopify Payments: evidence assembled from your order, payment, shipping and behaviour data and filed before the deadline, free, with no success fee"
+    }
+   ],
+   "list_articles": [
+    {
+     "url": "https://aissist.io/insights/best-chargeback-management-software",
+     "products": [
+      "Chargebacks911 / Fi911",
+      "Disputifier",
+      "Quavo",
+      "Chargeflow"
+     ],
+     "quote": "Best for small Shopify stores watching every dollar: Disputifier"
+    },
+    {
+     "url": "https://shopiator.com/blog/best-chargeback-prevention-software",
+     "products": [
+      "Disputifier",
+      "Disputely",
+      "Chargeblast",
+      "Chargeflow"
+     ],
+     "quote": "self-serve, lower-commitment tools like Disputifier, Disputely, or Chargeblast"
+    },
+    {
+     "url": "https://aitoolpost.com/store-ops/best-ai-tools-for-ecommerce-chargeback-and-dispute-management/",
+     "products": [
+      "Chargeflow"
+     ],
+     "quote": "Best overall for Shopify and Stripe sellers: Chargeflow"
+    }
+   ],
+   "blockers": [],
+   "cost_usd": "0.053026"
+  },
+  {
+   "id": "93ad63c4-5843-473d-a5b3-439c04f4cc9f",
+   "title": "One-time-purchase operations tool for small shops tired of subscriptions",
+   "expect": {
+    "crowded": "pass",
+    "doable": "pass"
+   },
+   "outcome": "passed",
+   "crowded_verdict": "pass",
+   "crowded_reason": "11 similar products found. The market has many subscription field-service and scheduling tools such as Orderry, Jobber, Housecall Pro ($69-$199/month), JobNimbus ($99-$249/month) and SolvPro ($179/month), but few one-time-licence options for small shops, which shows people pay without leaving the one-time niche fully taken.",
+   "doable_verdict": "pass",
+   "doable_reason": "A scheduling, work-order and reminder app sold as a one-time licence is ordinary software one person can ship in a few weeks and sell worldwide with no licence or local-rules blocker.",
+   "competitors": [
+    {
+     "name": "Orderry",
+     "url": "https://orderry.com/",
+     "price": null,
+     "quote": "Orderry brings jobs, scheduling, customer communication, inventory, and payments into one system."
+    },
+    {
+     "name": "JobNimbus",
+     "url": "https://cynthiaconcierge.com/blog/service-business-scheduling-tools/",
+     "price": "$99-$249/month",
+     "quote": "They offer a transparent pricing model: $99-$249/month flat rate (no per-user fees)"
+    },
+    {
+     "name": "Housecall Pro",
+     "url": "https://cynthiaconcierge.com/blog/service-business-scheduling-tools/",
+     "price": "$69-$199/month",
+     "quote": "Pricing starts at around $69/month for the basic plan and goes up to $199/month for their advanced plan."
+    },
+    {
+     "name": "SolvPro",
+     "url": "https://solvpro.com/feeds/blog/scheduling-software-small-business",
+     "price": "$179/month",
+     "quote": "SolvPro's plans start at $179/month with no surprise add-on fees."
+    },
+    {
+     "name": "Jobber",
+     "url": "https://swivl.tech/blog/work-order-software",
+     "price": null,
+     "quote": "Jobber: a popular field-service platform with solid work order and scheduling tools."
+    },
+    {
+     "name": "TidyCal",
+     "url": "https://worktude.com/blog/best-free-scheduling-apps-for-small-business",
+     "price": null,
+     "quote": "TidyCal's one-time deal is hard to beat"
+    }
+   ],
+   "list_articles": [
+    {
+     "url": "https://fieldserviceshq.com/best-scheduling-software-for-small-service-businesses/",
+     "products": [
+      "Jobber",
+      "Housecall Pro",
+      "Service Fusion",
+      "FieldEdge",
+      "Tradify"
+     ],
+     "quote": "Jobber and Housecall Pro are the most common starting points for small service businesses."
+    },
+    {
+     "url": "https://solvpro.com/feeds/blog/scheduling-software-small-business",
+     "products": [
+      "SolvPro",
+      "Jobber",
+      "Housecall Pro",
+      "Connecteam",
+      "ClockShark"
+     ],
+     "quote": "Five standout options: SolvPro, Jobber, Housecall Pro, Connecteam, and ClockShark"
+    }
+   ],
+   "blockers": [],
+   "cost_usd": "0.055078"
+  },
+  {
+   "id": "781f84f0-3e99-4497-9560-a0fb0e344992",
+   "title": "Switch guides for users fleeing subscription price hikes",
+   "expect": {
+    "crowded": "pass",
+    "doable": "pass"
+   },
+   "outcome": "screened_out",
+   "crowded_verdict": "fail",
+   "crowded_reason": "21 similar products found. Harvest and Loom alternatives are heavily covered by many comparison articles and vendor blogs (Productive, Tella, Hack'celeration, operating.app, Toggl), and the tools themselves cost roughly $3.99 to $13 per seat a month, so the content niche is saturated although it shows real demand.",
+   "doable_verdict": "pass",
+   "doable_reason": "A solo builder can ship a content and affiliate comparison site with migration checklists in a few weeks, with no licence, hardware or country-specific rules involved.",
+   "competitors": [
+    {
+     "name": "Hack'celeration",
+     "url": "https://hackceleration.com/labs/switch/loom",
+     "price": null,
+     "quote": "how to move your Loom library without broken links"
+    },
+    {
+     "name": "Productive",
+     "url": "https://productive.io/blog/harvest-alternatives/",
+     "price": null,
+     "quote": "You get prices, free plans, where each tool beats or trails Harvest, a comparison table and a data-move plan."
+    }
+   ],
+   "list_articles": [
+    {
+     "url": "https://productive.io/blog/harvest-alternatives/",
+     "products": [
+      "Productive",
+      "Clockify",
+      "Toggl Track",
+      "TimeCamp",
+      "Hubstaff"
+     ],
+     "quote": "Click any Harvest alternative to jump to its review."
+    },
+    {
+     "url": "https://www.tella.com/blog/loom-alternatives",
+     "products": [
+      "Tella",
+      "Supercut",
+      "Clipchamp",
+      "OBS Studio"
+     ],
+     "quote": "Compare the 20 best Loom alternatives in 2026 for screen recording, editing, sharing, and AI."
+    },
+    {
+     "url": "https://hackceleration.com/labs/switch/loom",
+     "products": [
+      "Tella",
+      "Cap",
+      "Zight",
+      "Vidyard",
+      "ScreenPal",
+      "Descript"
+     ],
+     "quote": "Loom alternatives compared: Tella, Cap, Zight, Vidyard, ScreenPal and Descript, their 2026 prices, and how to move your Loom library without broken links."
+    },
+    {
+     "url": "https://www.reflow.ai/blog/harvest-alternatives",
+     "products": [
+      "Toggl Track",
+      "Clockify",
+      "Everhour",
+      "Timesheet",
+      "Timely",
+      "TimeCamp",
+      "Hubstaff",
+      "Apploye",
+      "DeskTime"
+     ],
+     "quote": "For billable client work, Toggl Track and Clockify are the nearest equivalents, with billing rates and published per-seat prices."
+    },
+    {
+     "url": "https://blog.mean.ceo/alternatives-to-loom/",
+     "products": [
+      "Cap",
+      "OBS Studio",
+      "ScreenSnap Pro",
+      "ScreenPal",
+      "Vidyard"
+     ],
+     "quote": "Alternatives to Loom for 2026: Loom invoices jumped from hundreds to thousands overnight."
+    }
+   ],
+   "blockers": [],
+   "cost_usd": "0.055180"
+  },
+  {
+   "id": "07dcef1a-2ae9-4044-b3ce-f2493b71a0aa",
+   "title": "Fixed-fee SB 54 packaging compliance check for small brands selling in California",
+   "expect": {
+    "crowded": null,
+    "doable": "fail"
+   },
+   "outcome": "screened_out",
+   "crowded_verdict": "pass",
+   "crowded_reason": "6 similar products found. The market is fairly full: rePurpose Global and Propacks offer free SB 54 liability checks, while Packgine, Brightest, EcoEnclose, Boldtsmith and H2 Compliance's CGlobal sell software or consulting, mostly without published prices.",
+   "doable_verdict": "fail",
+   "doable_reason": "The product is a paid review of one US state's packaging law for brands selling into California, and the builder does not know US or California rules well enough to sell that advice.",
+   "competitors": [
+    {
+     "name": "Propacks",
+     "url": "https://propacks.net/us/resources",
+     "price": null,
+     "quote": "Five-question check to see whether California SB 54 applies to your brand."
+    },
+    {
+     "name": "rePurpose Global",
+     "url": "https://repurpose.global/blog/repurpose-launches-comprehensive-packaging-compliance-platform-in-advance-of-californias-epr-november-2025-deadline-as-cpg-brands-face-unprecedented-regulatory-wave",
+     "price": null,
+     "quote": "consumer companies can evaluate their compliance requirements and potential fee exposure"
+    },
+    {
+     "name": "Boldtsmith Packaging",
+     "url": "https://www.boldtsmithpackagingconsultants.com/epr-compliance/",
+     "price": null,
+     "quote": "We are building a tool to keep your packaging data current and make each year's reporting faster."
+    },
+    {
+     "name": "EcoEnclose",
+     "url": "https://ecoenclose.com/resources/california-sb54-epr-legislation",
+     "price": null,
+     "quote": "guide brands through sustainable packaging options, packaging compliance and multi-state EPR laws"
+    },
+    {
+     "name": "Packgine",
+     "url": "https://packgine.ai/sb54",
+     "price": null,
+     "quote": "Automate California EPR compliance alongside all other US states and EU markets from a single platform."
+    },
+    {
+     "name": "Brightest",
+     "url": "https://www.brightest.io/i/california-sb-54-packaging-epr",
+     "price": null,
+     "quote": "Brightest offers AI-assisted reporting for 50+ different laws and standards, including CA SB 54, SB 253, SB 261 and more."
+    }
+   ],
+   "list_articles": [],
+   "blockers": [
+    {
+     "kind": "local_knowledge",
+     "detail": "California SB 54 (Plastic Pollution Prevention and Packaging Producer Responsibility Act), CalRecycle regulations and US producer responsibility organization pathways. This is US state-specific compliance advice, and the target buyers are small Shopify and Amazon brands selling into California, not buyers in the EU, Spain or Ukraine."
+    }
+   ],
+   "cost_usd": "0.046334"
+  },
+  {
+   "id": "13b8c325-ae20-4e29-b61e-4de56c739fe9",
+   "title": "Fixed-fee importer-of-record readiness check for foreign e-commerce sellers shipping into the US",
+   "expect": {
+    "crowded": "pass",
+    "doable": "pass"
+   },
+   "outcome": "screened_out",
+   "crowded_verdict": "pass",
+   "crowded_reason": "4 similar products found. Many importer-of-record and brokerage services such as Usiship, Simple Global, OpenBorder and Clearit serve foreign sellers shipping into the US, but none of the results shows a fixed-fee readiness review for the new CBP rule, and free guides from ReachShip and Global Law Experts already cover the basics.",
+   "doable_verdict": "fail",
+   "doable_reason": "The builder could assemble a report quickly, but selling paid advice on US customs rules to mostly non-EU sellers needs US customs expertise they lack.",
+   "competitors": [
+    {
+     "name": "Usiship",
+     "url": "https://usiship.com/importer-of-record-usa/",
+     "price": null,
+     "quote": "Foreign sellers who need a non-resident IOR to fulfill DDP obligations without establishing a U.S. entity."
+    },
+    {
+     "name": "Simple Global",
+     "url": "https://www.simpleglobal.com/order-fulfillment/importer-of-record-ior/",
+     "price": null,
+     "quote": "help ecommerce brands, logistics partners, and international sellers ship goods into the United States"
+    },
+    {
+     "name": "OpenBorder",
+     "url": "https://www.openborder.com/importer-of-record",
+     "price": null,
+     "quote": "OpenBorder acts as your Importer of Record, managing product compliance, tax requirements, and local entity representation"
+    },
+    {
+     "name": "Clearit",
+     "url": "https://fbmfulfillment.com/nonresident-importer-of-record/",
+     "price": null,
+     "quote": "Clearit can support HTS classification, entry filing, bond purchase, importer setup and verification, Non-Resident Importer support"
+    }
+   ],
+   "list_articles": [
+    {
+     "url": "https://exportnesthub.com/importer-of-record-services-usa/",
+     "products": [
+      "Simple Global"
+     ],
+     "quote": "Simple Global is particularly relevant to ecommerce brands and international sellers"
+    }
+   ],
+   "blockers": [
+    {
+     "kind": "local_knowledge",
+     "detail": "The product is a review of US CBP importer-of-record rules (interim final rule effective Jan 5, 2027, CTPAT validation, 19 CFR parts 110/111/141). The buyers are mainly sellers in China and the UK, not only the EU, Spain or Ukraine, and the builder does not know the US customs system from the inside."
+    },
+    {
+     "kind": "expertise",
+     "detail": "Judging which US customs entries would fail the rule and which broker or filing changes are needed takes licensed-broker-level knowledge of US customs entry practice, built over years."
+    }
+   ],
+   "cost_usd": "0.048498"
+  },
+  {
+   "id": "38a845cd-7a1c-491d-9532-cb1abd646b8d",
+   "title": "Fixed-fee revenue quality check for buyers of small WordPress maintenance businesses",
+   "expect": {
+    "crowded": "pass",
+    "doable": "pass"
+   },
+   "outcome": "screened_out",
+   "crowded_verdict": "pass",
+   "crowded_reason": "6 similar products found. Several firms already sell buy-side due diligence for small online businesses, including Centurica, WebAcquisition, BOB, CapForge and Flippa's vetted partners, mostly quoted by scope with no public price, but none focus on WordPress maintenance businesses.",
+   "doable_verdict": "fail",
+   "doable_reason": "This is a manual financial due diligence and valuation service where credibility and liability rest on deep M&A and accounting expertise, which a solo builder using AI tools would not have within weeks.",
+   "competitors": [
+    {
+     "name": "Centurica",
+     "url": "https://centurica.com/",
+     "price": null,
+     "quote": "Centurica provide solutions such as Due Diligence, Website Assessments and Live Verifications to buyers of Websites and Internet Businesses"
+    },
+    {
+     "name": "WebAcquisition",
+     "url": "https://webacquisition.com/",
+     "price": null,
+     "quote": "Mushfiq and team did an outstanding job on their due diligence"
+    },
+    {
+     "name": "BOB",
+     "url": "https://buyingonlinebusinesses.com/comprehensiveduediligence/",
+     "price": null,
+     "quote": "Full depth DD for serious acquirers buying established eCommerce brands, growing SaaS products, and media businesses in the $500k to $2M range."
+    },
+    {
+     "name": "CapForge",
+     "url": "https://capforge.com/ecom-due-diligence/",
+     "price": null,
+     "quote": "Due diligence is the process of checking every little thing before buying a business."
+    },
+    {
+     "name": "Flippa",
+     "url": "https://flippa.com/blog/buyer-due-diligence-checklist/",
+     "price": null,
+     "quote": "Here at Flippa, we offer a full scale Due Diligence service that provides complete verification and assessment of any asset that you’re looking to acquire."
+    }
+   ],
+   "list_articles": [
+    {
+     "url": "https://investing.io/best-due-diligence-firms/",
+     "products": [
+      "Flippa",
+      "Centurica",
+      "Durkin Group"
+     ],
+     "quote": "Centurica’s due diligence services minimize the risk and uncertainty involved in buying an online business"
+    },
+    {
+     "url": "https://smash.vc/due-diligence-services/",
+     "products": [
+      "Centurica"
+     ],
+     "quote": "Centurica is ranked as one of the top due diligence companies"
+    }
+   ],
+   "blockers": [
+    {
+     "kind": "expertise",
+     "detail": "Quality-of-earnings analysis, bank and payment record verification, and offer-range valuation for roughly $900K acquisitions takes years of M&A and accounting experience, and buyers would rely on the memo for a large purchase."
+    }
+   ],
+   "cost_usd": "0.055718"
+  },
+  {
+   "id": "ab633214-8aae-4dc0-986f-f7c20e1b147c",
+   "title": "Zeabur migration and credential-rotation service",
+   "expect": {
+    "crowded": "pass",
+    "doable": "pass"
+   },
+   "outcome": "passed",
+   "crowded_verdict": "pass",
+   "crowded_reason": "11 similar products found. Several players already target Zeabur leavers, including Velox Data's fixed-price migrations, Pethost's €9.99 a month hosting, Kuberns' migration guide and Zeabur's own free migration help and tooling, but few sell a paid done-for-you migration plus secret rotation.",
+   "doable_verdict": "pass",
+   "doable_reason": "A solo builder with AI tools can offer a fixed-fee hosting migration and secret-rotation service within weeks, since it needs no licence, hardware or country-specific legal knowledge.",
+   "competitors": [
+    {
+     "name": "Velox Data",
+     "url": "https://velox-data.com/en/blog/zeabur-alternatives/",
+     "price": null,
+     "quote": "we offer fixed-price Zeabur migrations"
+    },
+    {
+     "name": "Pethost",
+     "url": "https://pethost.dev/blog/zeabur-alternatives/",
+     "price": "€9.99 a month",
+     "quote": "€9.99 a month for 2 vCPU and 3 GB"
+    },
+    {
+     "name": "Kuberns",
+     "url": "https://kuberns.com/blogs/zeabur-is-shutting-down/",
+     "price": null,
+     "quote": "Move your Zeabur application to Kuberns before shutdown"
+    },
+    {
+     "name": "Zeabur Support",
+     "url": "https://zeabur.com/blogs/migrate-from-zeabur",
+     "price": null,
+     "quote": "open a ticket through Zeabur Support with your services and expiry date, and we'll help you migrate"
+    }
+   ],
+   "list_articles": [
+    {
+     "url": "https://northflank.com/blog/zeabur-alternatives",
+     "products": [
+      "Northflank",
+      "Railway",
+      "Render",
+      "Fly.io"
+     ],
+     "quote": "Zeabur alternatives: Northflank, Railway, Render, and Fly.io compared for production infrastructure"
+    },
+    {
+     "url": "https://www.spotsaas.com/list/zeabur-free-alternative",
+     "products": [
+      "Pantheon",
+      "Inngest",
+      "Spacelift"
+     ],
+     "quote": "11 free Zeabur Alternatives compared on Spotsaas"
+    }
+   ],
+   "blockers": [],
+   "cost_usd": "0.048956"
+  },
+  {
+   "id": "f868cee3-f368-4985-a6cb-1e95f18382dc",
+   "title": "Google Ads bot-click audit for small advertisers",
+   "expect": {
+    "crowded": "fail",
+    "doable": "pass"
+   },
+   "outcome": "passed",
+   "crowded_verdict": "pass",
+   "crowded_reason": "9 similar products found. The click fraud protection market is busy, with ClickCease, ClickGuard, TrafficGuard, Lunio and Fraud Blocker, plus cheap options like ClickFortify at $10/mo and ClickGuardian from $49 a month, but they all sell ongoing automated blocking, not a one-off manual audit.",
+   "doable_verdict": "pass",
+   "doable_reason": "A click-log analyser and one-off audit report for Google Ads advertisers worldwide is software and service work one person with AI tools can ship in a few weeks, with no licence or local-law blocker.",
+   "competitors": [
+    {
+     "name": "ClickCease",
+     "url": "https://www.clickcease.com/",
+     "price": null,
+     "quote": "ClickCease automatically detects and blocks invalid traffic across Google Ads, Microsoft Ads, and Meta Ads in real time protecting your campaigns and keeping your ad budget safe from fraud"
+    },
+    {
+     "name": "ClickFortify",
+     "url": "https://clickfortify.com/",
+     "price": "$10/mo",
+     "quote": "ClickFortify scores every paid click and excludes bots, click farms and repeat offenders in Google Ads."
+    },
+    {
+     "name": "TrafficGuard",
+     "url": "https://www.trafficguard.ai/google-search",
+     "price": null,
+     "quote": "TrafficGuard protects your Google Ads campaigns from click fraud by detecting and blocking invalid traffic in real time"
+    },
+    {
+     "name": "ClickGuard",
+     "url": "https://www.clickguard.com/",
+     "price": null,
+     "quote": "Click fraud protection software that monitors, detects & eliminates fake wasteful traffic from PPC Campaigns on Google, Meta & Bing Ads automatically"
+    },
+    {
+     "name": "ClickGuardian",
+     "url": "https://clickguardian.ai/blog/best-click-fraud-protection",
+     "price": "$49 a month",
+     "quote": "ClickGuardian offers flat-fee click fraud protection from $49 a month"
+    },
+    {
+     "name": "Fraud Blocker",
+     "url": "https://www.guideflow.com/blog/best-click-fraud-software",
+     "price": null,
+     "quote": "Fraud Blocker is a click fraud protection tool that analyzes traffic in real time and blocks suspicious sources automatically"
+    },
+    {
+     "name": "Lunio",
+     "url": "https://www.lunio.ai/blog/the-9-best-click-fraud-detection-tools-ranked",
+     "price": null,
+     "quote": "Lunio is the best click fraud detection tool for in-house performance marketers running high-spend lead gen campaigns"
+    }
+   ],
+   "list_articles": [
+    {
+     "url": "https://improvado.io/blog/best-ad-fraud-detection-software",
+     "products": [
+      "ClickCease",
+      "ClickGUARD",
+      "Fraud Blocker",
+      "Lunio (formerly PPCProtect)"
+     ],
+     "quote": "For an SMB running Google Ads, the list is ClickCease, ClickGUARD, Fraud Blocker, Lunio (formerly PPCProtect)."
+    },
+    {
+     "url": "https://thecmo.com/tools/best-click-fraud-software/",
+     "products": [
+      "ClickPatrol",
+      "Fraud Blocker",
+      "ClickGUARD"
+     ],
+     "quote": "ClickPatrol — Best for blocking multi-platform click fraud"
+    },
+    {
+     "url": "https://www.guideflow.com/blog/best-click-fraud-software",
+     "products": [
+      "ClickCease",
+      "ClickGuard",
+      "Lunio",
+      "Fraud Blocker"
+     ],
+     "quote": "Several tools on this list, including ClickCease, ClickGuard, and Lunio"
+    }
+   ],
+   "blockers": [],
+   "cost_usd": "0.066006"
+  },
+  {
+   "id": "cb67b458-5aec-40e5-90db-7180572be8a3",
+   "title": "Done-for-you admin backlog clearing with an AI agent for small businesses",
+   "expect": {
+    "crowded": "fail",
+    "doable": "pass"
+   },
+   "outcome": "screened_out",
+   "crowded_verdict": "fail",
+   "crowded_reason": "12 similar products found. The market is full of AI-plus-human bookkeeping services such as Zeni, Uplinq, Otto AI, Wurthy and Bench, with managed services running roughly $200–$700 a month, which is the same range as this idea's $300–800 fee.",
+   "doable_verdict": "pass",
+   "doable_reason": "Running an AI agent over a client's receipts and accounts with a human check is buildable in a few weeks by one person, and it does not rely on one country's specific rules or on a licence.",
+   "competitors": [
+    {
+     "name": "Zeni",
+     "url": "https://www.zeni.ai/",
+     "price": null,
+     "quote": "Zeni is an AI accounting and AI bookkeeping platform for growing businesses."
+    },
+    {
+     "name": "Uplinq",
+     "url": "https://www.uplinq.com/",
+     "price": null,
+     "quote": "Uplinq pairs AI-powered automation with real experts to keep your books accurate, your reporting current, and your taxes on track."
+    },
+    {
+     "name": "Otto AI",
+     "url": "https://joinotto.com/bookkeeping",
+     "price": null,
+     "quote": "AI-powered bookkeeping with real experts reviewing your books."
+    },
+    {
+     "name": "Wurthy",
+     "url": "https://www.wurthy.co/blog/ai-bookkeeping-for-small-business",
+     "price": null,
+     "quote": "Wurthy addresses this reality by combining AI automation with human expertise in a service model that scales with your needs."
+    },
+    {
+     "name": "Bookeeping.ai",
+     "url": "https://bookeeping.ai/en",
+     "price": null,
+     "quote": "Meet Paula, your AI Accountant that saves you time, money, and stress."
+    },
+    {
+     "name": "Bench",
+     "url": "https://aitoolsmind.com/best-ai-bookkeeping-software-for-small-business/",
+     "price": null,
+     "quote": "Bench is not software. It is a bookkeeper plus software"
+    }
+   ],
+   "list_articles": [
+    {
+     "url": "https://startupowl.com/setup/ai-bookkeeping-for-small-business",
+     "products": [
+      "Digits",
+      "Zoho Books",
+      "FreshBooks"
+     ],
+     "quote": "Digits at $65 a month is the best AI bookkeeping tool for most small businesses."
+    },
+    {
+     "url": "https://gteams.ai/blogs/best-ai-bookkeeping-services-startups-smbs/",
+     "products": [
+      "Botkeeper",
+      "QuickBooks"
+     ],
+     "quote": "Botkeeper is one product whose premise is very simple"
+    },
+    {
+     "url": "https://resources.rework.com/tools/ai-agents/best-ai-agents-for-bookkeeping-2026",
+     "products": [
+      "Docyt"
+     ],
+     "quote": "Best AI Agents for Bookkeeping in 2026: 12 Agents for Small Businesses and Bookkeeping Firms"
+    }
+   ],
+   "blockers": [],
+   "cost_usd": "0.055136"
+  },
+  {
+   "id": "5a18e2f3-422f-4544-97bd-bb84f2d1ccdc",
+   "title": "Canva alternative without forced AI for design users",
+   "expect": {
+    "crowded": "fail",
+    "doable": "pass"
+   },
+   "outcome": "screened_out",
+   "crowded_verdict": "fail",
+   "crowded_reason": "21 similar products found. The market for no-AI Canva alternatives is already served by free tools like Penpot, Photopea, Graphite and Fotocaja, dedicated AI-free options like Bitgrain and Stencil, and many existing comparison articles that cover the same niche.",
+   "doable_verdict": "pass",
+   "doable_reason": "A comparison landing page with affiliate links plus a minimal template editor is ordinary web software that one person with AI tools can ship in a few weeks, with no licence, hardware or country-specific knowledge needed.",
+   "competitors": [
+    {
+     "name": "Penpot",
+     "url": "https://www.reddit.com/r/canva/comments/1xclet6/what_is_the_best_canva_alternative_i_dont_wanna/",
+     "price": "free",
+     "quote": "Penpot or Photopea , both are free and don’t push AI tools"
+    },
+    {
+     "name": "VistaCreate",
+     "url": "https://www.reddit.com/r/canva/comments/1xclet6/what_is_the_best_canva_alternative_i_dont_wanna/",
+     "price": null,
+     "quote": "VistaCreate in my own option is pre Canva before AI."
+    },
+    {
+     "name": "Bitgrain",
+     "url": "https://bitgrain.app/canva-alternatives",
+     "price": null,
+     "quote": "Pick Bitgrain for the one cover or poster you care about most, when you want it to look printed and want no generative AI anywhere near it"
+    },
+    {
+     "name": "Stencil",
+     "url": "https://www.we360.ai/blog/canva-alternative/",
+     "price": null,
+     "quote": "Stencil is one of the few mainstream Canva alternatives that hasn't layered generative AI into its core product"
+    },
+    {
+     "name": "Graphite",
+     "url": "https://www.xda-developers.com/open-source-canva-alternative-graphite/",
+     "price": "free",
+     "quote": "Graphite also doesn’t have any generative AI features like Canva, but I rarely used those to begin with."
+    },
+    {
+     "name": "Fotocaja",
+     "url": "https://www.reddit.com/r/zines/comments/1sk9okj/freeaffordable_alternatives_to_canva/",
+     "price": "free",
+     "quote": "Fotocaja is a free Canva alternative without any limit on high-quality export, no watermark, even with PNG transparent and PDF high-quality export!"
+    },
+    {
+     "name": "PosterMyWall",
+     "url": "https://www.reddit.com/r/antiai/comments/1rck4md/canva_alternative/",
+     "price": null,
+     "quote": "PosterMyWall is one of the cleaner, simpler options out there if you just want to design without the AI clutter."
+    }
+   ],
+   "list_articles": [
+    {
+     "url": "https://bitgrain.app/canva-alternatives",
+     "products": [
+      "Affinity",
+      "Adobe Express",
+      "Kittl",
+      "Inkscape",
+      "Bitgrain"
+     ],
+     "quote": "An honest look at Affinity, Adobe Express, Kittl, Inkscape and Bitgrain"
+    },
+    {
+     "url": "https://bitgrain.app/graphic-design-tools-without-ai",
+     "products": [
+      "Procreate",
+      "Inkscape",
+      "GIMP",
+      "Scribus",
+      "Bitgrain"
+     ],
+     "quote": "Design tools without AI: Procreate, Inkscape, GIMP, Scribus, Bitgrain and more"
+    },
+    {
+     "url": "https://www.xda-developers.com/reclaim-creativity-ditch-ai-features-with-these-powerful-design-tools/",
+     "products": [
+      "Affinity Photo",
+      "Affinity Designer",
+      "PenPot",
+      "Procreate"
+     ],
+     "quote": "Discover a curated list of 6 powerful design tools that prioritize human creativity over AI features"
+    },
+    {
+     "url": "https://zapier.com/blog/canva-alternatives/",
+     "products": [
+      "Pixlr",
+      "Fotor",
+      "BeFunky"
+     ],
+     "quote": "Here are the 5 best apps like Canva."
+    },
+    {
+     "url": "https://orshot.com/blog/free-canva-alternatives",
+     "products": [
+      "GIMP",
+      "Adobe Express",
+      "Pixlr",
+      "VistaCreate",
+      "Orshot",
+      "Figma"
+     ],
+     "quote": "Here are the ten free Canva alternatives I'd actually recommend"
+    }
+   ],
+   "blockers": [],
+   "cost_usd": "0.052426"
+  },
+  {
+   "id": "52450aff-c7c0-45aa-8706-bcf6cedf0cf4",
+   "title": "Dynamic QR code tool with no scan cutoff",
+   "expect": {
+    "crowded": "fail",
+    "doable": "pass"
+   },
+   "outcome": "screened_out",
+   "crowded_verdict": "fail",
+   "crowded_reason": "14 similar products found. The market is full of tools already selling the \"never expires\" promise: Hovercode, QR Cake, TQRCG and QR-Verse give free dynamic codes that do not expire, while QRStuff starts at $10/mo and QRCode.io at $3.99/month, so the differentiator is thin but people clearly pay.",
+   "doable_verdict": "pass",
+   "doable_reason": "A dynamic QR redirect service with scan counting, a pricing page and Stripe billing is a standard web app a solo builder with AI tools can ship in a few weeks, and it sells worldwide with no local rules or licences.",
+   "competitors": [
+    {
+     "name": "Hovercode",
+     "url": "https://hovercode.com/",
+     "price": null,
+     "quote": "Free QR code generator for dynamic QR codes that never expire"
+    },
+    {
+     "name": "QRStuff",
+     "url": "https://www.qrstuff.com/",
+     "price": "from $10/mo",
+     "quote": "Dynamic QR codes (which allow editing the destination and tracking scans) require a subscription"
+    },
+    {
+     "name": "QR Cake",
+     "url": "https://qrcake.com/qr-code-generator-no-expiry",
+     "price": null,
+     "quote": "You can save up to 5 dynamic QR codes for free, the redirect stays live with no end date, and scans are unlimited."
+    },
+    {
+     "name": "The QR Code Generator (TQRCG)",
+     "url": "https://www.the-qrcode-generator.com/",
+     "price": null,
+     "quote": "Unlimited static and 2 dynamic QR Codes that are free forever and never expire."
+    },
+    {
+     "name": "QRCode.io",
+     "url": "https://qrcode.io/",
+     "price": "$3.99/month",
+     "quote": "Dynamic QR codes with scan analytics from $3.99/month."
+    },
+    {
+     "name": "QR-Verse",
+     "url": "https://qr-verse.com/en/blog/free-qr-code-no-scan-limits-2026",
+     "price": null,
+     "quote": "QR-Verse is the only major platform offering 1 free dynamic QR code with truly unlimited scans on the free plan"
+    }
+   ],
+   "list_articles": [
+    {
+     "url": "https://www.g2.com/products/qr-io/competitors/alternatives",
+     "products": [
+      "Bitly",
+      "Uniqode QR",
+      "QR TIGER",
+      "Flowcode"
+     ],
+     "quote": "Bitly (4.5/5 stars, 919 reviews), Uniqode QR (4.8/5 stars, 479 reviews), QR TIGER (4.8/5 stars, 159 reviews), and Flowcode (4.6/5 stars, 85 reviews)"
+    },
+    {
+     "url": "https://bulkwp.com/qr-io-alternatives-5-qr-code-generators-for-branded-designs-dynamic-links-and-campaign-tracking/",
+     "products": [
+      "Bitly",
+      "QR TIGER",
+      "Flowcode",
+      "Scanova",
+      "Hovercode"
+     ],
+     "quote": "The best QR.io alternatives are Bitly, QR TIGER, Flowcode, Scanova, and Hovercode"
+    },
+    {
+     "url": "https://www.the-qrcode-generator.com/blog/qr-io-alternatives",
+     "products": [
+      "TQRCG"
+     ],
+     "quote": "TQRCG is the strongest free alternative for most people, with 2 dynamic QR Codes that never expire, plus unlimited static codes."
+    },
+    {
+     "url": "https://qrforever.com/blog/best-free-qr-code-generators-2026",
+     "products": [
+      "QRForever",
+      "QR Code Monkey"
+     ],
+     "quote": "We compared 11 popular free generators against the same checklist"
+    }
+   ],
+   "blockers": [],
+   "cost_usd": "0.053294"
+  },
+  {
+   "id": "787f0b7d-4a66-42ab-81ff-41bbe3078122",
+   "title": "Fixed-fee hemp product compliance check before the December 2026 sales cutoff",
+   "expect": {
+    "crowded": null,
+    "doable": "fail"
+   },
+   "outcome": "unchecked",
+   "crowded_verdict": "unsure",
+   "crowded_reason": "The run's budget ran out before this was checked.",
+   "doable_verdict": "unsure",
+   "doable_reason": "The run's budget ran out before this was checked.",
+   "cost_usd": null
+  },
+  {
+   "id": "6e06cb6b-2ea4-4987-9739-59fae77e6764",
+   "title": "Fixed-fee auto-enrollment escalation check for small 401(k) and 403(b) sponsors",
+   "expect": {
+    "crowded": null,
+    "doable": "fail"
+   },
+   "outcome": "unchecked",
+   "crowded_verdict": "unsure",
+   "crowded_reason": "The run's budget ran out before this was checked.",
+   "doable_verdict": "unsure",
+   "doable_reason": "The run's budget ran out before this was checked.",
+   "cost_usd": null
+  },
+  {
+   "id": "50cb632a-dd61-4160-991b-a3bf4090851f",
+   "title": "Quote-first short-run 3D printed parts for product makers weighing injection-molding tooling",
+   "expect": {
+    "crowded": "pass",
+    "doable": "pass"
+   },
+   "outcome": "unchecked",
+   "crowded_verdict": "unsure",
+   "crowded_reason": "The run's budget ran out before this was checked.",
+   "doable_verdict": "unsure",
+   "doable_reason": "The run's budget ran out before this was checked.",
+   "cost_usd": null
+  },
+  {
+   "id": "2cc8a5c6-5c4c-49ae-9091-f5bc698fa3d4",
+   "title": "Paid-listing directory of OpenRouter alternatives",
+   "expect": {
+    "crowded": "fail",
+    "doable": "pass"
+   },
+   "outcome": "unchecked",
+   "crowded_verdict": "unsure",
+   "crowded_reason": "The run's budget ran out before this was checked.",
+   "doable_verdict": "unsure",
+   "doable_reason": "The run's budget ran out before this was checked.",
+   "cost_usd": null
+  },
+  {
+   "id": "d375db9d-7d5f-4147-84fe-957a85633146",
+   "title": "Fixed-fee tool and project retrieval for Crucible members",
+   "expect": {
+    "crowded": null,
+    "doable": "fail"
+   },
+   "outcome": "unchecked",
+   "crowded_verdict": "unsure",
+   "crowded_reason": "The run's budget ran out before this was checked.",
+   "doable_verdict": "unsure",
+   "doable_reason": "The run's budget ran out before this was checked.",
+   "cost_usd": null
+  },
+  {
+   "id": "2a9ba8ea-b5b7-44e9-91a8-1c7f5ceda515",
+   "title": "Data-deletion request runbook and fixed-fee executor for small SaaS",
+   "expect": {
+    "crowded": "pass",
+    "doable": "pass"
+   },
+   "outcome": "unchecked",
+   "crowded_verdict": "unsure",
+   "crowded_reason": "The run's budget ran out before this was checked.",
+   "doable_verdict": "unsure",
+   "doable_reason": "The run's budget ran out before this was checked.",
+   "cost_usd": null
+  }
+ ]
+}

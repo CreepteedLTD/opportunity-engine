@@ -13,6 +13,7 @@ class SourceDefinition:
     hunters: tuple[str, ...] = ()
     surface: str = "Selected evidence for an explicit research question"
     access_note: str = ""
+    profile: str = "general"
 
 
 CATALOG = {
@@ -188,18 +189,21 @@ for key in ("google-trends", "app-store"):
 
 CATALOG["product-hunt"] = replace(
     CATALOG["product-hunt"],
-    url="https://www.producthunt.com/feed",
-    method="rss",
+    url="https://www.producthunt.com/",
+    method="search",
     availability="implemented",
-    surface="Recently updated public product listings; no revenue/popularity verification",
+    surface="Reviews and launch comments via Brave Search; product pages are not fetched",
 )
 
 
-def implemented_discovery_keys():
+def implemented_discovery_keys(profile: str = "general"):
     return [
         key
         for key, source in CATALOG.items()
-        if source.purpose == "discovery" and source.availability == "implemented"
+        if source.purpose == "discovery"
+        and source.availability == "implemented"
+        and source.method != "manual"
+        and source.profile == profile
     ]
 
 
@@ -220,7 +224,13 @@ CATALOG["market-changes"] = replace(
     url="https://changelog.shopify.com/feed",
     method="rss",
     availability="implemented",
-    surface=("Shopify commerce changes only; broader market/regulatory search still planned"),
+    surface="Shopify commerce changes, plus pricing/platform/regulatory searches when enabled",
+)
+CATALOG["reddit"] = replace(
+    CATALOG["reddit"],
+    method="search",
+    availability="implemented",
+    surface="Small-business, SaaS and freelancer threads via Brave Search; no crawl",
 )
 
 
@@ -237,14 +247,120 @@ _ACCESS_NOTES = {
     "advertising": "Selected-advertiser access still needs validation; ad presence is not spend.",
     "freelance": "A bounded targeted-job search access method still needs validation.",
     "reddit": (
-        "Checked 2026-09-18: one targeted Bing RSS search returned unrelated non-Reddit "
-        "results. It was not ingested. A suitable targeted-search provider is still needed."
+        "Brave Search excerpts only; Reddit blocks direct thread fetches. "
+        "Needs SEARCH_PROVIDER=brave."
     ),
     "google-trends": "Trending RSS only; feed presence does not establish growth or demand.",
-    "app-store": "Country top-free chart samples only; selected-app research comes later.",
-    "product-hunt": "Recently updated feed listings; launch date and traction are not verified.",
+    "app-store": "Top-grossing charts in four categories; rank is not revenue.",
+    "product-hunt": "Search excerpts of reviews and comments; pages return 403 to direct fetches.",
     "founder-stories": "Featured excerpts only; revenue claims are unverified.",
-    "market-changes": "Shopify changelog only; wider market and regulatory coverage is pending.",
+    "market-changes": "Shopify changelog; wider change searches need SEARCH_PROVIDER=brave.",
 }
 for key, note in _ACCESS_NOTES.items():
     CATALOG[key] = replace(CATALOG[key], access_note=note)
+
+
+# A separate copy of the engine (PROFILE=msp) collects only these.
+MSP_ISSUE_REPOSITORIES = ("amidaware/tacticalrmm", "Ylianst/MeshCentral", "KelvinTegelaar/CIPP")
+_MSP = [
+    (
+        "msp-communities",
+        "MSP / Spiceworks community threads",
+        "https://community.spiceworks.com",
+        "social",
+        ("Money",),
+        "MSP and IT threads about PSA, RMM and documentation tools via Brave Search",
+    ),
+    (
+        "msp-reviews",
+        "MSP / G2 and Capterra reviews",
+        "https://www.g2.com",
+        "marketplace",
+        ("Money",),
+        "Review excerpts of PSA, RMM and MSP backup tools via Brave Search",
+    ),
+    (
+        "msp-freelance",
+        "MSP / Upwork job posts",
+        "https://www.upwork.com",
+        "jobs",
+        ("Money",),
+        "Upwork job posts for PSA/RMM integrations and MSP automation via Brave Search",
+    ),
+    (
+        "msp-microsoft",
+        "MSP / Microsoft partner forums",
+        "https://techcommunity.microsoft.com",
+        "social",
+        ("Money",),
+        "Tech Community discussions and Microsoft Q&A on CSP, GDAP and multi-tenant work",
+    ),
+    (
+        "msp-hudu",
+        "MSP / Hudu community",
+        "https://community.hudu.com",
+        "social",
+        ("Money",),
+        "Feature requests and migration questions in the Hudu community",
+    ),
+    (
+        "msp-news",
+        "MSP / ChannelE2E news",
+        "https://www.channele2e.com",
+        "news",
+        ("Money",),
+        "MSP industry news: outages, surveys and pressures on MSPs",
+    ),
+]
+for key, name, url, source_type, hunters, surface in _MSP:
+    CATALOG[key] = SourceDefinition(
+        name,
+        url,
+        "search",
+        source_type,
+        purpose="discovery",
+        availability="implemented",
+        hunters=hunters,
+        surface=surface,
+        access_note=(
+            "Brave Search excerpts only; pages are not fetched. Needs SEARCH_PROVIDER=brave."
+        ),
+        profile="msp",
+    )
+CATALOG["msp-reddit"] = SourceDefinition(
+    "MSP / Reddit r/msp and r/sysadmin",
+    "https://www.reddit.com/r/msp",
+    "api",
+    "social",
+    purpose="discovery",
+    availability="implemented",
+    hunters=("Money",),
+    surface="Newest r/msp posts and r/sysadmin posts mentioning MSP, post text only",
+    access_note="Reddit free API, app-only OAuth. Needs REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET.",
+    profile="msp",
+)
+CATALOG["msp-browser-reddit"] = SourceDefinition(
+    "MSP / Reddit read in a browser",
+    "https://old.reddit.com/r/msp",
+    "manual",
+    "social",
+    purpose="discovery",
+    availability="implemented",
+    hunters=("Money",),
+    surface="r/msp and r/sysadmin posts sent by scripts/reddit_browser.py on the owner's Mac",
+    access_note="Not collected by the worker; arrives through POST /api/import.",
+    profile="msp",
+)
+CATALOG["msp-github"] = SourceDefinition(
+    "MSP / GitHub issues of open-source MSP tools",
+    "https://github.com",
+    "api",
+    "developer",
+    purpose="discovery",
+    availability="implemented",
+    hunters=("Money",),
+    surface="New issues in Tactical RMM, MeshCentral and CIPP, mostly written by MSPs",
+    access_note="GitHub REST API without a token; 60 requests an hour is plenty.",
+    repositories=MSP_ISSUE_REPOSITORIES,
+    profile="msp",
+)

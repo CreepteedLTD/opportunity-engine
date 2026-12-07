@@ -1,0 +1,532 @@
+{
+ "version": "v1",
+ "created": "2026-11-19",
+ "items": [
+  {
+   "id": "7e8afdac-6c5a-4068-8945-b00e4bc783cb",
+   "title": "Fixed-fee AI cost audit for solo founders",
+   "summary": "Offer solo founders and small SaaS teams a fixed-fee audit of their recurring software, cloud and vendor bills, using an AI coding agent to find cuts, then deliver a prioritised savings report.",
+   "target_user": "Solo founders and two-to-five person SaaS teams spending several thousand dollars a month on tools, hosting and APIs",
+   "problem_or_behavior": "Pieter Levels reports Claude Code found almost $34,000 a month in cost cuts in his business, showing that agent-driven cost review can surface large savings that founders miss.",
+   "proposed_mechanism": "Founders share billing exports and infrastructure configs; the operator runs an AI coding agent over them, checks for unused seats, duplicate services and overprovisioned resources, and returns a ranked list of cuts with estimated monthly savings.",
+   "distribution_hypothesis": "Founder communities such as Indie Hackers and X, with posts showing anonymised before-and-after savings from early audits.",
+   "monetization_hypothesis": "Founders pay a one-off fee of roughly $299 to $999 per audit, or a monthly fee for quarterly re-audits; a single audit that saves $500 a month pays back in weeks.",
+   "expect": {
+    "crowded": "fail",
+    "doable": null
+   },
+   "reason": ""
+  },
+  {
+   "id": "f69d960b-e323-4146-9877-f19a75ad337e",
+   "title": "SNAP stocking compliance check for corner stores",
+   "summary": "A fixed-fee check that tells SNAP-authorized convenience stores which of their four staple categories fall short of the new seven-variety minimum, plus a shopping list to fix the gaps.",
+   "target_user": "Owners and managers of SNAP-authorized convenience stores and small grocers",
+   "problem_or_behavior": "A USDA rule effective Nov. 4 raises the minimum from three to seven varieties in each of dairy, grains, protein, and vegetables or fruits, so many small retailers now have to change their stock.",
+   "proposed_mechanism": "Store owners send a photo or spreadsheet of current inventory. The service checks it against the seven-variety rule per category and returns a gap report with a specific order list.",
+   "distribution_hypothesis": "Cold outreach to SNAP retailers listed in the public USDA retailer database, plus posts in convenience store owner groups and local grocer associations.",
+   "monetization_hypothesis": "Stores pay a one-time fee of about $99 for the compliance check, or about $49 a month for ongoing monitoring. Wholesaler referral fees add a second source of revenue.",
+   "expect": {
+    "crowded": null,
+    "doable": "fail"
+   },
+   "reason": "it's specific us stuff for retailers which I have no idea about not living there too niche"
+  },
+  {
+   "id": "4a74dffd-7000-4502-9685-4384e71d2288",
+   "title": "Fixed-fee AI disclosure and labelling check for EU-facing sites",
+   "summary": "A fixed-fee review for small websites and apps with AI chat or generated content that finds where they fail the EU AI Act transparency duties now in force: telling users they are talking to AI and marking synthetic content in machine-readable form.",
+   "target_user": "Small EU-facing SaaS founders, agencies and websites that run AI chatbots or publish AI-generated images, audio or text",
+   "problem_or_behavior": "Transparency obligations took effect on 2 August 2026, requiring AI systems that interact with people to disclose it unless obvious, and requiring providers to mark synthetic content in machine-readable form.",
+   "proposed_mechanism": "Scan a site or app for AI interaction points and generated-content outputs, check whether disclosure notices and machine-readable markings are present, and deliver a prioritised fix list with ready-to-paste disclosure text and a marking method.",
+   "distribution_hypothesis": "Cold outreach to EU-facing SaaS founders found through indie-hacker and product-launch communities, plus a free checklist page that links to the paid audit.",
+   "monetization_hypothesis": "Small businesses pay a one-off fee of roughly 150 to 400 euros per site or app for the audit and fix list, with upsell to ongoing monitoring.",
+   "expect": {
+    "crowded": "pass",
+    "doable": "pass"
+   },
+   "reason": "almost doable but reglyra has fixed paymenr https://neuralflow.mylurch.com/checker.html has free check"
+  },
+  {
+   "id": "9f8df41d-b542-4259-96c2-b32fd12ac98d",
+   "title": "Federal contracting small-business eligibility check under the proposed SBA size standards",
+   "summary": "A fixed-fee check that tells a small firm whether it would qualify as small under the proposed SBA size standards for each of its NAICS industries, and what that means for set-aside contract bids.",
+   "target_user": "Founders of young firms, including new 2026 business registrants, that bid or plan to bid on federal contracts",
+   "problem_or_behavior": "Business applications rose 15.3% in the first nine months of 2026 to a record. A proposed SBA rule would replace 978 industry size standards with 338, remove the maximums, and move a net 114,541 firms into small status, with comments due 20 November 2026.",
+   "proposed_mechanism": "Take a firm's revenue, headcount and industry codes, map them to the proposed and current size standards, and produce a one-page report of which set-asides the firm could enter and when the rule might apply.",
+   "distribution_hypothesis": "Posts in government-contracting and small-business forums and SBA-focused newsletters, with the free eligibility lookup as the hook.",
+   "monetization_hypothesis": "Firms pay roughly 99 to 299 dollars per report, since a set-aside bid can be worth far more than that.",
+   "expect": {
+    "crowded": null,
+    "doable": "fail"
+   },
+   "reason": "I'm out of us federal context"
+  },
+  {
+   "id": "cff268dc-750a-44ca-9fbf-5a7e33e7542a",
+   "title": "Fixed-fee California ADMT readiness review",
+   "summary": "A fixed-fee review for California businesses that use automated decision tools in hiring, lending or customer decisions, showing which systems fall under the ADMT rules and what must be in place before the January 2027 compliance date.",
+   "target_user": "Small and mid-sized California employers and lenders that use automated tools to screen applicants, set terms or make other consequential decisions about people",
+   "problem_or_behavior": "California's ADMT rules generally took effect January 1, 2026, and covered businesses using qualifying automated decisionmaking technology must comply with the relevant requirements starting January 1, 2027.",
+   "proposed_mechanism": "Fill in a short questionnaire on which tools make or influence decisions about people, then deliver a one-page gap report listing which tools appear covered, which obligations apply, and a dated checklist to close the gaps before 2027.",
+   "distribution_hypothesis": "Post to California small business and HR communities, and contact employment and privacy lawyers and accountants who can refer clients for a fixed-fee review.",
+   "monetization_hypothesis": "Businesses pay a fixed fee of roughly $300 to $900 per review, depending on how many tools they use; a referral partner could also pay a fee for each client sent.",
+   "expect": {
+    "crowded": null,
+    "doable": "fail"
+   },
+   "reason": "I'm out of us federal context"
+  },
+  {
+   "id": "5545e5c1-4dd4-481e-9f02-24f5a95b9985",
+   "title": "Fixed-fee CAS applicability check for government contractors near the new $35M threshold",
+   "summary": "A fixed-fee check that tells a government contractor which Cost Accounting Standards coverage tier applies to it after the October 2026 threshold change, and what disclosure work it can drop or must still do.",
+   "target_user": "Small and mid-sized federal contractors with revenue between roughly $2.5M and $100M that currently run or budget for CAS compliance",
+   "problem_or_behavior": "A CAS Board rule effective October 1, 2026 raised the basic CAS threshold from $2.5 million to $35 million and moved full coverage and Disclosure Statement thresholds from $50 million to $100 million, so contractors' obligations are changing on a fixed date.",
+   "proposed_mechanism": "Review a contractor's prior-year and forecast federal awards, map each contract against the new basic, full-coverage and disclosure thresholds, and deliver a one-page memo of what changes and what to do before October 1, 2026.",
+   "distribution_hypothesis": "Post the offer in federal contracting forums and LinkedIn groups for government contracting, and contact CPA firms that serve defense subcontractors with a referral deal.",
+   "monetization_hypothesis": "Contractors or their outside accountants pay a fixed fee of roughly $300 to $800 per review, which is small relative to the cost of a missed CAS obligation.",
+   "expect": {
+    "crowded": null,
+    "doable": "fail"
+   },
+   "reason": "I'm out of us federal context"
+  },
+  {
+   "id": "61df9fa6-920e-4f94-86aa-d72a4bed121a",
+   "title": "Vietnam AI Law readiness check for foreign AI products with Vietnamese users",
+   "summary": "A fixed-fee review for non-Vietnamese companies whose AI chatbots, recommenders or generated content reach users in Vietnam, showing which risk tier they fall into under the new AI Law and what they must change.",
+   "target_user": "Software and AI product companies outside Vietnam that have Vietnamese users or sell into Vietnam",
+   "problem_or_behavior": "Vietnam's AI Law 134/2025/QH15 took effect on 1 March 2026. It is horizontal, risk-based and extraterritorial, and legacy systems have 12 to 18 months to comply.",
+   "proposed_mechanism": "Classify a product's AI features against the risk tiers, list the obligations that apply, and produce a compliance timeline that fits the 12 to 18 month transition for legacy systems.",
+   "distribution_hypothesis": "Target founders of AI SaaS tools via Vietnamese-language and English startup communities, and approach Vietnam-focused legal and consulting firms as referral partners.",
+   "monetization_hypothesis": "Product teams pay a fixed fee of roughly $500 to $1,500 for a classification and timeline report, a small cost next to market-access risk.",
+   "expect": {
+    "crowded": null,
+    "doable": "fail"
+   },
+   "reason": "I'm out of  context"
+  },
+  {
+   "id": "71494bfe-2427-4107-933f-2aac3975f42b",
+   "title": "Fixed-fee small-entity check for SEC-registered investment advisers",
+   "summary": "A fixed-fee review for investment advisers with roughly $25M to $1B in regulatory AUM that shows whether they now count as small entities under the amended SEC definitions, and what Form ADV and rule 203-3 work they must complete before February 4, 2027.",
+   "target_user": "Small and mid-sized SEC-registered investment advisers and their outside compliance consultants",
+   "problem_or_behavior": "The SEC raised the small-entity asset ceiling for advisers from $25M to $1B, which moves roughly two-thirds of SEC-registered RIAs under the Regulatory Flexibility Act. The amended definitions take effect February 4, 2027, and rule 203-3 and Form ADV changes share that compliance date.",
+   "proposed_mechanism": "A short intake questionnaire on AUM, registration status and fund structure, followed by a fixed-fee memo stating which small-entity definition applies, which filings change, and a dated checklist for the February 2027 deadline.",
+   "distribution_hypothesis": "Post the checklist in RIA compliance forums and LinkedIn groups for CCOs, and send cold email to advisers in the $25M to $1B AUM band, pulled from public Form ADV data.",
+   "monetization_hypothesis": "Advisers or their compliance consultants pay a fixed fee of about $500 to $1,500 per firm for the applicability memo and checklist, with consultants possibly buying bulk reviews.",
+   "expect": {
+    "crowded": null,
+    "doable": "fail"
+   },
+   "reason": "I'm out of us federal context"
+  },
+  {
+   "id": "6a1b0b3c-c348-443c-9fba-735926a32338",
+   "title": "Fixed-fee search traffic loss audit for EU retailers and small accommodation businesses",
+   "summary": "A fixed-fee audit for EU retailers and small accommodation businesses whose search traffic fell after Google's compliance changes. It separates the drop from seasonality and tracking errors, then ranks the channels, such as direct email, marketplaces and referrals, that can recover lost sales.",
+   "target_user": "Owners of EU online retailers and small accommodation businesses that depend on Google search for bookings or orders",
+   "problem_or_behavior": "Industry associations report some retailers lost 40–50% of search traffic and small accommodation businesses lost 20–30% of website visits or direct sales after Google's EU compliance measures, and they need to know how much is lost and what to do about it.",
+   "proposed_mechanism": "Connect to Search Console and analytics, compare traffic before and after the change by page and query, estimate the revenue gap, and deliver a one-page report with the top three recovery actions and a 90-day plan.",
+   "distribution_hypothesis": "Outreach to trade associations for hospitality and retail, plus posts in regional ecommerce and hotel owner groups that quote the 40–50% and 20–30% figures and offer a free traffic-drop check.",
+   "monetization_hypothesis": "Small businesses pay a fixed fee of roughly €250–500 per audit; a 90-day follow-up retainer of €300 a month is a possible upsell.",
+   "expect": {
+    "crowded": "fail",
+    "doable": "pass"
+   },
+   "reason": ""
+  },
+  {
+   "id": "b33376cb-1532-49fd-a064-07f8e2d2820e",
+   "title": "Localized paid home camera app with yearly cloud storage",
+   "summary": "Launch a Camtro-style home camera and doorbell alert app in one non-US App Store market, with a cloud storage plan priced near the US yearly tier.",
+   "target_user": "Homeowners and renters in a non-US market who want doorbell alerts and remote video monitoring",
+   "problem_or_behavior": "Camtro, a US home camera app, ranks #10 by revenue among US Utilities apps and sells auto-renewing cloud storage at $28.99 for six months and $29.99 for a year.",
+   "proposed_mechanism": "Localize an existing camera app's listing, pricing and paywall for one new country, and offer a cloud storage plan at the same yearly price point.",
+   "distribution_hypothesis": "Localized App Store listing and keyword optimization in the chosen country, plus short search-ad tests on doorbell and home camera terms.",
+   "monetization_hypothesis": "Users pay around $29.99 a year for cloud storage, with a six-month option at about $28.99.",
+   "expect": {
+    "crowded": "fail",
+    "doable": "pass"
+   },
+   "reason": ""
+  },
+  {
+   "id": "f61a71c9-5901-405a-bf9f-6bdd5c401139",
+   "title": "Shopify Tax threshold forecast for merchants nearing 100k lifetime sales",
+   "summary": "Offer merchants a fixed-fee forecast of when their Shopify Tax fees will start, based on lifetime sales and the new threshold.",
+   "target_user": "Shopify store owners with significant lifetime sales who use Shopify Tax",
+   "problem_or_behavior": "From January 2027, Shopify Tax's free discount uses lifetime global sales instead of resetting each year, so fees stay free only until a store reaches 100,000 in lifetime sales.",
+   "proposed_mechanism": "Pull a store's lifetime sales figures, project the month it crosses 100,000 in its pricing currency, and estimate the fees that follow.",
+   "distribution_hypothesis": "Shopify merchant forums and app-store listings, plus direct outreach to stores with high sales.",
+   "monetization_hypothesis": "Merchants pay a fixed fee per store, roughly in the tens of dollars, for a forecast and fee plan.",
+   "expect": {
+    "crowded": "pass",
+    "doable": "pass"
+   },
+   "reason": ""
+  },
+  {
+   "id": "266f838e-3416-4c8a-b0e3-f66e8790db48",
+   "title": "Localized photo and storage cleaner app for a non-US market",
+   "summary": "Launch a narrow camera-roll and storage cleaner in one non-US App Store market, following two US Utilities apps that rank in the top ten by revenue for this single job.",
+   "target_user": "Phone owners in a non-US market with full storage and cluttered camera rolls",
+   "problem_or_behavior": "Two narrow storage-cleaning apps, AI Cleaner and Swipewipe, rank #10 by revenue among US Utilities apps, which suggests people pay for this one job.",
+   "proposed_mechanism": "A localized copy of the cleaning flow with local-language store listing, priced like the US leaders, with a one-time or yearly unlock for unlimited cleaning.",
+   "distribution_hypothesis": "App Store search for local-language storage cleaner terms, plus short-form videos showing before and after storage counts.",
+   "monetization_hypothesis": "Users pay a one-time or yearly fee for unlimited cleaning, aiming near the US leaders' price points.",
+   "expect": {
+    "crowded": "fail",
+    "doable": "pass"
+   },
+   "reason": ""
+  },
+  {
+   "id": "ea619dd6-83a4-457f-9ee7-6d51722a5460",
+   "title": "Cheaper weekly task planner for Things users who want undated tasks",
+   "summary": "Build a low-priced companion that plans tasks for this week without fixed days, aimed at Things users who find it expensive and too narrow.",
+   "target_user": "Things 3 users who want to plan work for the week without assigning specific days",
+   "problem_or_behavior": "A reviewer says Things has no good way to plan tasks for sometime this week without a fixed day, and another calls it a very expensive one-thing-only tool.",
+   "proposed_mechanism": "A simple app or add-on with a this-week bucket, easy tag access on mobile and smart lists, sold at a much lower one-time price.",
+   "distribution_hypothesis": "Product Hunt and review-site comments on Things alternatives, plus Reddit threads on task managers.",
+   "monetization_hypothesis": "Users pay a one-time fee well below Things' price for the weekly planning feature.",
+   "expect": {
+    "crowded": "fail",
+    "doable": "pass"
+   },
+   "reason": ""
+  },
+  {
+   "id": "d9ce21b5-06fd-474f-ad63-5665372a6f33",
+   "title": "Cheap screen recorder for teams priced out of Loom",
+   "summary": "A low-priced screen recording and video messaging tool for small teams that lost free Loom seats, aimed at people who find the new per-seat cost hard to justify next to their other subscriptions.",
+   "target_user": "Admins and founders at small teams who used Loom's free seats and now face paid seats, plus solo business owners already stretched by subscriptions",
+   "problem_or_behavior": "A founder reports Loom's bill rose from about $125 to $800 after free seats became paid, and Atlassian gives admins until the next bill to deactivate users they won't pay for. A Sidekick Browser user also finds pricing hard to justify on top of the other subscriptions their business needs.",
+   "proposed_mechanism": "A simple browser-based screen recorder with shareable links, priced per seat well below Loom, with a free tier for a few users and an import or migration path for existing Loom videos.",
+   "distribution_hypothesis": "Search and comparison pages for 'Loom alternative' and 'Loom price increase', posts in founder and small-business communities where the bill jump was discussed, and direct outreach to admins who deactivate seats.",
+   "monetization_hypothesis": "Teams pay about $5 to $8 per seat per month, so a 20-seat team pays roughly $100 to $160 a month, a fraction of the reported $800 bill.",
+   "expect": {
+    "crowded": "fail",
+    "doable": "pass"
+   },
+   "reason": ""
+  },
+  {
+   "id": "efa9d8c8-81a4-4f7f-a368-5962795aaa3a",
+   "title": "Pay-per-lookup email finder for occasional users",
+   "summary": "An email lookup tool sold per search or in small packs for people who only need a few contacts at a time.",
+   "target_user": "Beginners and small-business owners who need a handful of business email addresses occasionally",
+   "problem_or_behavior": "A Hunter reviewer says the tool is quite expensive if you only need a couple of emails, and several reviewers find it expensive for beginners or small lists.",
+   "proposed_mechanism": "Pay-as-you-go credits for email lookups with no monthly commitment, so occasional users pay only for what they search.",
+   "distribution_hypothesis": "Product Hunt and small-business communities where the Hunter price complaints appear, plus search for pay-per-use email finders.",
+   "monetization_hypothesis": "Occasional users buy small credit packs for a few dollars each time rather than a monthly subscription.",
+   "expect": {
+    "crowded": "fail",
+    "doable": "pass"
+   },
+   "reason": ""
+  },
+  {
+   "id": "9a350c82-5203-4993-8f19-e46fdf809b71",
+   "title": "Low-cost SEO audit for solo founders",
+   "summary": "A cheap, no-upsell SEO audit and keyword report for solo founders who find SEMrush too expensive for their needs.",
+   "target_user": "Solo founders and small teams doing their own SEO",
+   "problem_or_behavior": "SEMrush users call the price the one real downside for solo founders and small teams, and a reviewer of OpenSEO says the big players in SEO software are too expensive.",
+   "proposed_mechanism": "A focused site audit and keyword report with a one-off purchase or a low monthly plan, without the wide feature set and upsells of larger SEO suites.",
+   "distribution_hypothesis": "Product Hunt launch and indie hacker communities, where the SEMrush and OpenSEO price complaints were posted.",
+   "monetization_hypothesis": "Solo founders and small teams pay a one-off fee or a low monthly plan, priced well below the SEMrush entry tier.",
+   "expect": {
+    "crowded": "fail",
+    "doable": "pass"
+   },
+   "reason": ""
+  },
+  {
+   "id": "31485045-0f38-4599-b568-ef602f45e9f4",
+   "title": "Localized narrow document scanner app for a non-US App Store market",
+   "summary": "Launch a single-purpose scan-to-PDF app, with fax-style sending if cheap to add, in one non-US App Store market where scanner apps are not yet localized.",
+   "target_user": "People in one non-US market who need to scan receipts, forms or documents to PDF on their phone",
+   "problem_or_behavior": "Scanner App by TAPSUITE ranks #5 by revenue among US Business apps, CamScanner ranks #8 among US Productivity apps, Adobe Acrobat Reader ranks #2 among US Business apps, and a fax app ranks #8 among US Business apps. Each does one narrow document job and is paid for.",
+   "proposed_mechanism": "A small iOS and Android scanner with auto-crop, OCR and PDF export, priced for that local market, plus a one-time unlock or weekly plan. Keep the feature set to the single job the top apps are paid for.",
+   "distribution_hypothesis": "App Store search optimisation in the chosen local language, with a launch page and a few local small-business and freelancer communities.",
+   "monetization_hypothesis": "One-time unlock or small weekly plan, priced at local equivalents of a few dollars, paid by freelancers and small businesses who scan documents.",
+   "expect": {
+    "crowded": "pass",
+    "doable": "pass"
+   },
+   "reason": "your findings are irelevant until you find fax pdf gthey talk about not adobe"
+  },
+  {
+   "id": "dc116008-9810-4c1b-983f-8d610d9c12bc",
+   "title": "Pay-as-you-go AI image editor for occasional users",
+   "summary": "A credit-pack AI image tool with no subscription and no auto-renewal, aimed at people who only edit images now and then and resent paying monthly for tools they barely use.",
+   "target_user": "Occasional creators, small sellers and hobbyists who need AI image edits a few times a month",
+   "problem_or_behavior": "A Product Hunt reviewer calls Clipdrop's paid tier way too expensive for their use and says the free quota runs out fast. Midjourney reviewers complain that charges continue after cancellation and that there is no customer service. Another reviewer finds Sidekick too expensive on top of their other business subscriptions.",
+   "proposed_mechanism": "Sell prepaid image-edit credits (background removal, upscaling, generative fill) with no recurring charge and a plain-language balance. Use a simple, one-click refund policy to avoid the cancellation complaints.",
+   "distribution_hypothesis": "Reply to and post in the Product Hunt and Reddit threads where these reviewers complain, plus a comparison page against Clipdrop and Midjourney pricing.",
+   "monetization_hypothesis": "Credit packs of roughly 5 to 15 dollars each, bought once; occasional users pay for what they use rather than a 20 dollar monthly plan.",
+   "expect": {
+    "crowded": "fail",
+    "doable": "pass"
+   },
+   "reason": ""
+  },
+  {
+   "id": "705c3c58-2a92-4ad8-a8fe-cc67c1e9c8cc",
+   "title": "Chargeback evidence packager for small online sellers",
+   "summary": "A fixed-fee service that assembles dispute evidence for small sellers who keep losing payment disputes, including a seller who uploaded everything and still lost, was charged a 15 fee, and was told nothing could be done.",
+   "target_user": "Small online sellers and small business owners who take card payments and receive chargeback or dispute notices",
+   "problem_or_behavior": "A seller uploaded all their evidence, lost the payment dispute anyway, paid a 15 fee, and got no help from support, who said the customer's bank decides.",
+   "proposed_mechanism": "The seller forwards a dispute notice. The service gathers the order, shipping, delivery and communication records, writes a bank-specific rebuttal in the format the processor expects, and returns a submission-ready pack with a short list of what is still missing.",
+   "distribution_hypothesis": "Post the offer in small business and ecommerce seller communities, such as the subreddit where the complaint appeared, and in Stripe and PayPal seller forums, with a free dispute review as the hook.",
+   "monetization_hypothesis": "Sellers pay a flat fee per dispute, around 29 to 49, or a percentage of recovered amounts, and small sellers facing repeated disputes are the likely repeat buyers.",
+   "expect": {
+    "crowded": "fail",
+    "doable": "pass"
+   },
+   "reason": ""
+  },
+  {
+   "id": "93ad63c4-5843-473d-a5b3-439c04f4cc9f",
+   "title": "One-time-purchase operations tool for small shops tired of subscriptions",
+   "summary": "A single-purchase scheduling and work-order tool for small store owners who want to avoid monthly fees and tool sprawl.",
+   "target_user": "Owners of small stores and service shops who already run several tools and resent monthly fees",
+   "problem_or_behavior": "A store owner says they are tired of subscription fees and are building their own scheduling and work-order tool with no monthly fees, after an all-in-one program locked their data behind a subscription issue. Another small owner says trying a tool for every task was a mess and wants the tools to work together.",
+   "proposed_mechanism": "A simple scheduling, work-order and reminder tool sold as a one-time licence, with data export at any time and a small set of integrations, such as payment reminders that stop once a customer has paid.",
+   "distribution_hypothesis": "Post in r/smallbusiness and r/smallbusinessowner threads where people ask which tools they use, and offer the first buyers a founding-customer price.",
+   "monetization_hypothesis": "A one-time licence of roughly $99 to $249 per shop, aimed at owners who would otherwise pay $30 or more a month for an all-in-one suite.",
+   "expect": {
+    "crowded": "pass",
+    "doable": "pass"
+   },
+   "reason": ""
+  },
+  {
+   "id": "781f84f0-3e99-4497-9560-a0fb0e344992",
+   "title": "Switch guides for users fleeing subscription price hikes",
+   "summary": "A small affiliate-supported comparison site with step-by-step switch guides for teams leaving Harvest, Loom or Superhuman after price rises.",
+   "target_user": "Small team leads and freelancers who were just hit by a price increase and are searching for alternatives",
+   "problem_or_behavior": "A Reddit poster asks which alternatives Harvest users switch to after a price increase, Superhuman users say it is too expensive for personal use, and a Loom bill jumped from about $125 to $800 when free seats became paid.",
+   "proposed_mechanism": "Publish comparison pages and migration checklists for each tool that is repricing, with a cheaper alternative recommended per use case and a one-click export or import walkthrough.",
+   "distribution_hypothesis": "Answer the alternatives threads on Reddit and in Indie Hackers, and target search queries such as 'Harvest alternatives' and 'Loom alternative cheaper' with comparison pages.",
+   "monetization_hypothesis": "Affiliate or referral commissions from alternative tools, roughly 20 to 30 percent of first-year plan value, plus sponsored placements from small tools that want switchers.",
+   "expect": {
+    "crowded": "pass",
+    "doable": "pass"
+   },
+   "reason": "evaluation is very not correct what has ms to do with tool searching rivals"
+  },
+  {
+   "id": "07dcef1a-2ae9-4044-b3ce-f2493b71a0aa",
+   "title": "Fixed-fee SB 54 packaging compliance check for small brands selling in California",
+   "summary": "A fixed-fee review that tells small brands whether their packaging is covered under California's SB 54, which producer responsibility plan or independent pathway they must join, and what reporting they must file.",
+   "target_user": "Small consumer brands and importers selling covered packaging into California",
+   "problem_or_behavior": "California's SB 54 permanent regulations took effect May 1, 2026, and covered producers must join an approved producer responsibility organization plan or independent pathway to keep selling covered packaging in the state.",
+   "proposed_mechanism": "Brands send a list of their packaging SKUs and California sales footprint; a fixed-fee report says which items are covered, which pathway to join, and what reporting and fee steps come next.",
+   "distribution_hypothesis": "Outreach to Shopify and Amazon sellers in packaging-heavy categories, plus posts in packaging and sustainability operator communities.",
+   "monetization_hypothesis": "Brands pay roughly $300 to $1,500 per review before joining a producer responsibility plan.",
+   "expect": {
+    "crowded": null,
+    "doable": "fail"
+   },
+   "reason": "out of my context"
+  },
+  {
+   "id": "13b8c325-ae20-4e29-b61e-4de56c739fe9",
+   "title": "Fixed-fee importer-of-record readiness check for foreign e-commerce sellers shipping into the US",
+   "summary": "A fixed-fee review that checks how a foreign seller's current US import entries will fare under CBP's new importer-of-record requirements and lists the changes needed before the deadlines.",
+   "target_user": "Non-US e-commerce sellers who import goods into the US as their own importer of record",
+   "problem_or_behavior": "CBP has issued an interim final rule adding new requirements for foreign importers of record when making entry, effective January 5, 2027, with full broker compliance expected by May 6, 2027.",
+   "proposed_mechanism": "The seller shares recent entry records and shipping setup; a fixed-fee report lists which entries would fail the new requirements and the filings or broker arrangements to change.",
+   "distribution_hypothesis": "Shopify and Amazon seller communities in China, the UK and the EU, plus referrals from small customs brokers who want qualified leads.",
+   "monetization_hypothesis": "Sellers pay roughly $200 to $800 per review to keep shipping into the US without a broker holdup.",
+   "expect": {
+    "crowded": "pass",
+    "doable": "pass"
+   },
+   "reason": "fine: it serves sellers outside the US who import into it"
+  },
+  {
+   "id": "38a845cd-7a1c-491d-9532-cb1abd646b8d",
+   "title": "Fixed-fee revenue quality check for buyers of small WordPress maintenance businesses",
+   "summary": "A fixed-fee review for prospective buyers of WordPress support and maintenance businesses listed on marketplaces, checking whether the stated earnings, client retention and renewal terms hold up before they make an offer.",
+   "target_user": "Individual buyers and small investor groups considering a WordPress support or maintenance business listed for roughly 800K to 1M",
+   "problem_or_behavior": "A WordPress shop listed on Acquire.com has cut its asking price from $1M to $890K against $366K in yearly owner earnings, and its support clients have stayed a median 18.8 years. Buyers at this price need to verify those claims before committing.",
+   "proposed_mechanism": "Buyer submits the listing and seller data room; the reviewer checks earnings against bank and payment records, tests client tenure and churn, flags key-person dependence and plugin or hosting concentration, and returns a go or no-go memo with a suggested offer range.",
+   "distribution_hypothesis": "Post the review offer in acquisition and indie business communities, and reply to public Acquire.com listing discussions with a sample memo on a similar listing.",
+   "monetization_hypothesis": "Buyers pay a fixed fee of roughly 300 to 800 dollars per listing reviewed, which is small relative to a deal of nearly 900K.",
+   "expect": {
+    "crowded": "pass",
+    "doable": "pass"
+   },
+   "reason": ""
+  },
+  {
+   "id": "ab633214-8aae-4dc0-986f-f7c20e1b147c",
+   "title": "Zeabur migration and credential-rotation service",
+   "summary": "A fixed-fee service that moves a developer's Zeabur deployments, databases and environment variables to another host before shutdown, then rotates secrets after the reported breach.",
+   "target_user": "Developers and small teams with projects hosted on Zeabur",
+   "problem_or_behavior": "A Reddit thread reports that Zeabur had 321,810 accounts breached and is shutting down, so hosted projects need a new home quickly.",
+   "proposed_mechanism": "Fixed-fee migration: export project configuration, redeploy to another host, move domains, rotate keys and check for exposed secrets.",
+   "distribution_hypothesis": "Post in Zeabur user communities and the subreddit where the breach was discussed, and reply to users asking how to leave Zeabur.",
+   "monetization_hypothesis": "Developers or small agencies pay a fixed fee per project, perhaps $150 to $400, for migration and secret rotation.",
+   "expect": {
+    "crowded": "pass",
+    "doable": "pass"
+   },
+   "reason": ""
+  },
+  {
+   "id": "f868cee3-f368-4985-a6cb-1e95f18382dc",
+   "title": "Google Ads bot-click audit for small advertisers",
+   "summary": "A cheap service that checks a small advertiser's Google Ads click logs for bot traffic that paid fraud tools miss, then reports wasted spend and sets up blocking rules.",
+   "target_user": "Small businesses and solo marketers spending on Google Ads who suspect bot clicks but pay for tools that do not catch them",
+   "problem_or_behavior": "A user reports that Google Ads fraud tools costing $149 a month cannot see the bot clicks his homemade check caught, which cost about $206 in one morning.",
+   "proposed_mechanism": "Build a click-log analyser that flags bot-like traffic using patterns the paid tools miss, then deliver a one-off audit report with estimated wasted spend and exclusion settings the advertiser can apply.",
+   "distribution_hypothesis": "Post the homemade-check story and a free sample audit in Indie Hackers and Google Ads communities, then contact small advertisers with visible spend through direct outreach.",
+   "monetization_hypothesis": "Advertisers pay a one-off audit fee, roughly $49 to $99, below the $149 monthly price of the tools that missed the bots, with an optional monthly monitor later.",
+   "expect": {
+    "crowded": "fail",
+    "doable": "pass"
+   },
+   "reason": ""
+  },
+  {
+   "id": "cb67b458-5aec-40e5-90db-7180572be8a3",
+   "title": "Done-for-you admin backlog clearing with an AI agent for small businesses",
+   "summary": "A fixed-price service that takes a small business owner's backlog of bookkeeping, receipts, expense records, deliveries and reporting, and clears it with an AI agent, with the owner approving the results.",
+   "target_user": "Owners of small businesses who are behind on bookkeeping, receipts, expenses and reporting",
+   "problem_or_behavior": "One owner says they need extra help with time-consuming admin, and another reports an agent (Muse) cleared about eight months of bottlenecks in six weeks, helping their business turn a profit for the first time.",
+   "proposed_mechanism": "Run an AI agent over the client's inbox, receipts and accounts to categorise expenses, chase missing paperwork, and draft reports, with a human checking the output before it is delivered.",
+   "distribution_hypothesis": "Post the before-and-after backlog results in small business and Muse user communities, then offer a free two-week trial to the owners who respond.",
+   "monetization_hypothesis": "Owners pay a fixed monthly fee of roughly 300 to 800 dollars for backlog clearing and ongoing admin, which is cheaper than an hourly bookkeeper.",
+   "expect": {
+    "crowded": "fail",
+    "doable": "pass"
+   },
+   "reason": ""
+  },
+  {
+   "id": "5a18e2f3-422f-4544-97bd-bb84f2d1ccdc",
+   "title": "Canva alternative without forced AI for design users",
+   "summary": "A simple, no-AI design editor or a curated guide to non-AI alternatives, aimed at Canva users who say AI is now unavoidable in every menu and are searching for options they do not yet know of.",
+   "target_user": "Canva users who do not want AI tools in their design menus",
+   "problem_or_behavior": "A Canva user says they do not want AI tools, that AI is now in every menu, and that they are looking for alternatives they do not know yet. Canva also announced a restructure cutting about 20 per cent of its workforce.",
+   "proposed_mechanism": "A landing page that lists and compares no-AI design tools with templates and export options, plus a waitlist for a minimal template editor with AI features switched off.",
+   "distribution_hypothesis": "Reddit threads in r/canva and similar design communities, plus search queries such as 'Canva alternative without AI'.",
+   "monetization_hypothesis": "Affiliate commissions from design tools, or a one-time purchase of about $10 to $20 for a minimal AI-free editor, if waitlist demand is real.",
+   "expect": {
+    "crowded": "fail",
+    "doable": "pass"
+   },
+   "reason": ""
+  },
+  {
+   "id": "52450aff-c7c0-45aa-8706-bcf6cedf0cf4",
+   "title": "Dynamic QR code tool with no scan cutoff",
+   "summary": "A QR code generator that keeps every code scanning on the free tier, with the paid price stated before anyone prints a code. It targets people who were promised free unlimited codes and then found they had to pay after printing.",
+   "target_user": "Small business owners and freelancers who print QR codes on cards, menus or signage and want codes that keep working",
+   "problem_or_behavior": "QR.io advertised free unlimited QR codes, but users said scans stopped working after a trial. One reviewer paid a monthly subscription without realising payment was required until it was too late.",
+   "proposed_mechanism": "A dynamic QR generator where codes never stop redirecting on a free plan, paid tiers are shown before signup, and the only paid trigger is more scans or more codes. A clear pricing page and a warning before any charge.",
+   "distribution_hypothesis": "Comparison and alternative pages for 'QR.io alternative' and 'free QR code that doesn't expire', plus replies to the existing QR.io reviews on Product Hunt and relevant small-business forums.",
+   "monetization_hypothesis": "Small teams pay about 5 to 15 dollars a month or a one-off annual fee for more scans, analytics and custom domains.",
+   "expect": {
+    "crowded": "fail",
+    "doable": "pass"
+   },
+   "reason": ""
+  },
+  {
+   "id": "787f0b7d-4a66-42ab-81ff-41bbe3078122",
+   "title": "Fixed-fee hemp product compliance check before the December 2026 sales cutoff",
+   "summary": "A fixed-fee review for hemp product sellers that flags any product containing cannabinoids that do not occur naturally in cannabis, and lists the reformulation, relabelling or withdrawal steps needed before the cutoff.",
+   "target_user": "Small hemp and CBD brands and retailers selling cannabinoid products in the US",
+   "problem_or_behavior": "A federal change restricts hemp products with non-natural cannabinoids from November 12, 2026, and companies risk having products they can no longer legally sell after December 11, 2026.",
+   "proposed_mechanism": "Fixed-fee SKU-by-SKU review of ingredient and certificate-of-analysis data that marks each product as safe, needs changes, or must be pulled, with a dated action list.",
+   "distribution_hypothesis": "Posts in hemp and CBD trade groups and founder communities, plus direct outreach to brands listed on hemp retail marketplaces.",
+   "monetization_hypothesis": "Brands pay a fixed fee of roughly 300 to 1,000 dollars per product line, since unsold inventory and delisting costs far exceed that.",
+   "expect": {
+    "crowded": null,
+    "doable": "fail"
+   },
+   "reason": "US hemp law — outside my countries"
+  },
+  {
+   "id": "6e06cb6b-2ea4-4987-9739-59fae77e6764",
+   "title": "Fixed-fee auto-enrollment escalation check for small 401(k) and 403(b) sponsors",
+   "summary": "A fixed-fee review that checks whether a small employer's retirement plan default contribution rates and yearly increase schedule meet the new federal rules, and lists the plan and payroll changes needed before 2028.",
+   "target_user": "Owners and HR leads of small companies that run 401(k) or 403(b) plans, and the third-party administrators who serve them",
+   "problem_or_behavior": "Final Treasury and IRS rules require automatic enrollment defaults to rise by at least one percentage point a year until they reach at least 10%, capped at 15%, for plan years beginning after December 31, 2027.",
+   "proposed_mechanism": "A fixed-price check of each plan's current auto-enrollment settings and escalation schedule against the rule, delivered as a short written list of required changes with deadlines.",
+   "distribution_hypothesis": "Outreach to third-party administrators with many small plan clients, plus posts in small-business and HR communities.",
+   "monetization_hypothesis": "Small plan sponsors or administrators pay roughly $250 to $500 per plan for the review, with administrators possibly buying in bulk.",
+   "expect": {
+    "crowded": null,
+    "doable": "fail"
+   },
+   "reason": "out of my context"
+  },
+  {
+   "id": "50cb632a-dd61-4160-991b-a3bf4090851f",
+   "title": "Quote-first short-run 3D printed parts for product makers weighing injection-molding tooling",
+   "summary": "A short-run printing service that quotes printed production parts against the cost of injection-molding tooling for runs of a few thousand units. It rests on one commenter's claim, so it is a cheap experiment.",
+   "target_user": "Small consumer product, game-merchandise and prop makers who need one to five thousand identical plastic parts",
+   "problem_or_behavior": "A Reddit commenter says that in the current printing era, printing a few thousand units is cheaper than making hard injection-molding tooling, citing the Sony God of War axe as an example.",
+   "proposed_mechanism": "Offer a quote form that compares printed-part production cost with an estimated tooling cost for the buyer's volume, then print and ship the parts or sell a design-for-printing review.",
+   "distribution_hypothesis": "Posts in 3D printing and product-maker communities that show the cost comparison, with the Sony axe example as a hook.",
+   "monetization_hypothesis": "Buyers pay per part for short runs, or a fixed $150 fee for a design-for-printing review before production.",
+   "expect": {
+    "crowded": "pass",
+    "doable": "pass"
+   },
+   "reason": ""
+  },
+  {
+   "id": "2cc8a5c6-5c4c-49ae-9091-f5bc698fa3d4",
+   "title": "Paid-listing directory of OpenRouter alternatives",
+   "summary": "A directory of AI model gateway alternatives to OpenRouter, now owned by Stripe, where gateway and inference vendors pay for listings.",
+   "target_user": "Developers and small AI teams looking for an OpenRouter replacement, and AI gateway vendors wanting to be found by them",
+   "problem_or_behavior": "Stripe's acquisition of OpenRouter, whose token volume is up about 125% since August, may push some users to look for alternatives, and a Stripe-alternatives directory maker already charges payment companies $250 per listing because they keep asking to be included.",
+   "proposed_mechanism": "A comparison directory of OpenRouter alternatives with pricing, model coverage and migration notes, selling paid listings and featured placements to gateway vendors.",
+   "distribution_hypothesis": "Build a single comparison page and post it in developer communities that discuss OpenRouter pricing, then contact gateway vendors directly with the listing offer.",
+   "monetization_hypothesis": "Gateway and inference vendors pay roughly $250 per listing or more for a featured placement, following the Stripe-alternatives directory's pricing.",
+   "expect": {
+    "crowded": "fail",
+    "doable": "pass"
+   },
+   "reason": ""
+  },
+  {
+   "id": "d375db9d-7d5f-4147-84fe-957a85633146",
+   "title": "Fixed-fee tool and project retrieval for Crucible members",
+   "summary": "A paid service that gets members' tools and projects out of the Crucible building after its sudden closure.",
+   "target_user": "Faculty, staff, volunteers and students who have tools and projects locked inside the Oakland Crucible",
+   "problem_or_behavior": "The Crucible was shut down suddenly by its board, and most of its members have tools and projects locked away in the 56,000 sqft building.",
+   "proposed_mechanism": "A small Oakland service that collects members' requests, coordinates access and carries items out, charging a flat fee per member or per collection.",
+   "distribution_hypothesis": "Post in the Oakland subreddit and the Crucible's member channels, and ask members to sign up with a list of their items.",
+   "monetization_hypothesis": "Members pay a flat fee per retrieval, perhaps tens of dollars per person, for coordinated access and transport.",
+   "expect": {
+    "crowded": null,
+    "doable": "fail"
+   },
+   "reason": "a building in Oakland — outside my countries"
+  },
+  {
+   "id": "2a9ba8ea-b5b7-44e9-91a8-1c7f5ceda515",
+   "title": "Data-deletion request runbook and fixed-fee executor for small SaaS",
+   "summary": "A tested runbook plus a fixed-fee service that handles 'delete my data' requests across support tickets, attachments, chat logs and call recordings, using an AI agent to find and purge records with the founder approving each step.",
+   "target_user": "Founders and small teams of SaaS products that store customer data across several tools",
+   "problem_or_behavior": "A founder asks whether anyone has a runbook for deletion requests spread across tools, and whether the process is manual every time. The same question suggests each request is handled by hand.",
+   "proposed_mechanism": "Write a per-tool deletion checklist, then offer a fixed-price service where an AI agent works through the checklist across the customer's tools and returns a deletion log, with the founder approving each step. The agent capability is the newly cheap part, as shown by a founder reporting Claude Code found about $34,000 a month in cost cuts.",
+   "distribution_hypothesis": "Post the runbook in SaaS founder communities where the original question was asked, and offer the first ten executions free in exchange for a case study.",
+   "monetization_hypothesis": "Small SaaS teams pay a fixed fee per batch of deletion requests or a monthly retainer; a rough starting price is about 150 to 300 dollars per batch, to be tested.",
+   "expect": {
+    "crowded": "pass",
+    "doable": "pass"
+   },
+   "reason": ""
+  }
+ ],
+ "note": "Labels from the user's review on 2026-11-19. The builder knows the EU, Spain and Ukraine."
+}

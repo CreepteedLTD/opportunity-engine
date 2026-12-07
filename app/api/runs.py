@@ -9,7 +9,7 @@ from sqlalchemy import func, select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
-from app.config import Settings
+from app.config import Settings, profile_params
 from app.database import get_session
 from app.models import Run, Task
 from app.orchestration.daily import DAILY
@@ -74,6 +74,7 @@ def start(body: RunRequest, session: DB) -> RunView:
             "limit": body.limit,
             "extract_limit": settings.extract_limit_per_run,
             "investigate_limit": settings.investigate_limit_per_run,
+            **profile_params(settings),
         }
         run.budget_usd = Decimal(str(settings.run_budget_usd()))
         DAILY[0].plan(session, run)

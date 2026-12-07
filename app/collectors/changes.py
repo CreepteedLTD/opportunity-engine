@@ -4,6 +4,7 @@ import re
 
 from app.collectors.base import CollectionResult
 from app.collectors.rss import RSSCollector
+from app.collectors.search import market_changes
 
 FEED = "https://changelog.shopify.com/feed"
 # These are transparent candidate filters, not generated observations or conclusions.
@@ -39,8 +40,9 @@ def match_change(title, content):
 
 
 class MarketChangesCollector:
-    def __init__(self, client):
+    def __init__(self, client, search=None):
         self.client = client
+        self.search = search
 
     async def collect(self, context):
         # Examine at most100 recent normalized entries before applying the final result cap.
@@ -67,9 +69,14 @@ class MarketChangesCollector:
                     "coverage_scope": "Shopify commerce changelog only",
                     "evidence_limit": (
                         "Rule-selected candidate, not an observation or proven opportunity. "
-                        "Shopify only; broader market/regulatory search remains planned."
+                        "Shopify changelog only."
                     ),
                 }
             )
             result.items.append(item)
+        if self.search is not None:
+            wider = await market_changes(self.search).collect(context)
+            result.items.extend(wider.items)
+            result.skipped += wider.skipped
+            result.errors += wider.errors
         return result
