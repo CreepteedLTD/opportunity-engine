@@ -8,7 +8,7 @@ from sqlalchemy.engine import make_url
 PROFILE_PROMPTS = {
     "msp": {
         "prompt_version": "observation_extractor_msp_v1",
-        "generator_prompt_version": "opportunity_generator_msp_v1",
+        "generator_prompt_version": "opportunity_generator_msp_v2",
         "checker_prompt_version": "opportunity_checker_msp_v1",
     }
 }
@@ -52,6 +52,11 @@ class Settings(BaseSettings):
     brave_api_key: SecretStr | None = None
     search_price_per_1000: float = Field(default=5.0, ge=0, le=100)
     investigate_limit_per_run: int = Field(default=5, ge=0, le=50)
+
+    # Reddit's free API: a "script" app from reddit.com/prefs/apps, app-only access.
+    reddit_client_id: str | None = None
+    reddit_client_secret: SecretStr | None = None
+    reddit_user_agent: str = "macos:opportunity-msp:0.1"
 
     @field_validator("llm_route_extract", "llm_route_generate", "llm_route_research")
     @classmethod

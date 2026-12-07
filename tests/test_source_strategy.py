@@ -65,7 +65,7 @@ def test_coverage_seeding_preserves_flags_and_blocks_unimplemented_enable(migrat
         app.dependency_overrides[get_session] = lambda: session
         with TestClient(app) as client:
             rows = client.get("/api/sources").json()
-            assert len(rows) == 23
+            assert len(rows) == 29
             discovery = [
                 s
                 for s in rows

@@ -8,6 +8,7 @@ from fastapi.staticfiles import StaticFiles
 from sqlalchemy.orm import sessionmaker
 
 from app.api.health import router
+from app.api.imports import router as imports_router
 from app.api.inbox import router as inbox_router
 from app.api.opportunities import router as opportunities_router
 from app.api.runs import router as runs_router
@@ -39,6 +40,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     application.include_router(inbox_router)
     application.include_router(opportunities_router)
     application.include_router(shortlist_router)
+    application.include_router(imports_router)
     static = Path(__file__).parent / "static"
     application.mount("/static", StaticFiles(directory=static), name="static")
 

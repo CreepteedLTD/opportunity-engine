@@ -74,7 +74,8 @@ class SearchCollector:
         host = parts.hostname or ""
         if self.hosts and not any(host == h or host.endswith("." + h) for h in self.hosts):
             return False
-        return not self.path or parts.path.startswith(self.path)
+        prefixes = (self.path,) if isinstance(self.path, str) else self.path
+        return not prefixes or parts.path.startswith(tuple(prefixes))
 
     async def collect(self, context: CollectionContext) -> CollectionResult:
         result = CollectionResult()

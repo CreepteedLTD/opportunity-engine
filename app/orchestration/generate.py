@@ -3,7 +3,7 @@
 import logging
 import uuid
 from datetime import UTC, datetime, timedelta
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, Field
 from sqlalchemy import func, select, update
@@ -47,6 +47,10 @@ OpportunityType = Literal[
 ]
 
 
+ObservationRef = Annotated[str, Field(pattern=r"^[NE][0-9]+$")]
+OpportunityRef = Annotated[str, Field(pattern=r"^P[0-9]+$")]
+
+
 class OpportunityDraft(BaseModel):
     title: str
     summary: str
@@ -58,12 +62,12 @@ class OpportunityDraft(BaseModel):
     distribution_hypothesis: str
     monetization_hypothesis: str
     time_to_test: str
-    observation_refs: list[str] = Field(min_length=1, max_length=8)
+    observation_refs: list[ObservationRef] = Field(min_length=1, max_length=8)
 
 
 class Supporting(BaseModel):
-    opportunity_ref: str
-    observation_refs: list[str] = Field(min_length=1, max_length=8)
+    opportunity_ref: OpportunityRef
+    observation_refs: list[ObservationRef] = Field(min_length=1, max_length=8)
 
 
 class Generation(BaseModel):

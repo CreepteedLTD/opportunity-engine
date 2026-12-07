@@ -16,7 +16,15 @@ from app.services.ingestion import seed_sources
 from app.sources.catalog import implemented_discovery_keys
 
 NOW = datetime(2026, 12, 3, 12, tzinfo=UTC)
-MSP_KEYS = {"msp-communities", "msp-reviews", "msp-freelance"}
+SEARCH_KEYS = {
+    "msp-communities",
+    "msp-reviews",
+    "msp-freelance",
+    "msp-microsoft",
+    "msp-hudu",
+    "msp-news",
+}
+MSP_KEYS = SEARCH_KEYS | {"msp-reddit", "msp-github"}
 
 
 def context():
@@ -55,7 +63,7 @@ def test_msp_run_params_pick_msp_prompts():
     params = run_params(Settings(profile="msp"))
     assert params["profile"] == "msp"
     assert params["prompt_version"] == "observation_extractor_msp_v1"
-    assert params["generator_prompt_version"] == "opportunity_generator_msp_v1"
+    assert params["generator_prompt_version"] == "opportunity_generator_msp_v2"
     assert params["checker_prompt_version"] == "opportunity_checker_msp_v1"
 
 
@@ -91,7 +99,7 @@ def test_msp_freelance_keeps_only_job_posts():
 
 
 def test_msp_sources_survive_empty_search():
-    for key in MSP_KEYS:
+    for key in SEARCH_KEYS:
         search, asked = searching()
         result = asyncio.run(msp_collector(key, search).collect(context()))
         assert result.items == [] and result.errors == 0
@@ -132,3 +140,46 @@ def test_check_backfill_uses_msp_checker_in_msp_copy(migrated_database):
         run = start_backfill(session, Settings(profile="msp"))
         assert run.params["profile"] == "msp"
         assert run.params["checker_prompt_version"] == "opportunity_checker_msp_v1"
+
+
+def kept_urls(key, *urls):
+    search, _ = searching([found(url) for url in urls])
+    return [i.url for i in asyncio.run(msp_collector(key, search).collect(context())).items]
+
+
+def test_msp_microsoft_keeps_forum_threads_only():
+    assert kept_urls(
+        "msp-microsoft",
+        "https://techcommunity.microsoft.com/discussions/partner/email-signatures/123",
+        "https://techcommunity.microsoft.com/blog/azure/lighthouse-guide/456",
+        "https://learn.microsoft.com/en-us/answers/questions/5881127/creating-a-gdap",
+        "https://learn.microsoft.com/en-us/partner-center/gdap-introduction",
+    ) == [
+        "https://techcommunity.microsoft.com/discussions/partner/email-signatures/123",
+        "https://learn.microsoft.com/en-us/answers/questions/5881127/creating-a-gdap",
+    ]
+
+
+def test_msp_hudu_keeps_discussion_posts_only():
+    assert kept_urls(
+        "msp-hudu",
+        "https://community.hudu.com/discussions/post/itglue-hudu-migration-abc",
+        "https://community.hudu.com/discussions",
+        "https://www.hudu.com/pricing",
+    ) == ["https://community.hudu.com/discussions/post/itglue-hudu-migration-abc"]
+
+
+def test_msp_news_keeps_channele2e_news_only():
+    assert kept_urls(
+        "msp-news",
+        "https://www.channele2e.com/news/msps-face-uneven-return",
+        "https://www.channele2e.com/events",
+        "https://www.msspalert.com/news/x",
+    ) == ["https://www.channele2e.com/news/msps-face-uneven-return"]
+
+
+def test_upwork_searches_are_quoted_job_posts():
+    from app.collectors.msp import FREELANCE_QUERIES
+
+    assert all(q.startswith("site:upwork.com/freelance-jobs/apply ") for q in FREELANCE_QUERIES)
+    assert all('"' in q for q in FREELANCE_QUERIES)

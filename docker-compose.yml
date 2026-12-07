@@ -39,6 +39,8 @@ services:
       SEARCH_PROVIDER: ${SEARCH_PROVIDER:-none}
       BRAVE_API_KEY: ${BRAVE_API_KEY:-}
       SEARCH_PRICE_PER_1000: ${SEARCH_PRICE_PER_1000:-5}
+      REDDIT_CLIENT_ID: ${REDDIT_CLIENT_ID:-}
+      REDDIT_CLIENT_SECRET: ${REDDIT_CLIENT_SECRET:-}
     command: ["alembic", "upgrade", "head"]
     depends_on:
       db:

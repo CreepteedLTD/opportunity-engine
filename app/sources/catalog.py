@@ -202,6 +202,7 @@ def implemented_discovery_keys(profile: str = "general"):
         for key, source in CATALOG.items()
         if source.purpose == "discovery"
         and source.availability == "implemented"
+        and source.method != "manual"
         and source.profile == profile
     ]
 
@@ -260,6 +261,7 @@ for key, note in _ACCESS_NOTES.items():
 
 
 # A separate copy of the engine (PROFILE=msp) collects only these.
+MSP_ISSUE_REPOSITORIES = ("amidaware/tacticalrmm", "Ylianst/MeshCentral", "KelvinTegelaar/CIPP")
 _MSP = [
     (
         "msp-communities",
@@ -285,6 +287,30 @@ _MSP = [
         ("Money",),
         "Upwork job posts for PSA/RMM integrations and MSP automation via Brave Search",
     ),
+    (
+        "msp-microsoft",
+        "MSP / Microsoft partner forums",
+        "https://techcommunity.microsoft.com",
+        "social",
+        ("Money",),
+        "Tech Community discussions and Microsoft Q&A on CSP, GDAP and multi-tenant work",
+    ),
+    (
+        "msp-hudu",
+        "MSP / Hudu community",
+        "https://community.hudu.com",
+        "social",
+        ("Money",),
+        "Feature requests and migration questions in the Hudu community",
+    ),
+    (
+        "msp-news",
+        "MSP / ChannelE2E news",
+        "https://www.channele2e.com",
+        "news",
+        ("Money",),
+        "MSP industry news: outages, surveys and pressures on MSPs",
+    ),
 ]
 for key, name, url, source_type, hunters, surface in _MSP:
     CATALOG[key] = SourceDefinition(
@@ -301,3 +327,40 @@ for key, name, url, source_type, hunters, surface in _MSP:
         ),
         profile="msp",
     )
+CATALOG["msp-reddit"] = SourceDefinition(
+    "MSP / Reddit r/msp and r/sysadmin",
+    "https://www.reddit.com/r/msp",
+    "api",
+    "social",
+    purpose="discovery",
+    availability="implemented",
+    hunters=("Money",),
+    surface="Newest r/msp posts and r/sysadmin posts mentioning MSP, post text only",
+    access_note="Reddit free API, app-only OAuth. Needs REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET.",
+    profile="msp",
+)
+CATALOG["msp-browser-reddit"] = SourceDefinition(
+    "MSP / Reddit read in a browser",
+    "https://old.reddit.com/r/msp",
+    "manual",
+    "social",
+    purpose="discovery",
+    availability="implemented",
+    hunters=("Money",),
+    surface="r/msp and r/sysadmin posts sent by scripts/reddit_browser.py on the owner's Mac",
+    access_note="Not collected by the worker; arrives through POST /api/import.",
+    profile="msp",
+)
+CATALOG["msp-github"] = SourceDefinition(
+    "MSP / GitHub issues of open-source MSP tools",
+    "https://github.com",
+    "api",
+    "developer",
+    purpose="discovery",
+    availability="implemented",
+    hunters=("Money",),
+    surface="New issues in Tactical RMM, MeshCentral and CIPP, mostly written by MSPs",
+    access_note="GitHub REST API without a token; 60 requests an hour is plenty.",
+    repositories=MSP_ISSUE_REPOSITORIES,
+    profile="msp",
+)

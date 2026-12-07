@@ -16,6 +16,9 @@ dependencies = [
   "anthropic>=2.6.0",
 ]
 [dependency-groups]
+browser = [
+    "playwright>=1.49,<2",
+]
 dev = ["pytest>=8,<10", "ruff>=0.11,<1"]
 [build-system]
 requires = ["hatchling"]

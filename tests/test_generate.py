@@ -224,3 +224,37 @@ def test_a_zero_limit_switches_generation_off(migrated_database):
         an_observation(session)
         session.commit()
         assert planned(session, run) is None
+
+
+def test_blank_or_unknown_refs_are_invalid_so_the_model_is_asked_again():
+    import pytest
+    from pydantic import ValidationError
+
+    from app.orchestration.generate import Generation
+
+    draft = {
+        "title": "t",
+        "summary": "s",
+        "opportunity_type": "saas",
+        "target_user": "u",
+        "problem_or_behavior": "p",
+        "proposed_mechanism": "m",
+        "why_now": "w",
+        "distribution_hypothesis": "d",
+        "monetization_hypothesis": "m",
+        "time_to_test": "t",
+    }
+    for refs in ([""], ["first one"], ["P1"]):
+        with pytest.raises(ValidationError):
+            Generation.model_validate({"opportunities": [{**draft, "observation_refs": refs}]})
+    with pytest.raises(ValidationError):
+        Generation.model_validate(
+            {"supporting": [{"opportunity_ref": "", "observation_refs": ["N1"]}]}
+        )
+    ok = Generation.model_validate(
+        {
+            "opportunities": [{**draft, "observation_refs": ["N1", "E12"]}],
+            "supporting": [{"opportunity_ref": "P3", "observation_refs": ["N2"]}],
+        }
+    )
+    assert ok.opportunities[0].observation_refs == ["N1", "E12"]

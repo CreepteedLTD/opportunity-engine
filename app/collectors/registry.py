@@ -5,15 +5,22 @@ from app.collectors.base import Collector
 from app.collectors.changes import MarketChangesCollector
 from app.collectors.founders import FounderStoriesCollector
 from app.collectors.github import GitHubReleasesCollector
+from app.collectors.github_issues import GitHubIssuesCollector
 from app.collectors.hacker_news import HackerNewsCollector
 from app.collectors.msp import msp_collector
+from app.collectors.reddit_api import msp_reddit
 from app.collectors.rss import RSSCollector
 from app.collectors.search import product_hunt, reddit
+from app.config import Settings
 from app.sources.catalog import CATALOG
 
 
 def build_collector(key: str, client: httpx.AsyncClient, search=None) -> Collector:
     definition = CATALOG[key]
+    if key == "msp-github":
+        return GitHubIssuesCollector(client, definition.repositories)
+    if key == "msp-reddit":
+        return msp_reddit(client, Settings())
     if key.startswith("msp-"):
         return msp_collector(key, search)
     if key in {"google-trends", "app-store"}:

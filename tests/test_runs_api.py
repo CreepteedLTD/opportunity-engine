@@ -66,7 +66,16 @@ def test_manual_run_in_msp_copy_uses_msp_sources_and_prompts(client, monkeypatch
     sources = {
         t.input["source"] for t in session.scalars(select(Task).where(Task.run_id == run.id))
     }
-    assert sources == {"msp-communities", "msp-reviews", "msp-freelance"}
+    assert sources == {
+        "msp-communities",
+        "msp-reviews",
+        "msp-freelance",
+        "msp-reddit",
+        "msp-microsoft",
+        "msp-hudu",
+        "msp-news",
+        "msp-github",
+    }
 
 
 @pytest.mark.integration
